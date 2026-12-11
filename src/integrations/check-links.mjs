@@ -19,10 +19,20 @@ function references(node, found = []) {
   return found;
 }
 
+function countH1(node) {
+  return Number(node.tagName === "h1" && node.namespaceURI === "http://www.w3.org/1999/xhtml")
+    + (node.childNodes ?? []).reduce((total, child) => total + countH1(child), 0);
+}
+
+export function assertArticleH1(document, slug) {
+  const count = countH1(document);
+  if (count !== 1) {
+    throw new Error(`Blog article ${slug} must have exactly one <h1>; found ${count}`);
+  }
+}
+
 /**
- * Fail the build when a page links to an address of this site that the build
- * did not write. Posts link to each other and to assets by hand, and a post
- * can be unpublished at any time.
+ * Check generated article headings and links to local pages or files.
  */
 export default function checkLinks() {
   let origin = "";
@@ -36,7 +46,10 @@ export default function checkLinks() {
         const root = fileURLToPath(dir);
         const broken = [];
         for (const file of htmlFiles(root)) {
-          for (const reference of references(parse(readFileSync(file, "utf8")))) {
+          const document = parse(readFileSync(file, "utf8"));
+          const article = /^blog\/([^/]+)\/index\.html$/.exec(relative(root, file).replaceAll("\\", "/"));
+          if (article) assertArticleH1(document, article[1]);
+          for (const reference of references(document)) {
             const local = reference.startsWith(`${origin}/`) ? reference.slice(origin.length) : reference;
             if (!local.startsWith("/") || local.startsWith("//")) continue;
             let path;

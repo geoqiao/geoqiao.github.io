@@ -7,7 +7,7 @@ description: 从一条真实使用体验的推文出发，思考未来大模型�
 created_date: '2026-11-26'
 update_date: '2026-11-26'
 published_at: '2026-11-26T15:34:35Z'
-updated_at: '2026-11-26T15:34:35Z'
+updated_at: '2026-12-11T18:45:37Z'
 tags:
 - name: ai-workflow
   key: ai-workflow
@@ -20,8 +20,6 @@ tags:
 - name: frontend
   key: frontend
 ---
-
-# 老板模型与力工模型：遵循性极强是好事还是坏事
 
 > 不徐不疾，得之于手而应于心，口不能言，有数存焉于其间。——《庄子·天道》（[原文](https://zh.wikisource.org/zh-hans/莊子/天道)）
 

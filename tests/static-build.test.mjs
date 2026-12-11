@@ -9,7 +9,9 @@ import { after, before, test } from "node:test";
 import { parse } from "parse5";
 import { PNG } from "pngjs";
 import { parse as parseYaml } from "yaml";
+import { assertArticleH1 } from "../src/integrations/check-links.mjs";
 import { renderComment } from "../src/lib/comments.ts";
+import { renderArticle } from "../src/lib/markdown.ts";
 import { buildTagPages } from "../src/lib/tags.ts";
 
 let dist;
@@ -38,9 +40,37 @@ function attr(node, name) {
   return node.attrs.find((item) => item.name === name)?.value;
 }
 
-function page(relativePath) {
-  return [...elements(parse(readFileSync(join(dist, relativePath), "utf8")))];
+function documentAt(relativePath) {
+  return parse(readFileSync(join(dist, relativePath), "utf8"));
 }
+
+function page(relativePath) {
+  return [...elements(documentAt(relativePath))];
+}
+
+test("every generated article has exactly one page H1", () => {
+  for (const { slug } of manifest.blog) {
+    assertArticleH1(documentAt(`blog/${slug}/index.html`), slug);
+  }
+});
+
+test("the article H1 gate rejects missing titles and rendered ATX, Setext or HTML body H1s", async () => {
+  const title = "<h1>Issue title</h1>";
+  const slug = "new-post";
+  assert.throws(() => assertArticleH1(parse("<h2>Only an H2</h2>"), slug), /found 0/);
+  for (const markdown of ["Ordinary prose\n\n## Section", "```sh\n# 标题\n```"]) {
+    const { html } = await renderArticle(markdown);
+    assertArticleH1(parse(title + html), slug);
+  }
+  for (const markdown of ["# ATX", "Setext\n======", "<H1>HTML</H1>"]) {
+    const { html } = await renderArticle(markdown);
+    assert.throws(() => assertArticleH1(parse(title + html), slug), /new-post.*found 2/);
+  }
+  assert.throws(
+    () => assertArticleH1(parse(title.repeat(3)), slug),
+    /found 3/,
+  );
+});
 
 function meta(nodes) {
   return new Map(nodes.filter((node) => node.tagName === "meta")
