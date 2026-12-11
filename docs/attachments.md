@@ -51,19 +51,7 @@ GitHub 官方说明：[永久文件链接](https://docs.github.com/en/repositori
 `comments-before.json` 使用仓库 Issue comments API 的全部分页响应。
 两者保存在上表的本地备份目录，请在写回前另存到个人备份盘。
 
-离线预览（输出目录必须不存在，避免覆盖上次结果）：
-
-```bash
-python3 scripts/prepare_attachment_migration.py \
-  --backup .scratch/attachment-migration-2026-09-05/issues-before.json \
-  --map content-migrations/attachments-2026-09.json \
-  --output .scratch/attachment-migration-2026-09-05/preview
-python3 -m unittest discover -s tests -v
-```
-
-工具验证工作树文件与固定 commit 的字节、摘要和大小，且旧图片引用恰好出现一次，
-然后输出 6 份建议正文、`changes.diff` 和前后正文校验值。它没有网络写入或 apply 模式，
-也不是通用 Markdown 解析器；未登记的附件、新文章或不同 HTML 格式必须重新审视。
+当时的离线预览核验了固定 commit 的文件字节和摘要，并记录了 6 篇正文的差异。
 
 写回前必须单独确认生产操作，因为 Issue 编辑会触发当前 `main` workflow：
 

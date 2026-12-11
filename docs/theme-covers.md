@@ -19,31 +19,3 @@ The final asset checksums are:
 | `escaping.webp` | `a1d4ddee2a8b887721d34223199c730ff07013374b20d8eba70edbead287aeda` |
 | `oh-my-share.webp` | `c9e42c958d392e9c23c51857f0928b734bec8bd7ca696c704b1987d9c2e163ef` |
 | `paseo-stuff.webp` | `3c637f0224b2325d748df7b38c8837173576750595f9036af53fa9bd99f55a43` |
-
-## Regeneration
-
-From the repository root, refresh the public-site capture at the same viewport, then render all four covers:
-
-```sh
-mkdir -p .scratch/theme-covers/source
-playwright-cli open https://geoqiao.me/
-playwright-cli resize 1440 1000
-playwright-cli screenshot --filename=.scratch/theme-covers/source/escaping-home-1440x1000.png
-node scripts/capture_theme_covers.mjs
-```
-
-The renderer is intentionally dependency-light. It reads the source repositories, makes the fixed source crops in `.scratch/theme-covers/source/`, writes inspectable SVG compositions to `.scratch/theme-covers/compositions/`, and writes the four WebP files under `public/assets/images/projects/`. The escaping capture is the only source that needs to be refreshed manually; the other inputs are local files.
-
-Override source locations or the ImageMagick settings when working on another checkout:
-
-```sh
-PI_USAGE_SOURCE=/path/to/pi-usage-dashboard.png \
-PASEO_ACTIVITY_SOURCE=/path/to/agent-activity-spacing-dark.png \
-ESCAPING_CAPTURE=.scratch/theme-covers/source/escaping-home-1440x1000.png \
-MAGICK_BIN=magick \
-COVER_FONT=/System/Library/Fonts/Menlo.ttc \
-COVER_QUALITY=80 \
-node scripts/capture_theme_covers.mjs
-```
-
-The renderer is [scripts/capture_theme_covers.mjs](../scripts/capture_theme_covers.mjs). It does not fetch market data or run image generation.
