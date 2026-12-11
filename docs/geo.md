@@ -15,7 +15,7 @@ The site is an [Astro](https://astro.build/) project in this repository. escapin
 
 The design's MIT notice, inherited from Quiet, is [geo-license.txt](geo-license.txt).
 
-Every address the site had under escaping's own renderer is kept. `node scripts/compare-sites.mjs <old> <new>` compares two builds page by page (head metadata, visible text, links and resources).
+Every address the site had under escaping's own renderer is kept.
 
 ## Design and source
 
@@ -44,21 +44,14 @@ Each project has a product page at `/projects/<slug>/`, written from `src/projec
 
 ## Local preview
 
-Requirements: Git, uv, Node.js 24 with pnpm, and GitHub CLI authenticated for read access to the site's Issues (or a `GITHUB_TOKEN` environment variable). The helper reads the escaping version from the production workflow (`uvx escaping-site@X.Y.Z`) and runs that package from PyPI the same way. `ESCAPING_SOURCE=/path/to/escaping` uses a local checkout instead. No hosting action is part of the helper.
-
-From the site repository:
+With Node.js 24 and pnpm, run `pnpm dev` for live reload from the committed `content/` export. For a preview of the generated files, including the old-address pages:
 
 ```sh
-bash scripts/preview_geo.sh
+PROJECT_METADATA=offline ASTRO_TELEMETRY_DISABLED=1 pnpm build
+pnpm preview
 ```
 
-Open **http://localhost:8765**. A numeric argument selects another port. Stop the terminal with Ctrl-C. If a preview is already running, rebuild in a second terminal and refresh the browser:
-
-```sh
-bash scripts/preview_geo.sh --build-only
-```
-
-The helper runs `escaping-site export` into `build/content/` (its own export; it leaves the committed `content/` alone), then `pnpm build` into `dist/`, and serves `dist/` as the document root. `pnpm dev` gives a live-reloading preview of design changes from the committed `content/`; it does not serve the old-address pages. `PROJECT_METADATA=offline` builds without asking GitHub for the projects' language and topics. Production canonical URLs intentionally stay `https://geoqiao.me/`; the local server does not change content identity. Generated output and local environments are ignored by Git.
+Open the local address printed by Astro. Canonical URLs continue to use `https://geoqiao.me/`.
 
 ## Interaction contract
 

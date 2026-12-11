@@ -2,7 +2,7 @@
 
 Status: **active**
 
-The site is an [Astro](https://astro.build/) project with its own design, **[Geo](docs/geo.md)**. Content is written in GitHub Issues; [escaping](https://github.com/geoqiao/escaping) exports the published Issues as Markdown and this repository builds every page from them. Build and preview locally with `bash scripts/preview_geo.sh`, then open <http://localhost:8765>.
+The site is an [Astro](https://astro.build/) project with its own design, **[Geo](docs/geo.md)**. Content is written in GitHub Issues; [escaping](https://github.com/geoqiao/escaping) exports the published Issues as Markdown and this repository builds every page from them. For local development, run `pnpm dev` using the committed content export.
 
 这是站点源码仓库。站点内容来自 GitHub Issues；`config.yaml`、`src/`、`public/`、`.github/workflows/content.yml` 和迁移脚本是源码。workflow 先用 escaping 把已发布的 Issue 导出为 Markdown（`content/`），用 Astro 构建一遍作为检查，通过后把 `content/` 和 `data/issue-comments/` 的改动提交回 main。站点部署在 Cloudflare Workers 上：Cloudflare 在 main 每次有新提交时运行 `pnpm build` 和 `npx wrangler deploy`。`content/` 由 workflow 写入，不要手工修改。
 
@@ -21,7 +21,6 @@ The site is an [Astro](https://astro.build/) project with its own design, **[Geo
 - `assets/issues/<issue-number>/`：文章附件原件；正文使用固定 commit 的 GitHub 直链
 - `assets/charts/`：已有 #62 图表与 CSV，保留原路径
 - `content-migrations/`：附件迁移映射与 SHA-256 校验值
-- `scripts/prepare_attachment_migration.py`：离线生成附件迁移预览，不写 GitHub
 
 附件上传顺序、备份及部署边界见 [附件维护约定](docs/attachments.md)。
 

@@ -13,7 +13,7 @@ The pages belong to this site and are written by `src/pages/[...file].ts`; escap
 
 Adding a project requires a matching `src/project-pages/<slug>.html`; otherwise the build fails.
 
-Use `bash scripts/preview_geo.sh --build-only` and serve `dist/` as the HTTP root. The site helper uses `scripts/serve_preview.py`, bound to loopback, with HTTP byte-range support so the original recording can seek like it does on Pages. The browser suite uses the same handler. Production metadata keeps `https://geoqiao.me` for canonical, Open Graph, Twitter and sitemap URLs.
+Build using the [local preview instructions](geo.md#local-preview). The browser suite uses the loopback handler in `scripts/serve_preview.py` to support byte ranges and let the original recording seek. Production metadata keeps `https://geoqiao.me` for canonical, Open Graph, Twitter and sitemap URLs.
 
 ## Media provenance
 
