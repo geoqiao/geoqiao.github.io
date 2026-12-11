@@ -118,9 +118,9 @@ function imageDimensions() {
       if (!attachment && !publicAsset) return;
       const root = resolve(attachment ? "assets" : "public");
       const relative = attachment ? attachment[1].slice("assets/".length) : src.slice(1);
-      const file = resolve(root, decodeURIComponent(relative));
-      if (!file.startsWith(root + sep)) return;
       try {
+        const file = resolve(root, decodeURIComponent(relative));
+        if (!file.startsWith(root + sep)) return;
         const size = await imageSizeFromFile(file);
         const rotated = size.orientation && size.orientation >= 5;
         const width = rotated ? size.height : size.width;

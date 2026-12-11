@@ -96,6 +96,22 @@ test("repository images reserve space without changing their URLs or authored si
   assert.match(html, /width="80" height="60"/);
 });
 
+test("malformed percent escapes skip image sizing while valid escapes still resolve", async t => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const html = await renderMarkdown([
+    '<img src="/assets/100%-speedup.png">',
+    '<img src="/assets/test%ZZ.png">',
+    '<img src="/assets/images/%61vatar.png">',
+  ].join("\n\n"));
+  assert.match(html, /<img src="\/assets\/100%-speedup\.png" loading="lazy" decoding="async">/);
+  assert.match(html, /<img src="\/assets\/test%ZZ\.png" loading="lazy" decoding="async">/);
+  assert.match(html, /<img src="\/assets\/images\/%61vatar\.png"[^>]*width="\d+" height="\d+"/);
+  assert.deepEqual(warn.mock.calls.map(call => call.arguments[0]), [
+    "Cannot read image dimensions for /assets/100%-speedup.png: URIError: URI malformed",
+    "Cannot read image dimensions for /assets/test%ZZ.png: URIError: URI malformed",
+  ]);
+});
+
 test("article heading IDs match legacy fragments, including repeats and punctuation-only headings", async () => {
   const markdown = "# Hello!\n\n## Top\n\n## 你好，`GPT`!\n\n### 你好，GPT!\n\n## 🎉";
   const { html, headings } = await renderArticle(markdown);
