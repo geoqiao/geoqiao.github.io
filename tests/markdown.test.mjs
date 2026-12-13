@@ -2,6 +2,7 @@
 // is the only thing between an Issue and the page. Run with `pnpm test`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { parseFragment } from "parse5";
 import { renderArticle, renderMarkdown } from "../src/lib/markdown.ts";
 
 test("scripts, frames, forms and event handlers do not reach the page", async () => {
@@ -79,6 +80,24 @@ test("a Mermaid source the renderer cannot draw stays as code", async () => {
   const html = await renderMarkdown(["```mermaid", "not a diagram at all", "```"].join("\n"));
   assert.match(html, /<pre><code class="language-mermaid">not a diagram at all\n<\/code><\/pre>/);
   assert.doesNotMatch(html, /<svg/);
+});
+
+test("Mermaid SVG labels and copyable source preserve both kinds of asterisk", async () => {
+  const labels = ["x∗y *z*", "∗ **a** ∗"];
+  const source = `flowchart TD\n  A[\"${labels[0]}\"] -->|\"${labels[1]}\"| B[Done]\n`;
+  const { html } = await renderArticle(`\`\`\`mermaid\n${source}\`\`\``);
+  const document = parseFragment(html);
+  function* nodes(node) {
+    yield node;
+    for (const child of node.childNodes ?? []) yield* nodes(child);
+  }
+  const text = (node) => [...nodes(node)].filter((child) => child.nodeName === "#text").map((child) => child.value).join("");
+  const elements = [...nodes(document)];
+  assert.equal(text(elements.find((node) => node.tagName === "code")), source);
+  const svg = elements.find((node) => node.tagName === "svg");
+  assert.ok(svg);
+  const svgLabels = [...nodes(svg)].filter((node) => node.tagName === "text").map(text);
+  for (const label of labels) assert.ok(svgLabels.includes(label), JSON.stringify(svgLabels));
 });
 
 test("a table scrolls inside a focusable region", async () => {
