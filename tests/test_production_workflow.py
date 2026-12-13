@@ -51,9 +51,9 @@ class ProductionWorkflowTests(unittest.TestCase):
         self.assertIn('if [ "$status" -eq 2 ]; then exit 0; fi\nexit "$status"', content["run"])
         self.assertEqual(content["env"], {"GITHUB_TOKEN": "${{ github.token }}"})
         # The lockfile decides what is installed; the site reads the directory the export wrote.
-        self.assertEqual(by_name["Install site dependencies"]["run"], "pnpm install --frozen-lockfile")
+        self.assertEqual(by_name["Install site dependencies"]["run"], "bun install --frozen-lockfile")
         site = by_name["Build the site"]
-        self.assertEqual(site["run"], "pnpm build")
+        self.assertEqual(site["run"], "bun run build")
         self.assertEqual(site["env"]["CONTENT_DIR"], "${{ steps.content.outputs.output }}")
         # Only main commits the content, only when it changed, and only the exported content and its comment snapshot.
         commit = by_name["Commit the content"]["run"]
@@ -88,7 +88,7 @@ class ProductionWorkflowTests(unittest.TestCase):
         self.assertIn("git add --all data/issue-comments\n", refresh["run"])
         self.assertIn("git diff --cached --quiet", refresh["run"])
         validate = steps["Validate the snapshot and static site"]
-        self.assertIn("pnpm test", validate["run"])
+        self.assertIn("bun run test", validate["run"])
         self.assertEqual(steps["Commit the comment snapshot"]["if"], validate["if"])
 
 
