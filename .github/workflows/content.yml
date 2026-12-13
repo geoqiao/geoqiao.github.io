@@ -19,7 +19,7 @@ on:
       - "patches/**"
       - "tsconfig.json"
       - ".node-version"
-      - "wrangler*.jsonc"
+      - "cloudflare/**"
       - "worker/**"
       - "CNAME"
 
@@ -70,7 +70,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: "24"
+          node-version: "24.24.0"
 
       - name: Refresh the comment snapshot
         env:
@@ -86,12 +86,21 @@ jobs:
           CONTENT_DIR: ${{ steps.content.outputs.output }}
         run: bun run test
 
+      - name: Check site and Worker types
+        run: bun run check
+
       - name: Build the site
         env:
           CONTENT_DIR: ${{ steps.content.outputs.output }}
           # Reads the public language and topics of the projects in config.yaml.
           GITHUB_TOKEN: ${{ github.token }}
-        run: bun run build
+        run: bun run cloudflare:build
+
+      - name: Check Cloudflare packages offline
+        run: |
+          bun run cloudflare:dry-run
+          bun run www:build
+          bun run www:dry-run
 
       # Cloudflare builds and publishes the site from the repository on every push,
       # so the content is committed only after it has built here.

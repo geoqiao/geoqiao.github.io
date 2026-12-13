@@ -4,7 +4,7 @@ Status: **active**
 
 The site is an [Astro](https://astro.build/) project with its own design, **[Geo](docs/geo.md)**. Content is written in GitHub Issues; [escaping](https://github.com/geoqiao/escaping) exports the published Issues as Markdown and this repository builds every page from them. For local development, run `bun run dev` using the committed content export.
 
-这是站点源码仓库。站点内容来自 GitHub Issues；`config.yaml`、`src/`、`public/`、`.github/workflows/content.yml` 和迁移脚本是源码。workflow 先用 escaping 把已发布的 Issue 导出为 Markdown（`content/`），用 Astro 构建一遍作为检查，通过后把 `content/` 和 `data/issue-comments/` 的改动提交回 main。站点部署在 Cloudflare Workers 上：Cloudflare 在 main 每次有新提交时运行 `bun run build` 和 `npx wrangler deploy`。`content/` 由 workflow 写入，不要手工修改。
+这是站点源码仓库。站点内容来自 GitHub Issues。工作流用 escaping 把已发布的 Issue 导出为 Markdown（`content/`），通过 Astro 构建和 Cloudflare 离线检查后，将 `content/` 与 `data/issue-comments/` 的改动提交回 main。Cloudflare Workers Builds 随 main 提交发布主站。`content/` 由工作流写入，请勿手工修改。
 
 文章评论来自原 GitHub Issue，在 Astro 构建时从 `data/issue-comments/index.json` 读入。评论新增、编辑或删除时，评论工作流只刷新对应的已发布文章，每天再做一次全量校对。手动在仓库根目录运行 `GITHUB_TOKEN="$(gh auth token --hostname github.com)" node scripts/sync-issue-comments.mjs` 可刷新全部，追加 `--issue 18` 可只刷新一篇。这个命令只读取 GitHub。
 
@@ -15,7 +15,7 @@ The site is an [Astro](https://astro.build/) project with its own design, **[Geo
 - `src/`：页面、布局、Markdown 渲染与清洗、feed/sitemap/搜索索引；`src/site.config.ts` 是首页精选文章等展示选项
 - `public/`：原样发布的静态资源（`public/assets/` 即 `/assets/`）
 - `config.yaml` 的 `projects:`、`src/project-pages/`：项目目录与独立产品首页；每个项目需要 `src/project-pages/<slug>.html`，发布在 `/projects/<slug>/`
-- `.github/workflows/content.yml`：导出、检查并提交内容的流程；`wrangler.jsonc`：Cloudflare 的部署配置
+- `.github/workflows/content.yml` 负责导出、检查和提交内容。主站的 Cloudflare 配置在 `cloudflare/`，`www` 跳转 Worker 的配置在 `worker/`。
 - `assets/profile/`：头像原件；Geo 使用 `public/assets/images/avatar.png` 的本地副本作为头像与 favicon
 - `assets/social/`：全站分享图；`seo.social_image` 引用固定 commit 直链，维护步骤见[图片说明](assets/social/README.md)
 - `assets/issues/<issue-number>/`：文章附件原件；正文使用固定 commit 的 GitHub 直链
@@ -62,13 +62,20 @@ escaping 的通用契约允许省略部分元数据，但本站博客必须显�
 
 本地预览与检查见 [Geo 说明](docs/geo.md)。
 
-`wrangler.jsonc` 把 `dist/` 作为 Cloudflare Workers 的静态资源部署到 `geoqiao.me`，仓库里有了 `content/`，Cloudflare 只用 `bun run build` 就能构建。构建设置（仓库、分支、命令）在 Cloudflare 控制台的 Worker `geoqiao-me` → Settings → Builds。`dist/_redirects`（构建时生成）让缺尾斜杠的地址 301 到带斜杠的页面，`public/_headers` 保留跨域读取，`wrangler.www.jsonc` 把 `www.geoqiao.me` 301 到主域名；它不随 Git 构建部署，改动后手动运行 `bun run wrangler deploy --config wrangler.www.jsonc`。
+切换到 `cf@1.1.0` 时，在 `geoqiao-me` 的 Settings → Builds 设置以下参数。
 
-安排 Bun 迁移上线时，在该 Builds 设置中同步更新构建命令。Workers Builds 根据 `package.json` 的 `packageManager` 选择 Bun 版本。
+- Workers Builds 生产分支 `main`，根目录 `cloudflare`，包含路径 `*`，关闭分支预览。
+- 构建变量 `NODE_VERSION=24.24.0`、`BUN_VERSION=1.3.13`、`SKIP_DEPENDENCY_INSTALL=true`。
+- 构建命令 `node -v && bun -v && bun install --frozen-lockfile && bun run --cwd .. build && bun run cf:cli build`。
+- 部署命令 `test "$WORKERS_CI" = 1 && test "$WORKERS_CI_BRANCH" = main && test "$(git rev-parse HEAD)" = "$WORKERS_CI_COMMIT_SHA" && bun run cf:cli deploy --prebuilt`。
+
+`cloudflare/cloudflare.config.ts` 声明主站 Worker 和自定义域名 `geoqiao.me`，`cloudflare/wrangler.config.ts` 指定 Astro 生成的 `dist/`。`dist/_redirects` 保留旧地址和尾斜杠 301 规则，`public/_headers` 保留跨域读取。本地运行 `bun run cloudflare:build`、`bun run cloudflare:dry-run`，也可用 `bun run cloudflare:dev` 验证 Cloudflare 路由。
+
+`worker/cloudflare.config.ts` 配置单独的 `geoqiao-me-www` Worker。`www.geoqiao.me` 以 301 跳转到主域名，保留路径和查询串。这个 Worker 继续手动发布。先运行 `bun run www:build && bun run www:dry-run` 预检，获准后运行 `bun run www:deploy`。
 
 GitHub Pages 的设置（自定义域名 `geoqiao.me`）保持不动：它让 `geoqiao.github.io` 的旧地址继续 301 到 `geoqiao.me`。DNS 里不再有指向 GitHub 的记录。
 
-升级前保留当前 Config、workflow、escaping 版本和 lockfile；Cloudflare 保留每次部署的版本，可用 `bun run wrangler rollback` 回到上一个。
+升级前保留当前配置、工作流、escaping 版本和锁文件。可在 Worker 的 Deployments 页面恢复已验证的版本。
 先推分支检查安装、构建和完整产物，再合入 main；上线后检查页面、旧链接、feed、
 sitemap 和静态资源。构建成功不代替线上检查。
 
