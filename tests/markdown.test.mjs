@@ -1,5 +1,5 @@
 // Issue bodies are untrusted HTML once rendered: the allowlist in src/lib/markdown.ts
-// is the only thing between an Issue and the page. Run with `pnpm test`.
+// is the only thing between an Issue and the page. Run with `bun run test`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parseFragment } from "parse5";

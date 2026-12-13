@@ -1,4 +1,4 @@
-"""Geo's real-browser contract; run after `pnpm build` (see docs/geo.md)."""
+"""Geo's real-browser contract; run after `bun run build` (see docs/geo.md)."""
 
 import json
 import os

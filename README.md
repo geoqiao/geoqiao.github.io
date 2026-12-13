@@ -2,9 +2,9 @@
 
 Status: **active**
 
-The site is an [Astro](https://astro.build/) project with its own design, **[Geo](docs/geo.md)**. Content is written in GitHub Issues; [escaping](https://github.com/geoqiao/escaping) exports the published Issues as Markdown and this repository builds every page from them. For local development, run `pnpm dev` using the committed content export.
+The site is an [Astro](https://astro.build/) project with its own design, **[Geo](docs/geo.md)**. Content is written in GitHub Issues; [escaping](https://github.com/geoqiao/escaping) exports the published Issues as Markdown and this repository builds every page from them. For local development, run `bun run dev` using the committed content export.
 
-这是站点源码仓库。站点内容来自 GitHub Issues；`config.yaml`、`src/`、`public/`、`.github/workflows/content.yml` 和迁移脚本是源码。workflow 先用 escaping 把已发布的 Issue 导出为 Markdown（`content/`），用 Astro 构建一遍作为检查，通过后把 `content/` 和 `data/issue-comments/` 的改动提交回 main。站点部署在 Cloudflare Workers 上：Cloudflare 在 main 每次有新提交时运行 `pnpm build` 和 `npx wrangler deploy`。`content/` 由 workflow 写入，不要手工修改。
+这是站点源码仓库。站点内容来自 GitHub Issues；`config.yaml`、`src/`、`public/`、`.github/workflows/content.yml` 和迁移脚本是源码。workflow 先用 escaping 把已发布的 Issue 导出为 Markdown（`content/`），用 Astro 构建一遍作为检查，通过后把 `content/` 和 `data/issue-comments/` 的改动提交回 main。站点部署在 Cloudflare Workers 上：Cloudflare 在 main 每次有新提交时运行 `bun run build` 和 `npx wrangler deploy`。`content/` 由 workflow 写入，不要手工修改。
 
 文章评论来自原 GitHub Issue，在 Astro 构建时从 `data/issue-comments/index.json` 读入。评论新增、编辑或删除时，评论工作流只刷新对应的已发布文章，每天再做一次全量校对。手动在仓库根目录运行 `GITHUB_TOKEN="$(gh auth token --hostname github.com)" node scripts/sync-issue-comments.mjs` 可刷新全部，追加 `--issue 18` 可只刷新一篇。这个命令只读取 GitHub。
 
@@ -50,23 +50,25 @@ escaping 的通用契约允许省略部分元数据，但本站博客必须显�
 
 工作流里的 `uvx escaping-site@X.Y.Z` 是 escaping 版本的唯一固定值；升级时改版本号。
 `uvx` 从 PyPI 安装这个版本到临时环境并导出内容，PyPI 上已发布的版本不可覆盖；导出格式见 [content export v1](https://github.com/geoqiao/escaping/blob/main/docs/contracts/content-export-v1.md)，站点只接受 `export_version: 1`。
-站点依赖由 `pnpm-lock.yaml` 固定，CI 使用 `pnpm install --frozen-lockfile`。
+站点依赖由 `bun.lock` 固定，CI 使用 `bun install --frozen-lockfile`。
 
 | 环节 | 约定 |
 | --- | --- |
-| 测试 | 站点 unittest 在导出前运行：`uv run --no-project --python 3.14 --with pyyaml==6.0.3`；Markdown 清洗规则的测试在构建前运行：`pnpm test` |
+| 测试 | 站点 unittest 在导出前运行：`uv run --no-project --python 3.14 --with pyyaml==6.0.3`；Markdown 清洗规则的测试在构建前运行：`bun run test` |
 | 导出 | `escaping-site export` 读取根目录 `config.yaml`，校验 Issue 并把已发布内容写到 `content/` |
-| 构建 | `pnpm build` 生成整站（含 `/projects/<slug>/` 和 `_redirects`）到 `dist/`，并检查所有站内链接都指向已生成的页面或文件 |
+| 构建 | `bun run build` 生成整站（含 `/projects/<slug>/` 和 `_redirects`）到 `dist/`，并检查所有站内链接都指向已生成的页面或文件 |
 | 提交内容 | main 上构建通过且 `content/` 有变化时，workflow 以 `github-actions[bot]` 提交 `content: update from Issues`；内容没变就不提交，构建失败也不提交 |
 | 发布 | Cloudflare 的 Git 构建在 main 的每次提交后构建并部署；分支不部署。有 Issue 被跳过时其余内容照常提交和发布，随后工作流标红并列出这些 Issue |
 
 本地预览与检查见 [Geo 说明](docs/geo.md)。
 
-`wrangler.jsonc` 把 `dist/` 作为 Cloudflare Workers 的静态资源部署到 `geoqiao.me`，仓库里有了 `content/`，Cloudflare 只用 `pnpm build` 就能构建。构建设置（仓库、分支、命令）在 Cloudflare 控制台的 Worker `geoqiao-me` → Settings → Builds。`dist/_redirects`（构建时生成）让缺尾斜杠的地址 301 到带斜杠的页面，`public/_headers` 保留跨域读取，`wrangler.www.jsonc` 把 `www.geoqiao.me` 301 到主域名；它不随 Git 构建部署，改动后手动运行 `pnpm exec wrangler deploy --config wrangler.www.jsonc`。
+`wrangler.jsonc` 把 `dist/` 作为 Cloudflare Workers 的静态资源部署到 `geoqiao.me`，仓库里有了 `content/`，Cloudflare 只用 `bun run build` 就能构建。构建设置（仓库、分支、命令）在 Cloudflare 控制台的 Worker `geoqiao-me` → Settings → Builds。`dist/_redirects`（构建时生成）让缺尾斜杠的地址 301 到带斜杠的页面，`public/_headers` 保留跨域读取，`wrangler.www.jsonc` 把 `www.geoqiao.me` 301 到主域名；它不随 Git 构建部署，改动后手动运行 `bun run wrangler deploy --config wrangler.www.jsonc`。
+
+安排 Bun 迁移上线时，在该 Builds 设置中同步更新构建命令。Workers Builds 根据 `package.json` 的 `packageManager` 选择 Bun 版本。
 
 GitHub Pages 的设置（自定义域名 `geoqiao.me`）保持不动：它让 `geoqiao.github.io` 的旧地址继续 301 到 `geoqiao.me`。DNS 里不再有指向 GitHub 的记录。
 
-升级前保留当前 Config、workflow、escaping 版本和 lockfile；Cloudflare 保留每次部署的版本，可用 `pnpm exec wrangler rollback` 回到上一个。
+升级前保留当前 Config、workflow、escaping 版本和 lockfile；Cloudflare 保留每次部署的版本，可用 `bun run wrangler rollback` 回到上一个。
 先推分支检查安装、构建和完整产物，再合入 main；上线后检查页面、旧链接、feed、
 sitemap 和静态资源。构建成功不代替线上检查。
 

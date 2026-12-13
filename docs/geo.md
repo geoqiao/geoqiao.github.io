@@ -44,11 +44,11 @@ Each project has a product page at `/projects/<slug>/`, written from `src/projec
 
 ## Local preview
 
-With Node.js 24 and pnpm, run `pnpm dev` for live reload from the committed `content/` export. For a preview of the generated files, including the old-address pages:
+With Node.js 24 and Bun 1.3.13, run `bun run dev` for live reload from the committed `content/` export. For a preview of the generated files, including the old-address pages:
 
 ```sh
-PROJECT_METADATA=offline ASTRO_TELEMETRY_DISABLED=1 pnpm build
-pnpm preview
+PROJECT_METADATA=offline ASTRO_TELEMETRY_DISABLED=1 bun run build
+bun run preview
 ```
 
 Open the local address printed by Astro. Canonical URLs continue to use `https://geoqiao.me/`.
@@ -62,8 +62,8 @@ The homepage grid uses one column below 400px of available space, two from 400px
 Build before running browser checks:
 
 ```sh
-pnpm test
-pnpm check
+bun run test
+bun run check
 uv run --no-project --python 3.14 --with pyyaml==6.0.3 python -m unittest discover -s tests -v
 uv run --no-project --python 3.14 --with playwright==1.62.0 python tests/browser/test_geo_theme.py
 GEO_BROWSER=webkit uv run --no-project --python 3.14 --with playwright==1.62.0 python tests/browser/test_geo_theme.py
