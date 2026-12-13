@@ -1,4 +1,4 @@
-import { redirectMap, site } from "./config";
+import { origin, redirectMap, site } from "./config";
 import { posts, type Post } from "./content";
 import { getProjects } from "./projects";
 import { buildTagPages, tagPath } from "./tags";
@@ -55,6 +55,18 @@ export interface Redirect {
   to: string;
 }
 
+function shadowsPage(from: string, pageRoutes: Set<string>): boolean {
+  // Cloudflare matches the URL pathname and supports splats and named placeholders.
+  const path = new URL(`${origin}/${from.trim().replace(/^\//, "")}`).pathname;
+  const tokens = path.split(/(\*|:[A-Za-z]\w*)/);
+  if (tokens.length === 1) return pageRoutes.has(path);
+  const pattern = tokens.map((token, index) => index % 2 === 0
+    ? RegExp.escape(token)
+    : token === "*" ? ".*" : "[^/]+").join("");
+  const matcher = new RegExp(`^${pattern}$`);
+  return [...pageRoutes].some((page) => matcher.test(page));
+}
+
 /**
  * Old addresses that lead to a page of this site or to another site. A redirect
  * to another old address follows it to the page. A page always wins over a
@@ -62,8 +74,13 @@ export interface Redirect {
  */
 export async function redirects(): Promise<Redirect[]> {
   const pages = new Set(await pagePaths());
+  const pageRoutes = new Set([...pages].flatMap((page) => page === "/" ? [page] : [page, page.slice(0, -1)]));
   const result: Redirect[] = [];
   for (const [from, configured] of Object.entries(redirectMap)) {
+    if (shadowsPage(from, pageRoutes)) {
+      console.warn(`redirects: ${from} matches a page of this site; the redirect is left out`);
+      continue;
+    }
     if (/^https?:\/\//.test(configured)) {
       result.push({ from, to: configured });
       continue;
@@ -75,9 +92,7 @@ export async function redirects(): Promise<Redirect[]> {
       followed.add(to);
       to = redirectMap[to];
     }
-    if (pages.has(from)) {
-      console.warn(`redirects: ${from} is a page of this site now; the redirect is left out`);
-    } else if (!pages.has(to)) {
+    if (!pages.has(to)) {
       console.warn(`redirects: ${from} points to ${configured}, which is not a page of this site; the redirect is left out`);
     } else {
       result.push({ from, to });

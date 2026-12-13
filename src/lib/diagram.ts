@@ -29,14 +29,12 @@ export function renderDiagram(source: string, id: string): string | undefined {
   const { body, title, description } = accessibleText(source);
   let svg: string;
   try {
-    // The renderer reads *…* as emphasis; Mermaid does not. U+2217 passes through and is swapped back below.
-    svg = renderMermaidSVG(body.replaceAll("*", "\u2217"), { bg: "var(--paper)", fg: "var(--ink)", transparent: true });
+    svg = renderMermaidSVG(body, { bg: "var(--paper)", fg: "var(--ink)", transparent: true });
   } catch {
     return undefined;
   }
   // The renderer's own stylesheet imports a web font and sets the font; the page's font is inherited instead.
   svg = svg
-    .replaceAll("\u2217", "*")
     .replace(/^\s*@import url\([^)]*\);?\n/m, "")
     .replace(/^\s*text \{ font-family:[^}]*\}\n/m, "")
     .replace(/^(\s*)svg \{/m, "$1.diagram svg {")

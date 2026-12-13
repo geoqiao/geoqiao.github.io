@@ -289,28 +289,21 @@ function createProcessor(mode: "page" | "article" | "feed") {
 
 const processors = { page: createProcessor("page"), feed: createProcessor("feed") };
 const articleProcessor = createProcessor("article");
-const cache = new Map<string, Promise<string>>();
-const articleCache = new Map<string, Promise<{ html: string; headings: ArticleHeading[] }>>();
-
-export function renderArticle(markdown: string) {
-  let output = articleCache.get(markdown);
-  if (!output) {
-    output = articleProcessor.process(markdown).then((file) => ({
-      html: String(file),
-      headings: file.data.headings as ArticleHeading[],
-    }));
-    articleCache.set(markdown, output);
-  }
-  return output;
+function memoizeRender<T>(render: (markdown: string) => Promise<T>) {
+  const cache = new Map<string, Promise<T>>();
+  return (markdown: string) => {
+    if (!cache.has(markdown)) cache.set(markdown, render(markdown));
+    return cache.get(markdown)!;
+  };
 }
+export const renderArticle = memoizeRender((markdown) => articleProcessor.process(markdown).then((file) => ({
+  html: String(file),
+  headings: file.data.headings as ArticleHeading[],
+})));
+const pageHtml = memoizeRender((markdown) => processors.page.process(markdown).then(String));
+const feedHtml = memoizeRender((markdown) => processors.feed.process(markdown).then(String));
 
 /** Sanitized HTML of an Issue body, for a page or (with `feed`) for the Atom feed. */
 export function renderMarkdown(markdown: string, { feed = false } = {}): Promise<string> {
-  const key = `${feed ? "feed" : "page"}:${markdown}`;
-  let html = cache.get(key);
-  if (!html) {
-    html = processors[feed ? "feed" : "page"].process(markdown).then(String);
-    cache.set(key, html);
-  }
-  return html;
+  return (feed ? feedHtml : pageHtml)(markdown);
 }

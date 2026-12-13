@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { parse } from "parse5";
 import { PNG } from "pngjs";
-import { parse as parseYaml } from "yaml";
+import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import { assertArticleH1 } from "../src/integrations/check-links.mjs";
 import { renderComment } from "../src/lib/comments.ts";
 import { renderArticle } from "../src/lib/markdown.ts";
@@ -17,14 +17,19 @@ import { buildTagPages } from "../src/lib/tags.ts";
 let dist;
 const require = createRequire(import.meta.url);
 const manifest = JSON.parse(readFileSync(join(process.env.CONTENT_DIR ?? "content", "manifest.json"), "utf8"));
+const astroPackage = require.resolve("astro/package.json");
+const astroCli = join(dirname(astroPackage), require(astroPackage).bin.astro);
+
+function build(cwd, outDir) {
+  return execFileSync(process.execPath, [astroCli, "build", "--outDir", outDir], {
+    cwd,
+    env: { ...process.env, CONTENT_DIR: resolve(process.env.CONTENT_DIR ?? "content"), PROJECT_METADATA: "offline", ASTRO_TELEMETRY_DISABLED: "1" },
+  });
+}
 
 before(() => {
   dist = mkdtempSync(join(tmpdir(), "geo-build-test-"));
-  const astroPackage = require.resolve("astro/package.json");
-  const cli = join(dirname(astroPackage), require(astroPackage).bin.astro);
-  execFileSync(process.execPath, [cli, "build", "--outDir", dist], {
-    env: { ...process.env, PROJECT_METADATA: "offline", ASTRO_TELEMETRY_DISABLED: "1" },
-  });
+  build(process.cwd(), dist);
 });
 
 after(() => {
@@ -51,6 +56,48 @@ function page(relativePath) {
 test("every generated article has exactly one page H1", () => {
   for (const { slug } of manifest.blog) {
     assertArticleH1(documentAt(`blog/${slug}/index.html`), slug);
+  }
+});
+
+test("both URL forms of published articles win over configured external redirects", () => {
+  const fixture = mkdtempSync(join(tmpdir(), "geo-redirect-test-"));
+  try {
+    for (const path of ["astro.config.mjs", "package.json", "tsconfig.json", "src", "public", "data"]) {
+      cpSync(path, join(fixture, path), { recursive: true });
+    }
+    symlinkSync(resolve("node_modules"), join(fixture, "node_modules"), "dir");
+    symlinkSync(resolve("assets"), join(fixture, "assets"), "dir");
+    const config = parseYaml(readFileSync("config.yaml", "utf8"));
+    const posts = manifest.blog.slice(0, 20);
+    assert.ok(posts.length >= 2);
+    const destination = "https://example.test/migrated/";
+    const migrated = "/blog/redirect-test-migrated-article/";
+    config.redirects[migrated] = destination;
+    for (const [index, { slug }] of posts.entries()) {
+      config.redirects[`/blog/${slug}${index % 2 === 0 ? "/" : ""}`] = destination;
+    }
+    const aliases = ["/blog/*", "/blog/:slug/", `/blog/old/../${posts[0].slug}/`];
+    for (const path of aliases) config.redirects[path] = destination;
+    writeFileSync(join(fixture, "config.yaml"), stringifyYaml(config));
+    build(fixture, "dist");
+
+    const rules = readFileSync(join(fixture, "dist/_redirects"), "utf8").trim().split("\n").map((line) => line.split(/\s+/));
+    const rulesFor = (path) => rules.filter(([from]) => from === path);
+    for (const { slug } of posts) {
+      const bare = `/blog/${slug}`;
+      assert.deepEqual(rulesFor(`${bare}/`), []);
+      assert.deepEqual(rulesFor(bare), [[bare, `${bare}/`, "301"]]);
+      assertArticleH1(parse(readFileSync(join(fixture, `dist${bare}/index.html`), "utf8")), slug);
+    }
+    for (const path of [migrated, migrated.slice(0, -1)]) {
+      assert.deepEqual(rulesFor(path), [[path, destination, "301"]]);
+    }
+    assert.deepEqual(rules.filter(([, to]) => to === destination).map(([from]) => from), [migrated, migrated.slice(0, -1)]);
+    for (const rule of readFileSync(join(dist, "_redirects"), "utf8").trim().split("\n")) {
+      assert.ok(rules.some((fields) => fields.join(" ") === rule), rule);
+    }
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
   }
 });
 
