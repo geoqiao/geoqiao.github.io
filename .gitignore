@@ -27,4 +27,9 @@ venv/
 /dist/
 /build/
 /.astro/
+.cloudflare/
+.wrangler/
+.dev.vars*
+.env
+.env.*
 node_modules/

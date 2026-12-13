@@ -39,7 +39,8 @@ class ProductionWorkflowTests(unittest.TestCase):
         by_name = {step["name"]: step for step in steps}
         required = [
             "Test site migration tooling", "Export the content", "Refresh the comment snapshot", "Install site dependencies",
-            "Test the Markdown and static site", "Build the site", "Commit the content",
+            "Test the Markdown and static site", "Check site and Worker types",
+            "Build the site", "Check Cloudflare packages offline", "Commit the content",
             "Report skipped Issues",
         ]
         positions = [list(by_name).index(name) for name in required]
@@ -53,7 +54,7 @@ class ProductionWorkflowTests(unittest.TestCase):
         # The lockfile decides what is installed; the site reads the directory the export wrote.
         self.assertEqual(by_name["Install site dependencies"]["run"], "bun install --frozen-lockfile")
         site = by_name["Build the site"]
-        self.assertEqual(site["run"], "bun run build")
+        self.assertEqual(site["run"], "bun run cloudflare:build")
         self.assertEqual(site["env"]["CONTENT_DIR"], "${{ steps.content.outputs.output }}")
         # Only main commits the content, only when it changed, and only the exported content and its comment snapshot.
         commit = by_name["Commit the content"]["run"]
