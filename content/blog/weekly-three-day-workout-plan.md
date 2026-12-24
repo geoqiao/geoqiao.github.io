@@ -7,7 +7,7 @@ description: 不知道去健身房每天练什么？这份一周三练薄肌训�
 created_date: '2026-12-24'
 update_date: '2026-12-24'
 published_at: '2026-12-24T14:08:53Z'
-updated_at: '2026-12-24T14:08:53Z'
+updated_at: '2026-12-24T15:07:59Z'
 tags:
 - name: fitness
   key: fitness
@@ -22,6 +22,8 @@ tags:
 > 道虽迩，不行不至；事虽小，不为不成。——《荀子·修身》（[原文](https://zh.wikisource.org/wiki/%E8%8D%80%E5%AD%90/%E4%BF%AE%E8%BA%AB%E7%AF%87)）
 
 刚办卡的新手和上班族去健身房，最卡壳的往往是走进器械区后不知道今天练什么。这份一周三练薄肌训练计划把全周收束为 **3 个训练日、11 个经典动作、16 项课表**（标准 38 组，新手首月 32 组），每次练完约 45–60 分钟。下面按天直接照做，动作拿不准就点开 **[boji-club 3D 动作台](https://boji-club.geoqiao.me/)**——支持 0.5× / 0.75× 慢放和逐帧暂停（深蹲另带前 35° / 侧 90° 双视角），点「详情」就能核对发力阶段、呼吸节奏和常见纠错。
+
+![boji-club 3D 动作台桌面实景：高杠杠铃深蹲 3D 雕塑示范与右侧动作要领面板](https://raw.githubusercontent.com/geoqiao/geoqiao.github.io/4f59db420a35c2e5b773fdff28591fdf9c51a466/assets/issues/139/a0d47e654f1c5b85.jpg)
 
 ## 一周三练总览
 
@@ -39,6 +41,8 @@ tags:
 
 标准 **13 组**，新手首月 **10 组**。先完成下肢和水平推主项，再用划船、侧平举和卷腹补齐肩背与核心。
 
+![Day 1 周一 5 项动作 3D 雕塑一览：高杠杠铃深蹲、平板杠铃卧推、坐姿划船、哑铃侧平举、反向卷腹](https://raw.githubusercontent.com/geoqiao/geoqiao.github.io/4f59db420a35c2e5b773fdff28591fdf9c51a466/assets/issues/139/fd845a4f67aa265a.jpg)
+
 | 顺序 | 动作 | 组×次（新手） | 休息 | 核心发力要点 | 3D 演示 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **高杠杠铃深蹲** | 3×5–8（2 组） | 2–3 分钟 | 全脚压实地面、髋膝同屈下蹲，底部收稳腰背，肩与髋同步站起 | [3D 示范](https://boji-club.geoqiao.me/?slot=mon-1) |
@@ -47,9 +51,13 @@ tags:
 | 4 | **哑铃侧平举** | 2×12–20（同） | 1–2 分钟 | 肘微屈固定，沿体前约 30° 平面画弧抬至肩高，颈肩放松不耸肩 | [3D 示范](https://boji-club.geoqiao.me/?slot=mon-4) |
 | 5 | **反向卷腹** | 2×10–15（同） | 1–2 分钟 | 保持屈膝约 90°，呼气卷起骨盆离垫，回至膝在髋正上方即停 | [3D 示范](https://boji-club.geoqiao.me/?slot=mon-5) |
 
+![Day 1 核心主项动态示范：高杠杠铃深蹲（前 35° 视角循环）](https://raw.githubusercontent.com/geoqiao/geoqiao.github.io/4f59db420a35c2e5b773fdff28591fdf9c51a466/assets/issues/139/42317a17ac3426d9.webp)
+
 ### Day 2（周三）：硬拉 + 垂直推拉 + 后链
 
 标准 **12 组**，新手首月 **10 组**。体能最充沛时先做硬拉，再完成垂直推拉，最后补大腿后侧与肩后束。
+
+![Day 2 周三 5 项动作 3D 雕塑一览：传统杠铃硬拉、站姿杠铃推举、引体向上、坐姿腿弯举、后束飞鸟](https://raw.githubusercontent.com/geoqiao/geoqiao.github.io/4f59db420a35c2e5b773fdff28591fdf9c51a466/assets/issues/139/7c17d2f9436bd10d.jpg)
 
 | 顺序 | 动作 | 组×次（新手） | 休息 | 核心发力要点 | 3D 演示 |
 | --- | --- | --- | --- | --- | --- |
@@ -59,9 +67,13 @@ tags:
 | 4 | **坐姿腿弯举** | 2×10–15（同） | 1–2 分钟 | 膝外侧对准机器转轴、压垫稳压大腿远端，脚跟向下后屈膝约 90° | [3D 示范](https://boji-club.geoqiao.me/?slot=wed-4) |
 | 5 | **后束飞鸟** | 2×12–20（同） | 1–2 分钟 | 胸口贴紧靠垫、固定微屈肘角，双上臂水平画弧展开至肩线即止 | [3D 示范](https://boji-club.geoqiao.me/?slot=wed-5) |
 
+![Day 2 核心主项动态示范：传统杠铃硬拉（侧 90° 视角循环）](https://raw.githubusercontent.com/geoqiao/geoqiao.github.io/4f59db420a35c2e5b773fdff28591fdf9c51a466/assets/issues/139/f0edd4f01bdb0be1.webp)
+
 ### Day 3（周五）：轻组复练 + 上胸 + 补量
 
 标准 **13 组**，新手首月 **12 组**。深蹲与推举用较轻重量复练（与周一/周三分开记重量），坐姿划船原表即 **2×8–12**。
+
+![Day 3 周五 6 项动作 3D 雕塑一览：高杠深蹲（轻）、上斜杠铃卧推、站姿推举（轻）、坐姿划船、哑铃侧平举、反向卷腹](https://raw.githubusercontent.com/geoqiao/geoqiao.github.io/4f59db420a35c2e5b773fdff28591fdf9c51a466/assets/issues/139/f6310164b162ff8b.jpg)
 
 | 顺序 | 动作 | 组×次（新手） | 休息 | 核心发力要点 | 3D 演示 |
 | --- | --- | --- | --- | --- | --- |
@@ -71,6 +83,8 @@ tags:
 | 4 | **坐姿划船** | 2×8–12（同） | 1–2 分钟 | 原表周五为 2 组，躯干竖直、两肘贴肋拉向腹部不摇腰 | [3D 示范](https://boji-club.geoqiao.me/?slot=fri-4) |
 | 5 | **哑铃侧平举** | 2×12–20（同） | 1–2 分钟 | 本周第二次肩中束补量，沿肩胛平面稳定抬至肩高并慢放 | [3D 示范](https://boji-club.geoqiao.me/?slot=fri-5) |
 | 6 | **反向卷腹** | 2×10–15（同） | 1–2 分钟 | 一周收尾核心，呼气卷起骨盆、吸气逐段放回，下背贴垫 | [3D 示范](https://boji-club.geoqiao.me/?slot=fri-6) |
+
+![Day 3 核心主项动态示范：上斜杠铃卧推（30° 上胸发力循环）](https://raw.githubusercontent.com/geoqiao/geoqiao.github.io/4f59db420a35c2e5b773fdff28591fdf9c51a466/assets/issues/139/ee3c4247cfef4c3b.webp)
 
 ## 新手第一个月怎么起步
 
