@@ -3,6 +3,11 @@
   "repository": "geoqiao/geoqiao.github.io",
   "blog": [
     {
+      "issue_number": 139,
+      "slug": "weekly-three-day-workout-plan",
+      "path": "blog/weekly-three-day-workout-plan.md"
+    },
+    {
       "issue_number": 133,
       "slug": "paseo-guide",
       "path": "blog/paseo-guide.md"
