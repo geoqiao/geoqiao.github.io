@@ -1,6 +1,7 @@
 ---
 import appearanceScript from "../../public/assets/js/appearance.js?raw";
 import HeaderControls from "../components/HeaderControls.astro";
+import NavigationScript from "../components/NavigationScript.astro";
 import Search from "../components/Search.astro";
 import { absolute, site } from "../lib/config";
 import { scriptJson } from "../lib/html";
@@ -39,8 +40,9 @@ const webMcpOriginTrial = import.meta.env.WEBMCP_ORIGIN_TRIAL_TOKEN?.trim();
 <head>
   <meta charset="utf-8">
   {webMcpOriginTrial && <meta http-equiv="origin-trial" content={webMcpOriginTrial}>}
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <script is:inline set:html={appearanceScript}></script>
   <title>{title}{title !== site.title && ` · ${site.title}`}</title>
   <meta name="description" content={description}>
   {canonical && <link rel="canonical" href={canonical}>}
@@ -74,7 +76,6 @@ const webMcpOriginTrial = import.meta.env.WEBMCP_ORIGIN_TRIAL_TOKEN?.trim();
   <link rel="apple-touch-icon" href={site.profile.avatar || "/assets/images/favicon.png"}>
   <link rel="alternate" type="application/atom+xml" title={site.title} href="/atom.xml">
   <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-  <script is:inline set:html={appearanceScript}></script>
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/syntax.css">
   <link rel="stylesheet" href="/assets/css/search.css">
@@ -85,12 +86,8 @@ const webMcpOriginTrial = import.meta.env.WEBMCP_ORIGIN_TRIAL_TOKEN?.trim();
       <style set:html={`@font-face{font-family:"Noto Serif SC";src:url(${titleFontHref}) format("woff2");font-weight:600 900;font-display:swap}`}></style>
     </Fragment>
   )}
-  {kind === "home" && (
-    <Fragment>
-      <link rel="preload" href="/assets/fonts/shantell-sans-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-      <link rel="stylesheet" href="/assets/css/home.css">
-    </Fragment>
-  )}
+  {kind === "home" && <link rel="stylesheet" href="/assets/css/home.css">}
+  <link rel="stylesheet" href="/assets/css/screen.css">
   <script is:inline src="/assets/js/site.js" defer></script>
   <script is:inline src="/assets/js/search.js" data-search-index="/search.json" defer></script>
   {jsonLd && <script is:inline type="application/ld+json" set:html={scriptJson(jsonLd)}></script>}
@@ -125,6 +122,7 @@ const webMcpOriginTrial = import.meta.env.WEBMCP_ORIGIN_TRIAL_TOKEN?.trim();
       </div>
     </header>
   )}
+  {kind !== "home" && <NavigationScript />}
   <Search />
   <div class="site-surface">
     <main id="main-content" tabindex="-1"><slot /></main>

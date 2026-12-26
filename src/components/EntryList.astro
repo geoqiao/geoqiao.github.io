@@ -15,7 +15,12 @@ const { posts, descriptions = false } = Astro.props;
       <time datetime={post.createdDate}>{post.createdDate}</time>
       <div class="entry-copy">
         <h2><a href={post.path}>{post.title} <span class="entry-arrow" aria-hidden="true">↗</span></a></h2>
-        {descriptions && post.description && <p class="entry-description">{post.description}</p>}
+        {descriptions && post.description && (
+          <details class="entry-summary">
+            <summary aria-label={`摘要 · ${post.title}`}>摘要</summary>
+            <p class="entry-description">{post.description}</p>
+          </details>
+        )}
         <TagLinks tags={post.tags} />
       </div>
     </article>

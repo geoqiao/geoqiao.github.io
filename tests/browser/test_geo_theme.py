@@ -87,7 +87,8 @@ class GeoThemeBrowserTests(unittest.TestCase):
             page.bring_to_front()
             link.hover()
             expect(items.last).to_have_css("opacity", "1")
-            expect(items.first).to_have_css("opacity", "0.44")
+            expect(items.first).to_have_css("opacity", "1")
+            expect(link.locator("img")).not_to_have_css("transform", "none")
             page.mouse.move(0, 0)
             expect(items.first).to_have_css("opacity", "1")
             link.click()
@@ -111,7 +112,7 @@ class GeoThemeBrowserTests(unittest.TestCase):
     def test_project_layout_resizes_without_horizontal_overflow(self):
         with self.page() as page:
             grid = page.locator(".project-grid")
-            for width, columns in ((390, 1), (500, 2), (768, 3), (999, 3), (1000, 3), (1440, 3), (1920, 3)):
+            for width, columns in ((320, 1), (390, 1), (500, 1), (743, 1), (744, 2), (1440, 2), (1920, 2)):
                 with self.subTest(width=width):
                     page.set_viewport_size({"width": width, "height": 844})
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
@@ -141,7 +142,7 @@ class GeoThemeBrowserTests(unittest.TestCase):
             page.get_by_role("dialog").locator("input").fill("Python")
             expect(page.get_by_role("dialog").get_by_role("link").first).to_be_visible()
             page.keyboard.press("Escape")
-            page.locator(".annotation-link").first.click()
+            page.locator(".intro-link").first.click()
             expect(page.locator("main")).to_be_visible()
             self.assertEqual(errors, [])
 
@@ -191,51 +192,53 @@ class GeoThemeBrowserTests(unittest.TestCase):
             page.keyboard.press("Escape")
             expect(search).to_be_focused()
 
-    def test_compact_header_hides_on_scroll_down_and_returns_on_scroll_up(self):
+    def test_compact_header_stays_visible_while_scrolling(self):
         with self.page() as page:
             page.set_viewport_size({"width": 390, "height": 800})
             page.goto(self.origin + "/blog/")
             header = page.locator(".site-header")
-            for y, hidden in ((1200, True), (900, False), (1600, True)):
+            for y in (1200, 900, 1600, 0):
                 page.evaluate("y => scrollTo(0, y)", y)
-                page.wait_for_function(
-                    "hidden => document.querySelector('.site-header').classList.contains('is-hidden') === hidden",
-                    arg=hidden,
-                )
-            page.evaluate("scrollTo(0, 0)")
-            expect(header).not_to_have_class(re.compile("is-hidden"))
-            page.evaluate("scrollTo(0, 1200)")
-            page.wait_for_function("document.querySelector('.site-header').classList.contains('is-hidden')")
-            page.get_by_role("button", name="Menu", exact=True).focus()
-            expect(header).not_to_have_class(re.compile("is-hidden"))
-            page.set_viewport_size({"width": 1440, "height": 1000})
-            expect(header).not_to_have_class(re.compile("is-hidden"))
+                self.assertAlmostEqual(header.bounding_box()["y"], 16, delta=1)
+            page.get_by_role("button", name="Menu", exact=True).click()
+            expect(page.locator("#site-navigation")).to_be_visible()
+
+    def test_archive_summaries_work_without_scripts(self):
+        with self.page(java_script_enabled=False) as page:
+            page.goto(self.origin + "/blog/")
+            entry = page.locator(".entry-summary").first
+            expect(entry.locator("p")).not_to_be_visible()
+            entry.locator("summary").press("Enter")
+            expect(entry.locator("p")).to_be_visible()
+            entry.locator("summary").press("Enter")
+            expect(entry.locator("p")).not_to_be_visible()
 
     def test_navigation_layout_and_keyboard_disclosure(self):
         with self.page() as page:
             controls = (".search-toggle", ".theme-toggle")
-            rail_positions = None
+            header_positions = None
             for path in ("/blog/", "/projects/", "/tags/", "/about/"):
                 with self.subTest(path=path):
                     page.goto(self.origin + path)
                     navigation = page.locator("#site-navigation")
                     expect(navigation.locator('[aria-current="page"]')).to_have_count(1)
                     box = navigation.bounding_box()
-                    main_x = page.locator("main").bounding_box()["x"]
-                    self.assertLess(box["x"] + box["width"], main_x)
-                    # Search and appearance sit together under the rail links and stay put while scrolling.
+                    header = page.locator(".site-header").bounding_box()
+                    self.assertAlmostEqual(header["x"] + header["width"] / 2, 720, delta=1)
                     positions = [page.locator(selector).bounding_box() for selector in controls]
                     search, theme = positions
-                    self.assertGreaterEqual(search["y"], box["y"] + box["height"])
+                    self.assertGreaterEqual(search["x"], box["x"] + box["width"])
                     self.assertAlmostEqual(search["y"], theme["y"], delta=1)
-                    self.assertLess(theme["x"] + theme["width"], main_x)
+                    self.assertAlmostEqual(search["y"], box["y"], delta=1)
+                    self.assertEqual(search["width"], 44)
+                    self.assertEqual(theme["width"], 44)
                     page.mouse.wheel(0, 1200)
                     page.wait_for_function("scrollY > 0 || document.documentElement.scrollHeight <= innerHeight")
                     self.assertAlmostEqual(page.locator(".search-toggle").bounding_box()["y"], search["y"], delta=1)
                     page.evaluate("scrollTo(0, 0)")
-                    if rail_positions is None:
-                        rail_positions = positions
-                    for box, first in zip(positions, rail_positions):
+                    if header_positions is None:
+                        header_positions = positions
+                    for box, first in zip(positions, header_positions):
                         for dimension in ("x", "width", "height"):
                             self.assertAlmostEqual(box[dimension], first[dimension], delta=1)
 
@@ -264,11 +267,11 @@ class GeoThemeBrowserTests(unittest.TestCase):
 
     def test_appearance_palettes_with_and_without_scripts(self):
         palettes = {
-            "light": ("#a72f6a", "#ead6e0", ["#416eaa", "#328052", "#8953a7"]),
-            "dark": ("#4faf90", "#203d32", ["#6f9ad6", "#4fa874", "#b087cf"]),
+            "light": ("#a72f6a", "#ead6e0", "rgb(255, 255, 255)"),
+            "dark": ("#4faf90", "#203d32", "rgb(9, 9, 11)"),
         }
         for scripts in (True, False):
-            for scheme, (accent, selection, notes) in palettes.items():
+            for scheme, (accent, selection, canvas) in palettes.items():
                 with self.subTest(scripts=scripts, scheme=scheme), self.page(
                     java_script_enabled=scripts, color_scheme=scheme
                 ) as page:
@@ -279,17 +282,9 @@ class GeoThemeBrowserTests(unittest.TestCase):
                         }""")
 
                     self.assertEqual(palette(), [accent, selection])
-                    self.assertEqual(page.locator(".annotation-link").evaluate_all("""elements =>
-                        elements.map(element => getComputedStyle(element).getPropertyValue('--note').trim())
-                    """), notes)
-                    highlights = {}
-                    for width in (390, 1440):
-                        page.set_viewport_size({"width": width, "height": 1000})
-                        highlights[width] = page.locator(".annotation-word").evaluate_all("""elements =>
-                            elements.map(element => getComputedStyle(element).backgroundImage)
-                        """)
-                        self.assertEqual(len(set(highlights[width])), 3)
-                    self.assertEqual(highlights[390], highlights[1440])
+                    expect(page.locator("body")).to_have_css("background-color", canvas)
+                    expect(page.locator(".home-art svg")).to_be_visible()
+                    expect(page.locator(".project-grid-logo")).to_have_count(6)
                     page.goto(self.origin + "/blog/")
                     self.assertEqual(palette(), [accent, selection])
 
