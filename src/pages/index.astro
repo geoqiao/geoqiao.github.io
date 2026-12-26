@@ -1,4 +1,5 @@
 ---
+import HomeArt from "../components/HomeArt.astro";
 import Intro from "../components/Intro.astro";
 import Base from "../layouts/Base.astro";
 import { site } from "../lib/config";
@@ -40,6 +41,7 @@ const lists: { id: string; title: string; posts: Post[]; all?: boolean }[] = [
     {site.profile.avatar && <a class="home-signature" href="/about/" aria-label={`About ${site.author}`}><img class="home-avatar" src={site.profile.avatar} alt="" width="88" height="88"></a>}
   </div>
   <Intro />
+  <HomeArt />
 </header>
 {projects.length > 0 && (
   <section class="home-section home-projects" aria-labelledby="projects-title">
@@ -51,6 +53,7 @@ const lists: { id: string; title: string; posts: Post[]; all?: boolean }[] = [
       {projects.map((project) => (
         <li>
           <a href={project.path}>
+            {project.image && <img class="project-grid-logo" src={project.image} width="48" height="48" alt="">}
             <span class="project-grid-title">
               <span class="project-grid-name">{project.homeTitle}</span><span class="project-grid-arrow" aria-hidden="true">↗</span>
             </span>
