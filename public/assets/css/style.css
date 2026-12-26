@@ -316,7 +316,6 @@ main { min-height: calc(100svh - 220px); }
   .reading-margin nav { scroll-behavior: smooth; }
   a, button { transition: color .16s ease, background-color .16s ease; }
   /* A light cross-fade between pages. The title of the article just opened (see site.js) glides to the heading. */
-  @view-transition { navigation: auto; }
   ::view-transition-group(*) { animation-duration: 220ms; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
   .article-heading h1 { view-transition-name: post-title; }
 }
