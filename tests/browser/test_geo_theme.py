@@ -167,6 +167,22 @@ class GeoThemeBrowserTests(unittest.TestCase):
                 page.emulate_media(color_scheme=initial)
                 expect(page.locator("html")).to_have_attribute("data-theme", initial)
 
+    def test_navigation_when_destination_css_is_slow(self):
+        with self.page(reduced_motion="no-preference") as page:
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            # Reproduce a cold navigation where the transition opt-in used to arrive late.
+            held = []
+            page.route("**/assets/css/style.css", lambda route: held.append(route))
+            with page.expect_request("**/assets/css/style.css"):
+                page.locator('.home-nav a[href="/blog/"]').click(no_wait_after=True)
+            page.wait_for_timeout(250)
+            held[0].continue_()
+            page.wait_for_url(self.origin + "/blog/")
+            expect(page.locator(".blog-heading")).to_be_visible()
+            page.evaluate("document.activeViewTransition?.finished")
+            self.assertEqual(errors, [])
+
     def test_search_focus_across_navigation_breakpoint(self):
         with self.page() as page:
             page.goto(self.origin + "/blog/")
