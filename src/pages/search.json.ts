@@ -18,7 +18,7 @@ export const GET: APIRoute = async () => {
       description: project.summary,
       tags: project.topics,
       type: "Project",
-      url: project.path,
+      url: project.url,
     })),
   ];
   return new Response(JSON.stringify({ version: 1, items }), {

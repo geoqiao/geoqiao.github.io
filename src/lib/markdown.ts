@@ -12,6 +12,7 @@ import remarkRehype from "remark-rehype";
 import { bundledLanguages, codeToHast } from "shiki";
 import { unified, type Plugin } from "unified";
 import { SKIP, visit } from "unist-util-visit";
+import { origin, projectRedirects } from "./config.ts";
 import { renderDiagram } from "./diagram.ts";
 import { xcodeLight } from "./xcode-light.ts";
 
@@ -87,6 +88,12 @@ function linksAndImages() {
     visit(tree, "element", (node) => {
       if (node.tagName === "a") {
         const href = String(node.properties.href ?? "").trim();
+        const local = href.startsWith(`${origin}/`) ? href.slice(origin.length) : href;
+        if (local.startsWith("/projects/")) {
+          const path = local.split(/[?#]/, 1)[0];
+          const target = projectRedirects.get(path.endsWith("/") ? path : `${path}/`);
+          if (target) node.properties.href = target + local.slice(path.length);
+        }
         // A bare relative link has no stable base in a static site. Keep the
         // text, but do not emit a broken link.
         if (href && !/^([a-z][a-z0-9+.-]*:|\/|#)/i.test(href)) delete node.properties.href;

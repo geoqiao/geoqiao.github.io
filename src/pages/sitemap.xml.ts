@@ -4,11 +4,11 @@ import { posts } from "../lib/content";
 import { escapeHtml } from "../lib/html";
 import { pagePaths, tags } from "../lib/site";
 
-export const GET: APIRoute = async () => {
+export const GET: APIRoute = () => {
   const excluded = new Set(tags.filter((tag) => !tag.indexable).map((tag) => tag.path));
   // The editorial dates exclude GitHub Issue activity such as label and metadata edits.
   const articleDates = new Map(posts.map((post) => [post.path, post.updateDate ?? post.createdDate]));
-  const urls = (await pagePaths())
+  const urls = pagePaths()
     .filter((path) => !excluded.has(path))
     .map((path) => {
       const date = articleDates.get(path);

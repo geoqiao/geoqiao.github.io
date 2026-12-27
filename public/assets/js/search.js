@@ -56,6 +56,10 @@
       const li = document.createElement("li");
       const link = document.createElement("a");
       link.href = item.url;
+      if (link.origin !== location.origin) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
       for (const [className, text] of [
         ["search-result-type", item.type],
         ["search-result-title", item.title],

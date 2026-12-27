@@ -12,14 +12,12 @@ export interface ProjectEntry {
   title: string;
   repository?: string;
   website?: string;
-  schema_type?: "SoftwareApplication" | "WebSite";
   summary?: string;
   home_title?: string;
   home_summary?: string;
   image?: string;
   featured?: boolean;
   order?: number;
-  links?: Link[];
   fallback_metadata?: { language?: string; topics?: string[] };
 }
 
@@ -76,7 +74,18 @@ export const site = {
 };
 
 export const redirectMap: Record<string, string> = config.redirects ?? {};
-export const projectEntries: ProjectEntry[] = config.projects ?? [];
+export const projectEntries = (config.projects ?? []).map((entry) => {
+  const url = entry.website ?? (entry.repository && `https://github.com/${entry.repository}`);
+  if (!url || !/^https:\/\/[^\s]+$/.test(url) || new URL(url).origin === origin) {
+    throw new Error(`Project ${entry.slug} needs an external HTTPS website or GitHub repository`);
+  }
+  return { ...entry, url };
+});
+
+// Keep old bookmarks and links in exported Discussions aligned with the cards.
+export const projectRedirects = new Map(
+  projectEntries.map(({ slug, url }) => [`/projects/${slug}/`, url]),
+);
 
 /** The full address of a path of this site. */
 export function absolute(path: string): string {

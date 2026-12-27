@@ -9,18 +9,16 @@ import tempfile
 import unittest
 from contextlib import contextmanager
 from functools import partial
-from http.server import ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-from scripts.serve_preview import PreviewHandler
 
 
-class QuietHandler(PreviewHandler):
+class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
 
@@ -71,30 +69,37 @@ class GeoThemeBrowserTests(unittest.TestCase):
             expect(projects.get_by_role("link", name="View all")).to_have_attribute("href", "/projects/")
             links = projects.locator(".project-grid a")
             self.assertEqual(links.evaluate_all("links => links.map(link => link.getAttribute('href'))"), [
-                "/projects/escaping/", "/projects/md2xarticle/", "/projects/boji-club/",
-                "/projects/pi-tools/", "/projects/paseo-stuff/", "/projects/pixelstand/",
+                "https://github.com/geoqiao/escaping", "https://md2xarticle.com/", "https://boji-club.geoqiao.me/",
+                "https://github.com/geoqiao/pi-tools", "https://github.com/geoqiao/paseo-stuff", "https://pixelstand.geoqiao.me/",
             ])
             expect(page.locator(".project-deck")).to_have_count(0)
+
+    def assert_external_navigation(self, page, link, activate):
+        destination = link.get_attribute("href")
+        original = page.url
+        expect(link).to_have_attribute("target", "_blank")
+        expect(link).to_have_attribute("rel", "noopener noreferrer")
+        # Intercept the new tab's first request so the test never depends on a remote site.
+        page.context.route(destination, lambda route: route.fulfill(body="Destination", content_type="text/html"))
+        with page.context.expect_page() as popup:
+            activate()
+        expect(popup.value).to_have_url(destination)
+        popup.value.close()
+        page.bring_to_front()
+        expect(page).to_have_url(original)
 
     def test_project_hover_and_one_step_navigation(self):
         with self.page() as page:
             items = page.locator(".project-grid > li")
             link = items.last.get_by_role("link")
-            destination = link.get_attribute("href")
-            with page.context.expect_page() as popup:
-                link.click(modifiers=["ControlOrMeta"])
-            popup.value.bring_to_front()
-            expect(popup.value).to_have_url(self.origin + destination)
-            popup.value.close()
-            page.bring_to_front()
+            self.assert_external_navigation(page, link, lambda: link.click(modifiers=["ControlOrMeta"]))
             link.hover()
             expect(items.last).to_have_css("opacity", "1")
             expect(items.first).to_have_css("opacity", "1")
             expect(link.locator("img")).not_to_have_css("transform", "none")
             page.mouse.move(0, 0)
             expect(items.first).to_have_css("opacity", "1")
-            link.click()
-            expect(page).to_have_url(self.origin + destination)
+            self.assert_external_navigation(page, link, link.click)
             expect(page.locator("main")).to_be_visible()
 
     def test_keyboard_focus_and_enter_open_project(self):
@@ -107,9 +112,7 @@ class GeoThemeBrowserTests(unittest.TestCase):
             link = projects.locator(".project-grid a").first
             expect(link).to_be_focused()
             expect(link).to_have_css("outline-style", "solid")
-            destination = link.get_attribute("href")
-            page.keyboard.press("Enter")
-            expect(page).to_have_url(self.origin + destination)
+            self.assert_external_navigation(page, link, lambda: page.keyboard.press("Enter"))
 
     def test_project_layout_resizes_without_horizontal_overflow(self):
         with self.page() as page:
@@ -126,9 +129,7 @@ class GeoThemeBrowserTests(unittest.TestCase):
             page.set_viewport_size({"width": 390, "height": 844})
             link = page.locator(".project-grid a").first
             expect(link.locator(".project-grid-summary")).to_be_visible()
-            destination = link.get_attribute("href")
-            link.tap()
-            expect(page).to_have_url(self.origin + destination)
+            self.assert_external_navigation(page, link, link.tap)
 
     def test_home_navigation_search_and_appearance(self):
         with self.page(color_scheme="light") as page:
@@ -318,54 +319,51 @@ class GeoThemeBrowserTests(unittest.TestCase):
             expect(link).to_be_focused()
             expect(arrow).to_have_css("transform", "matrix(1, 0, 0, 1, 1.5, -1.5)")
 
-    def test_product_catalog_pages_and_shared_logo(self):
+    def test_catalog_about_and_search_open_external_projects(self):
         with self.page() as page:
-            for slug in ("pi-tools", "escaping", "md2xarticle", "paseo-stuff"):
-                page.goto(self.origin + "/projects/")
-                page.locator(f"#{slug} h2 a").click()
-                expect(page).to_have_url(self.origin + f"/projects/{slug}/")
-                expect(page.locator("h1")).to_be_visible()
-                for width in (390, 768, 1440):
-                    page.set_viewport_size({"width": width, "height": 1000})
+            for path, count in (("/projects/", 6), ("/about/", 3)):
+                page.goto(self.origin + path)
+                expect(page.locator(".project-entry")).to_have_count(count)
+                for width in (320, 390, 768, 1440):
+                    page.set_viewport_size({"width": width, "height": 844})
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
-                page.get_by_role("link", name="所有项目", exact=True).click()
-                expect(page).to_have_url(self.origin + "/projects/")
-            catalog_logo = page.locator("#paseo-stuff .project-logo img").get_attribute("src")
-            featured_logo = page.locator("#md2xarticle .project-logo img").get_attribute("src")
-            page.goto(self.origin + "/projects/paseo-stuff/")
-            self.assertEqual(page.locator("header .brand img").get_attribute("src"), catalog_logo)
-            page.goto(self.origin + "/about/")
-            self.assertEqual(page.locator("#md2xarticle .project-logo img").get_attribute("src"), featured_logo)
-            page.goto(self.origin + "/projects/")
+                link = page.locator("a#md2xarticle")
+                expect(link.locator("img")).to_have_attribute("src", "/assets/images/projects/md2xarticle.svg")
+                self.assert_external_navigation(page, link, link.locator(".project-summary").click)
             page.get_by_role("button", name="Search", exact=True).click()
             page.get_by_role("dialog").locator("input").fill("md2xarticle")
-            page.get_by_role("dialog").get_by_role("link", name=re.compile("md2xarticle")).click()
-            expect(page).to_have_url(self.origin + "/projects/md2xarticle/")
+            link = page.get_by_role("dialog").locator('a[href="https://md2xarticle.com/"]')
+            self.assert_external_navigation(page, link, link.click)
 
-    def test_original_product_media_and_editor(self):
-        with self.page() as page:
-            page.goto(self.origin + "/projects/pi-tools/")
-            page.get_by_role("button", name="方案预览", exact=True).click()
-            expect(page.locator("#ask-screenshot")).to_have_attribute("src", re.compile("ask-preview.png$"))
-            # Chromium exposes clipboard permissions to automation; WebKit does not.
-            if os.getenv("GEO_BROWSER", "chromium") == "chromium":
-                page.context.grant_permissions(["clipboard-read", "clipboard-write"])
-                page.get_by_role("button", name="复制 pi-ask 安装命令").click()
-                self.assertEqual(page.evaluate("navigator.clipboard.readText()"), "pi install npm:@geoqiao/pi-ask")
-                page.locator("[data-open-video]").first.click()
-                page.locator("video").evaluate("v => v.play()")
-                page.wait_for_function("() => {const v=document.querySelector('video'); return v.readyState === 4 && v.seekable.length > 0 && v.seekable.end(0) > 12}", timeout=15000)
-                page.locator("video").evaluate("v => {v.pause(); v.currentTime=12}")
-                page.wait_for_function("document.querySelector('video').currentTime >= 11.9")
-                page.keyboard.press("Escape")
-                expect(page.locator("dialog")).not_to_be_visible()
-            page.goto(self.origin + "/projects/md2xarticle/")
-            # The editor lives on its own site, which refuses to be framed: the page shows a capture that opens it.
-            shot = page.locator("a.preview-shot")
-            expect(shot).to_have_attribute("href", "https://md2xarticle.com/")
-            shot.scroll_into_view_if_needed()
-            page.wait_for_function("document.querySelector('a.preview-shot img').naturalWidth === 1000")
-            expect(page.locator("iframe")).to_have_count(0)
+    def test_footer_icons_and_keyboard_focus(self):
+        for scheme in ("light", "dark"):
+            with self.subTest(scheme=scheme), self.page(color_scheme=scheme) as page:
+                footer = page.get_by_role("navigation", name="Footer links")
+                links = footer.get_by_role("link")
+                names = ["GitHub", "Twitter/X", "视频号", "抖音", "RSS", "escaping"]
+                expect(links).to_have_count(len(names))
+                for i, name in enumerate(names):
+                    link = links.nth(i)
+                    expect(link).to_have_accessible_name(name)
+                    expect(link).to_have_attribute("title", name)
+                    expect(link.locator('svg[aria-hidden="true"][fill="currentColor"] path')).to_have_count(1)
+                expect(links.nth(2)).to_have_attribute("href", "/channels/")
+                expect(links.nth(4)).to_have_attribute("href", "/atom.xml")
+                expect(links.last).to_have_attribute("href", "https://github.com/geoqiao/escaping")
+                for width in (1440, 390, 320):
+                    page.set_viewport_size({"width": width, "height": 844})
+                    boxes = [link.bounding_box() for link in links.all()]
+                    for box in boxes:
+                        self.assertGreaterEqual(min(box["width"], box["height"]), 44)
+                        self.assertTrue(0 <= box["x"] <= width - box["width"])
+                        self.assertAlmostEqual(box["y"], boxes[0]["y"], delta=1)
+                links.first.focus()
+                tab = "Alt+Tab" if sys.platform == "darwin" and os.getenv("GEO_BROWSER") == "webkit" else "Tab"
+                page.keyboard.press(tab)
+                expect(links.nth(1)).to_be_focused()
+                expect(links.nth(1)).to_have_css("outline-style", "solid")
+                links.nth(2).hover()
+                expect(links.nth(2)).not_to_have_css("background-color", "rgba(0, 0, 0, 0)")
 
     def test_article_code_colors_diagram_and_contents(self):
         for scheme, comment in (("light", "rgb(23, 117, 0)"), ("dark", "rgb(139, 148, 158)")):

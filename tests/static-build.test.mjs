@@ -11,7 +11,7 @@ import { PNG } from "pngjs";
 import { parse as parseYaml, stringify as stringifyYaml } from "yaml";
 import { assertArticleH1 } from "../src/integrations/check-links.mjs";
 import { renderComment } from "../src/lib/comments.ts";
-import { renderArticle } from "../src/lib/markdown.ts";
+import { renderArticle, renderMarkdown } from "../src/lib/markdown.ts";
 import { buildTagPages } from "../src/lib/tags.ts";
 
 let dist;
@@ -185,16 +185,41 @@ test("all articles connect their byline, social card, canonical URL and breadcru
   }
 });
 
-test("project pages publish software or community schema using configured URLs", () => {
+test("projects share direct links, and only the catalog remains in the site and sitemap", () => {
   const { projects } = parseYaml(readFileSync("config.yaml", "utf8"));
-  for (const { slug, title, summary, repository, website } of projects) {
-    const structured = schema(page(`projects/${slug}/index.html`));
-    assert.equal(structured["@type"], slug === "boji-club" ? "WebSite" : "SoftwareApplication", slug);
-    assert.equal(structured.name, title, slug);
-    assert.equal(structured.description, summary, slug);
-    assert.equal(structured.url, `${origin}/projects/${slug}/`, slug);
-    if (website) assert.ok(structured.sameAs.includes(website), slug);
-    if (repository) assert.ok(structured.sameAs.includes(`https://github.com/${repository}`), slug);
+  const rules = readFileSync(join(dist, "_redirects"), "utf8").trim().split("\n");
+  const sitemap = readFileSync(join(dist, "sitemap.xml"), "utf8");
+  const search = JSON.parse(readFileSync(join(dist, "search.json"), "utf8"));
+  assert.deepEqual(readdirSync(join(dist, "projects")), ["index.html"]);
+  assert.ok(!readdirSync(join(dist, "assets")).includes("landing"));
+  assert.ok(sitemap.includes(`<loc>${origin}/projects/</loc>`));
+  assert.doesNotMatch(sitemap, /<loc>[^<]+\/projects\/[^<]/);
+  const catalog = page("projects/index.html");
+  const home = page("index.html");
+  const about = page("about/index.html");
+  for (const { slug, title, image, website, repository, featured } of projects) {
+    const url = website ?? `https://github.com/${repository}`;
+    for (const path of [`/projects/${slug}`, `/projects/${slug}/`]) {
+      assert.deepEqual(rules.filter(rule => rule.startsWith(path + " ")), [`${path} ${url} 301`]);
+    }
+    assert.equal(search.items.find(item => item.type === "Project" && item.title === title)?.url, url);
+    for (const nodes of featured ? [home, catalog, about] : [home, catalog]) {
+      const cards = nodes.filter(node => node.tagName === "a" && [...elements(node)].some(
+        child => child.tagName === "img" && attr(child, "src") === image));
+      assert.equal(cards.length, 1, slug);
+      assert.equal(attr(cards[0], "href"), url);
+      assert.equal(attr(cards[0], "target"), "_blank");
+      assert.equal(attr(cards[0], "rel"), "noopener noreferrer");
+    }
+  }
+});
+
+test("articles and feeds resolve legacy project links without editing the export", async () => {
+  const source = "[Pi](/projects/pi-tools?source=blog#usage) [Paseo](https://geoqiao.me/projects/paseo-stuff/) [Other](https://example.org/projects/pi-tools/)";
+  for (const html of [(await renderArticle(source)).html, await renderMarkdown(source, { feed: true })]) {
+    assert.ok(html.includes('href="https://github.com/geoqiao/pi-tools?source=blog#usage"'));
+    assert.ok(html.includes('href="https://github.com/geoqiao/paseo-stuff"'));
+    assert.ok(html.includes('href="https://example.org/projects/pi-tools/"'));
   }
 });
 

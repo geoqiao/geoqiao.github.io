@@ -10,7 +10,7 @@ Projects and About use small identity images instead of screenshot covers. These
 
 The icon for pi-tools was resized directly. Excess transparent padding around escaping and white padding around oh-my-share were trimmed before centering the original marks on square canvases. No new logo design or image generation was used.
 
-Paseo-stuff now uses `paseo-stuff-logo.svg`: the approved prototype's white `p+` on a purple (`#7a48d6`) rounded square. It is a site-owned project mark, not an official Paseo logo. Its glyphs are vector paths, so rendering does not depend on installed fonts. Projects, About and the dedicated homepage use this same file. `md2xarticle.svg` comes from the product's original editor. These additions use no image generation.
+Paseo-stuff now uses `paseo-stuff-logo.svg`: the approved prototype's white `p+` on a purple (`#7a48d6`) rounded square. It is a site-owned project mark, not an official Paseo logo. Its glyphs are vector paths, so rendering does not depend on installed fonts. Home, Projects and About use this same file. `md2xarticle.svg` comes from the product's original editor. These additions use no image generation.
 
 To reproduce the conversions after downloading the linked originals:
 
@@ -21,3 +21,13 @@ magick oh-my-share-logo.png -fuzz 10% -trim +repage -resize 100x100 -background 
 ```
 
 Place the results in `public/assets/images/projects/`. `projects:` in `config.yaml` selects active logos through `image` (`/assets/images/projects/…`). The earlier oh-my-share logo remains a historical asset.
+
+## Footer icons
+
+The six links in `src/components/FooterLinks.astro` use inline paths in the current text color. Sources checked on 2026-12-27.
+
+- GitHub and RSS use Primer Octicons [mark-github-24](https://github.com/primer/octicons/blob/main/icons/mark-github-24.svg) and [rss-24](https://github.com/primer/octicons/blob/main/icons/rss-24.svg) under the [MIT license](octicons-license.txt).
+- X uses the 24-unit mark from [X](https://x.com/).
+- 微信视频号 uses the `icon-logo-medium` path from [视频号助手](https://channels.weixin.qq.com/platform/), [SVG bundle](https://res.wx.qq.com/t/wx_fed/finder/helper/finder-helper-web/res/static/js/942.e5dfd487.js). The viewBox trims the empty margin.
+- 抖音 uses the monochrome `semi-icons-tiktok_logo` path shipped by the [Douyin Open Platform](https://open.douyin.com/portal/home) in its [icon bundle](https://lf-developer-cdn.open-douyin.com/obj/open-platform-scm/ies/tiktok_open_pc/common/vendor.005f53f0.js). See [DouyinFE’s source](https://github.com/DouyinFE/semi-design/blob/main/packages/semi-icons/src/svgs/tiktok_logo.svg) and [MIT license](semi-icons-license.txt).
+- escaping is a simplified monochrome outline of the shared escaping logo above.
