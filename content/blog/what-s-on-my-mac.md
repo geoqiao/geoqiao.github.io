@@ -1,5 +1,8 @@
 ---
-issue_number: 9
+discussion_id: D_kwDOLxLKAM4Asm1g
+discussion_number: 156
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/156
+category: Blog
 type: blog
 title: What's on my Mac
 slug: what-s-on-my-mac

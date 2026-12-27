@@ -1,5 +1,8 @@
 ---
-issue_number: 102
+discussion_id: D_kwDOLxLKAM4Asm2Q
+discussion_number: 186
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/186
+category: Blog
 type: blog
 title: Magpie 是怎么把 Claude 订阅接进 Pi 的
 slug: how-magpie-connects-claude-subscription-to-pi

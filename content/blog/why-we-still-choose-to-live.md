@@ -1,5 +1,8 @@
 ---
-issue_number: 7
+discussion_id: D_kwDOLxLKAM4Asm1e
+discussion_number: 155
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/155
+category: Blog
 type: blog
 title: 总得活着吧？
 slug: why-we-still-choose-to-live

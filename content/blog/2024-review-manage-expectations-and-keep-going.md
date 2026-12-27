@@ -1,5 +1,8 @@
 ---
-issue_number: 29
+discussion_id: D_kwDOLxLKAM4Asm1S
+discussion_number: 147
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/147
+category: Blog
 type: blog
 title: 2024年终总结：控制预期，坚持下去
 slug: 2024-review-manage-expectations-and-keep-going

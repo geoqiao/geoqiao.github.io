@@ -1,5 +1,8 @@
 ---
-issue_number: 104
+discussion_id: D_kwDOLxLKAM4Asm2R
+discussion_number: 187
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/187
+category: Blog
 type: blog
 title: 应该如何总结我过去的 30 年？
 slug: reflections-on-turning-thirty

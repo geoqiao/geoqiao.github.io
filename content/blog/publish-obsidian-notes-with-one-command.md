@@ -1,5 +1,8 @@
 ---
-issue_number: 36
+discussion_id: D_kwDOLxLKAM4Asm2A
+discussion_number: 176
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/176
+category: Blog
 type: blog
 title: 从 Obsidian 到博客：我如何用一条命令把笔记变成网站
 slug: publish-obsidian-notes-with-one-command

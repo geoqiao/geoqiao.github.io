@@ -1,5 +1,8 @@
 ---
-issue_number: 16
+discussion_id: D_kwDOLxLKAM4Asm1r
+discussion_number: 163
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/163
+category: Blog
 type: blog
 title: Vim 不可怕：只学修改、保存、退出三条命令
 slug: vim-don-t-be-afraid

@@ -11,15 +11,16 @@ const old = {
   published_at: "2020-01-01T00:00:00Z", updated_at: "2022-01-01T00:00:00Z",
   markdown_sha256: markdownHash("article"),
 };
-const current = { ...old, published_at: "2025-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z" };
+const current = { slug: old.slug, discussion_id: old.discussion_id, discussion_number: old.discussion_number,
+  published_at: "2025-01-01T00:00:00Z", updated_at: "2026-01-01T00:00:00Z" };
 
-test("migration preserves feed dates until the body changes, including after a slug correction", () => {
+test("migration preserves sitemap order and feed dates until the body changes, including after a slug correction", () => {
   const dates = migrationIndex([old]);
-  assert.deepEqual(dates(current, "article"), { publishedAt: old.published_at, updatedAt: old.updated_at });
+  assert.deepEqual(dates(current, "article"), { sitemapOrder: 14, publishedAt: old.published_at, updatedAt: old.updated_at });
   assert.deepEqual(dates({ ...current, slug: "corrected" }, "revision"),
-    { publishedAt: old.published_at, updatedAt: current.updated_at });
+    { sitemapOrder: 14, publishedAt: old.published_at, updatedAt: current.updated_at });
   assert.deepEqual(dates({ ...current, slug: "new", discussion_id: "D_82", discussion_number: 82 }, "article"),
-    { publishedAt: current.published_at, updatedAt: current.updated_at });
+    { sitemapOrder: Number.MAX_SAFE_INTEGER, publishedAt: current.published_at, updatedAt: current.updated_at });
   assert.throws(() => dates({ ...current, discussion_id: "D_82" }, "article"), /mapping changed/);
   assert.throws(() => dates({ ...current, discussion_number: 82 }, "article"), /mapping changed/);
   assert.throws(() => migrationIndex([old, old]), /duplicate/);

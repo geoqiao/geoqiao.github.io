@@ -1,5 +1,8 @@
 ---
-issue_number: 32
+discussion_id: D_kwDOLxLKAM4Asm1I
+discussion_number: 144
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/144
+category: Blog
 type: blog
 title: Vibe Coding 实战后感 - github_blog with Trae
 slug: vibe-coding-github-blog-with-trae

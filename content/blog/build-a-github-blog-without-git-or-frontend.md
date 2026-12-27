@@ -1,5 +1,8 @@
 ---
-issue_number: 34
+discussion_id: D_kwDOLxLKAM4Asm1U
+discussion_number: 148
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/148
+category: Blog
 type: blog
 title: 不懂Git、不会前端，一个文科生的GitHub Blog
 slug: build-a-github-blog-without-git-or-frontend

@@ -1,5 +1,8 @@
 ---
-issue_number: 73
+discussion_id: D_kwDOLxLKAM4Asm2G
+discussion_number: 181
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/181
+category: Blog
 type: blog
 title: Pi Code Mode 实测：长任务 token 减少 75%，费用降 64%
 slug: is-code-mode-the-future

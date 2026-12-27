@@ -1,5 +1,8 @@
 ---
-issue_number: 25
+discussion_id: D_kwDOLxLKAM4Asm1z
+discussion_number: 169
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/169
+category: Blog
 type: blog
 title: Pandas 数据筛选就用 .loc：条件、多条件和行列筛选
 slug: filter-pandas-dataframes-with-loc

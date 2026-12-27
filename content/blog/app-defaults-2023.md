@@ -1,5 +1,8 @@
 ---
-issue_number: 17
+discussion_id: D_kwDOLxLKAM4Asm1t
+discussion_number: 164
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/164
+category: Blog
 type: blog
 title: App Defaults 2023
 slug: app-defaults-2023

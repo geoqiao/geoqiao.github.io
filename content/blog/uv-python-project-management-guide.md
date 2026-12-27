@@ -1,5 +1,8 @@
 ---
-issue_number: 23
+discussion_id: D_kwDOLxLKAM4Asm1w
+discussion_number: 167
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/167
+category: Blog
 type: blog
 title: uv 是什么、怎么用：Python 版本、依赖和项目管理
 slug: uv-python-project-management-guide
@@ -7,7 +10,7 @@ description: uv 是 Astral 开发的 Python 项目管理和包管理工具。这
 created_date: '2024-09-08'
 update_date: '2024-09-08'
 published_at: '2024-09-08T07:52:02Z'
-updated_at: '2026-10-12T15:26:11Z'
+updated_at: '2026-10-12T15:26:10Z'
 tags:
 - name: python
   key: python

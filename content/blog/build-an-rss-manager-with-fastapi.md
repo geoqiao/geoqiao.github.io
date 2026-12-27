@@ -1,5 +1,8 @@
 ---
-issue_number: 20
+discussion_id: D_kwDOLxLKAM4Asm1u
+discussion_number: 165
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/165
+category: Blog
 type: blog
 title: 基于 fastAPI 的 CRUD 练习- RSS 订阅管理
 slug: build-an-rss-manager-with-fastapi

@@ -30,6 +30,7 @@ export type Post = About & {
   createdDate: string;
   /** The day the author last revised the post; equal to createdDate when never. */
   updateDate: string;
+  sitemapOrder: number;
   publishedAt: string;
   updatedAt: string;
   tags: Tag[];
@@ -80,7 +81,7 @@ function loadManifest(): Manifest {
 
 const manifest = loadManifest();
 const migrations = resolve("content-migrations/discussions.json");
-const dates = migrationIndex(manifest.export_version === 2 && existsSync(migrations)
+const publication = migrationIndex(manifest.export_version === 2 && existsSync(migrations)
   ? JSON.parse(readFileSync(migrations, "utf8")) : []);
 const ids = new Set<string>();
 const numbers = new Set<number>();
@@ -106,7 +107,7 @@ function readEntry(item: Entry, type: "blog" | "about") {
     if (!number || !Number.isSafeInteger(number) || number < 1 || numbers.has(number)
       || typeof id !== "string" || !id.trim() || ids.has(id)
       || url !== `https://github.com/${site.repo}/discussions/${number}`
-      || category !== (type === "blog" ? "Blog" : "Pages") || item.type !== type
+      || category !== (type === "blog" ? site.comments.category : "Pages") || item.type !== type
       || data.discussion_id !== id || data.discussion_number !== number
       || data.discussion_url !== url || data.category !== category) {
       throw new Error(`Invalid Discussion for ${item.path}`);
@@ -128,7 +129,7 @@ export const posts: Post[] = manifest.blog.map((item) => {
     description: data.description,
     createdDate: data.created_date,
     updateDate: data.update_date,
-    ...dates(data, markdown),
+    ...publication(data, markdown),
     tags: data.tags ?? [],
     markdown,
     path: `/blog/${data.slug}/`,

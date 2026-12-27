@@ -32,6 +32,7 @@ export function migrationIndex(entries: Migration[]) {
   }
   return (data: {
     slug: string;
+    issue_number?: number;
     discussion_id?: string;
     discussion_number?: number;
     published_at: string;
@@ -44,6 +45,8 @@ export function migrationIndex(entries: Migration[]) {
       throw new Error(`Discussion mapping changed for ${data.slug}`);
     }
     return {
+      // Keep the frozen sitemap order independently of new Discussion numbers.
+      sitemapOrder: old?.issue_number ?? data.issue_number ?? Number.MAX_SAFE_INTEGER,
       publishedAt: old?.published_at ?? data.published_at,
       updatedAt: old && old.markdown_sha256 === markdownHash(markdown) ? old.updated_at : data.updated_at,
     };

@@ -1,5 +1,8 @@
 ---
-issue_number: 128
+discussion_id: D_kwDOLxLKAM4Asm2T
+discussion_number: 188
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/188
+category: Blog
 type: blog
 title: 别把 AI 养成奏折制造机：我是怎么给 Bot、Worker 和 Skill 分工的
 slug: ai-agent-orchestration-and-division-of-labor
@@ -7,7 +10,7 @@ description: 给 AI 派活别照搬人类公司的“前端岗+后端岗”。�
 created_date: '2026-11-21'
 update_date: '2026-11-21'
 published_at: '2026-11-21T14:16:42Z'
-updated_at: '2026-11-21T14:22:24Z'
+updated_at: '2026-11-21T14:16:42Z'
 tags:
 - name: ai-agent
   key: ai-agent

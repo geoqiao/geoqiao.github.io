@@ -1,5 +1,8 @@
 ---
-issue_number: 83
+discussion_id: D_kwDOLxLKAM4Asm2N
+discussion_number: 183
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/183
+category: Blog
 type: blog
 title: Pi + Codex + Paseo 工作流配置（2026-09）：浏览器自动化、Code Mode 与多模型分工
 slug: pi-codex-paseo-workflow

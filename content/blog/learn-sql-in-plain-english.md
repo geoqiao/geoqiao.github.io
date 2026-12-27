@@ -1,5 +1,8 @@
 ---
-issue_number: 3
+discussion_id: D_kwDOLxLKAM4Asm1Z
+discussion_number: 151
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/151
+category: Blog
 type: blog
 title: 把 SQL 当英语读：select、from、where 和 left join
 slug: learn-sql-in-plain-english

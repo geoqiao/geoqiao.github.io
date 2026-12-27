@@ -2,7 +2,7 @@
 
 Geo is geoqiao.me's own design. Its starting point was Quiet, escaping's built-in theme, at escaping commit `9b16dbbea2dd2dd2a38e742198b0f7300f0404eb`; this is historical provenance, not an upstream to track.
 
-The site is an [Astro](https://astro.build/) project in this repository. escaping exports published content as Markdown (`escaping-site export`, [content export v1](https://github.com/geoqiao/escaping/blob/main/docs/contracts/content-export-v1.md)); the site also accepts the [Discussions export and live comments](discussions.md).
+The site is an [Astro](https://astro.build/) project in this repository. escaping exports published Discussions as Markdown. See [content migration and live comments](discussions.md).
 
 - `src/lib/content.ts` reads the export (`content/`, which the workflow commits, or `CONTENT_DIR`); `src/lib/config.ts` reads `config.yaml`.
 - `src/lib/markdown.ts` renders article bodies with GitHub-flavored Markdown, an HTML allowlist, and code colors at build time. `tests/markdown.test.mjs` guards the allowlist.

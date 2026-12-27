@@ -1,5 +1,8 @@
 ---
-issue_number: 14
+discussion_id: D_kwDOLxLKAM4Asm1p
+discussion_number: 161
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/161
+category: Blog
 type: blog
 title: CS50P Coke Machine 练习：用 Python 循环实现可乐售卖机
 slug: coke-machine-challenge

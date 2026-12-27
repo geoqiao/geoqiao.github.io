@@ -36,7 +36,7 @@ interface Config {
   profile?: { bio?: string; avatar?: string; links?: Link[] };
   paths?: { page_size?: number };
   seo?: { google_search_console?: string; social_image?: string; social_image_alt?: string };
-  comments?: { enabled?: boolean; repo_id?: string; category_id?: string };
+  comments?: { enabled?: boolean; repo_id?: string; category?: string; category_id?: string };
   redirects?: Record<string, string>;
   projects?: ProjectEntry[];
 }
@@ -69,6 +69,7 @@ export const site = {
   comments: {
     enabled: config.comments?.enabled ?? false,
     repoId: config.comments?.repo_id,
+    category: config.comments?.category ?? "Blog",
     categoryId: config.comments?.category_id,
   },
   pageSize: config.paths?.page_size ?? 10,

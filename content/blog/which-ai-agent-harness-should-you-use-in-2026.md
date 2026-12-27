@@ -1,5 +1,8 @@
 ---
-issue_number: 74
+discussion_id: D_kwDOLxLKAM4Asm2I
+discussion_number: 182
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/182
+category: Blog
 type: blog
 title: 2026 年 AI Agent Harness 怎么选：Pi、Codex、Claude Code 评测对比
 slug: which-ai-agent-harness-should-you-use-in-2026

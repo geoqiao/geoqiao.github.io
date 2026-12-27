@@ -1,5 +1,8 @@
 ---
-issue_number: 129
+discussion_id: D_kwDOLxLKAM4Asm2U
+discussion_number: 189
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/189
+category: Blog
 type: blog
 title: Gemini 4 Neon 如何使用 GPT
 slug: how-gemini-4-neon-uses-gpt

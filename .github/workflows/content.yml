@@ -2,8 +2,10 @@ name: Export and check geoqiao.me
 
 on:
   workflow_dispatch:
-  issues:
-    types: [opened, edited, labeled, unlabeled, closed, reopened, deleted, transferred]
+  discussion:
+    types: [created, edited, labeled, unlabeled, category_changed, deleted, transferred]
+  schedule:
+    - cron: "24 3 * * *"
   push:
     paths:
       - ".github/workflows/*.yml"
@@ -32,11 +34,11 @@ concurrency:
 
 jobs:
   build:
-    if: github.event_name != 'issues' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+    if: github.event_name != 'discussion' || !github.event.discussion.author_association || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.discussion.author_association)
     runs-on: ubuntu-latest
     permissions:
       contents: write # The build commits the exported content on main.
-      issues: read
+      discussions: read
     steps:
       - name: Checkout site repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -58,11 +60,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          status=0
-          uvx --python 3.14 escaping-site@0.6.0 export --config config.yaml --output content || status=$?
-          # 2: exported, but some Issues were skipped; the skipped-issues output says which.
-          if [ "$status" -eq 2 ]; then exit 0; fi
-          exit "$status"
+          test -s content-migrations/discussions.json
+          uvx --python 3.14 escaping-site@0.7.0 export --config config.yaml --output content
 
       - name: Install Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
@@ -73,12 +72,6 @@ jobs:
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: "24.24.0"
-
-      - name: Refresh the comment snapshot
-        env:
-          CONTENT_DIR: ${{ steps.content.outputs.output }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/sync-issue-comments.mjs
 
       - name: Install site dependencies
         run: bun install --frozen-lockfile
@@ -115,20 +108,12 @@ jobs:
             echo "Not main; the content is not committed."
             exit 0
           fi
-          git add --all content data/issue-comments
+          git add --all content
           if git diff --cached --quiet; then
             echo "The content has not changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --quiet --message "content: update from Issues"
+          git commit --quiet --message "content: update from Discussions"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
-
-      - name: Report skipped Issues
-        env:
-          SKIPPED: ${{ steps.content.outputs.skipped-issues }}
-        run: |
-          if [ -z "$SKIPPED" ]; then exit 0; fi
-          echo "::error title=Some Issues were not published::Issues $SKIPPED have errors; the job summary says what to fix. Everything else is published."
-          exit 1

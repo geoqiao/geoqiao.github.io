@@ -1,267 +1,1330 @@
 {
-  "export_version": 1,
+  "export_version": 2,
+  "source": "discussions",
   "repository": "geoqiao/geoqiao.github.io",
   "blog": [
     {
-      "issue_number": 139,
+      "discussion_id": "D_kwDOLxLKAM4Asm2b",
+      "discussion_number": 194,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/194",
+      "category": "Blog",
+      "type": "blog",
+      "title": "健身房每天练什么？一周三练薄肌训练计划（附3D动作台）",
       "slug": "weekly-three-day-workout-plan",
+      "description": "不知道去健身房每天练什么？这份一周三练薄肌训练计划整理自《薄肌圣经》，涵盖周一、三、五 11 个经典动作、16 项课表（标准 38 组，新手 32 组），搭配 boji-club.geoqiao.me 3D 动作台慢放示范，看完直接照练。",
+      "created_date": "2026-12-24",
+      "update_date": "2026-12-24",
+      "published_at": "2026-12-24T14:08:53Z",
+      "updated_at": "2026-12-24T15:07:58Z",
+      "tags": [
+        {
+          "name": "fitness",
+          "key": "fitness"
+        },
+        {
+          "name": "workout-plan",
+          "key": "workout-plan"
+        },
+        {
+          "name": "strength-training",
+          "key": "strength-training"
+        },
+        {
+          "name": "boji-club",
+          "key": "boji-club"
+        }
+      ],
       "path": "blog/weekly-three-day-workout-plan.md"
     },
     {
-      "issue_number": 133,
+      "discussion_id": "D_kwDOLxLKAM4Asm2a",
+      "discussion_number": 193,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/193",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Paseo 是什么？怎么用：AI Agent 工作台安装、手机配对与避坑教程（2026）",
       "slug": "paseo-guide",
+      "description": "Paseo（paseo.sh，开源 AI Coding Agent 工作台）中文教程：30 秒讲清定位，覆盖桌面端/CLI/Docker 安装、Git Worktree 并行与常用命令、iOS/Android 扫码配对与 Paseo Relay 加密中继，以及 Agent Profile 分工、社区插件和 Paseo vs Orca 取舍。",
+      "created_date": "2026-11-28",
+      "update_date": "2026-11-28",
+      "published_at": "2026-11-28T08:48:30Z",
+      "updated_at": "2026-11-28T08:48:30Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "pi",
+          "key": "pi"
+        },
+        {
+          "name": "agent-orchestrator",
+          "key": "agent-orchestrator"
+        },
+        {
+          "name": "paseo",
+          "key": "paseo"
+        }
+      ],
       "path": "blog/paseo-guide.md"
     },
     {
-      "issue_number": 132,
+      "discussion_id": "D_kwDOLxLKAM4Asm2Z",
+      "discussion_number": 192,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/192",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Orca 怎么用（附 Orca vs Paseo 对比）：总管 Bot + 静默 Worker 工作流实战",
       "slug": "how-i-use-orca",
+      "description": "从自己同时盯多个 Agent 窗口，到只跟一个总管 Bot 对话：分享我使用 Orca 的极简工作台布局、右侧 Items 审批面板、后台静默 Worker 与定时 Automation 闭环，以及 Orca 与 Paseo 的实际取舍。",
+      "created_date": "2026-11-27",
+      "update_date": "2026-11-27",
+      "published_at": "2026-11-26T16:27:23Z",
+      "updated_at": "2026-11-28T08:58:30Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "paseo",
+          "key": "paseo"
+        },
+        {
+          "name": "orca",
+          "key": "orca"
+        },
+        {
+          "name": "gemini",
+          "key": "gemini"
+        },
+        {
+          "name": "codex",
+          "key": "codex"
+        }
+      ],
       "path": "blog/how-i-use-orca.md"
     },
     {
-      "issue_number": 131,
+      "discussion_id": "D_kwDOLxLKAM4Asm2X",
+      "discussion_number": 191,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/191",
+      "category": "Blog",
+      "type": "blog",
+      "title": "WebMCP 是什么？对用户和网站创作者分别意味着什么",
       "slug": "what-is-webmcp-for-users-and-creators",
+      "description": "用费曼学习法讲清 WebMCP 是什么、对普通网页用户意味着什么，以及对网站创作者和未来 AI 时代曝光（GEO 之后）可能带来哪些变化，附自家 4 个小站的真实改造观察。",
+      "created_date": "2026-11-26",
+      "update_date": "2026-11-26",
+      "published_at": "2026-11-26T15:44:36Z",
+      "updated_at": "2026-11-26T15:44:36Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "browser",
+          "key": "browser"
+        },
+        {
+          "name": "geo",
+          "key": "geo"
+        },
+        {
+          "name": "web",
+          "key": "web"
+        },
+        {
+          "name": "webmcp",
+          "key": "webmcp"
+        }
+      ],
       "path": "blog/what-is-webmcp-for-users-and-creators.md"
     },
     {
-      "issue_number": 130,
+      "discussion_id": "D_kwDOLxLKAM4Asm2V",
+      "discussion_number": 190,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/190",
+      "category": "Blog",
+      "type": "blog",
+      "title": "老板模型与力工模型：遵循性极强是好事还是坏事",
       "slug": "boss-model-vs-worker-model-instruction-following",
+      "description": "从一条真实使用体验的推文出发，思考未来大模型会继续分化成“老板模型”与“力工模型”，还是终将出现“一力破万法”的全能选手；结合前端 Skill 翻车经历，拆解遵循性极强究竟是好事还是坏事。",
+      "created_date": "2026-11-26",
+      "update_date": "2026-11-26",
+      "published_at": "2026-11-26T15:34:35Z",
+      "updated_at": "2026-12-11T18:45:37Z",
+      "tags": [
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "gemini",
+          "key": "gemini"
+        },
+        {
+          "name": "gpt",
+          "key": "gpt"
+        },
+        {
+          "name": "ai-model",
+          "key": "ai-model"
+        },
+        {
+          "name": "frontend",
+          "key": "frontend"
+        }
+      ],
       "path": "blog/boss-model-vs-worker-model-instruction-following.md"
     },
     {
-      "issue_number": 129,
+      "discussion_id": "D_kwDOLxLKAM4Asm2U",
+      "discussion_number": 189,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/189",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Gemini 4 Neon 如何使用 GPT",
       "slug": "how-gemini-4-neon-uses-gpt",
+      "description": "Gemini 4 Neon 调度与配合 GPT 的实战手册：划清 Neon 管 20% 决策创作与 GPT 管 80% 工程执行的边界，附上派活前三问、可直接复制的派工四件套、推理分档与两轮止损习惯。",
+      "created_date": "2026-11-22",
+      "update_date": "2026-11-22",
+      "published_at": "2026-11-22T04:04:02Z",
+      "updated_at": "2026-11-22T04:04:02Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "gemini",
+          "key": "gemini"
+        },
+        {
+          "name": "gpt",
+          "key": "gpt"
+        },
+        {
+          "name": "codex",
+          "key": "codex"
+        },
+        {
+          "name": "prompt-engineering",
+          "key": "prompt-engineering"
+        }
+      ],
       "path": "blog/how-gemini-4-neon-uses-gpt.md"
     },
     {
-      "issue_number": 128,
+      "discussion_id": "D_kwDOLxLKAM4Asm2T",
+      "discussion_number": 188,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/188",
+      "category": "Blog",
+      "type": "blog",
+      "title": "别把 AI 养成奏折制造机：我是怎么给 Bot、Worker 和 Skill 分工的",
       "slug": "ai-agent-orchestration-and-division-of-labor",
+      "description": "给 AI 派活别照搬人类公司的“前端岗+后端岗”。基于 CooperBench、Co-Coder、MAST 等 16 份论文与工程报告及 Orca 实战，拆解按上下文分 Worker、按职能挂 Skill、3 类多 Worker 场景，以及新建常驻 Bot 的 3 条硬门槛与 WIP 上限。",
+      "created_date": "2026-11-21",
+      "update_date": "2026-11-21",
+      "published_at": "2026-11-21T14:16:42Z",
+      "updated_at": "2026-11-21T14:16:42Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "agent-orchestrator",
+          "key": "agent-orchestrator"
+        },
+        {
+          "name": "orca",
+          "key": "orca"
+        },
+        {
+          "name": "multi-agent",
+          "key": "multi-agent"
+        },
+        {
+          "name": "context-engineering",
+          "key": "context-engineering"
+        }
+      ],
       "path": "blog/ai-agent-orchestration-and-division-of-labor.md"
     },
     {
-      "issue_number": 104,
+      "discussion_id": "D_kwDOLxLKAM4Asm2R",
+      "discussion_number": 187,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/187",
+      "category": "Blog",
+      "type": "blog",
+      "title": "应该如何总结我过去的 30 年？",
       "slug": "reflections-on-turning-thirty",
+      "description": "从被动的高中、自由尝试的大学，到工作后的挫折、学习编程与重新关注自己，回看过去三十年的经历，也记下亲人离世的无力，以及对小时候那句“三十岁就能无忧无虑”的重新理解。",
+      "created_date": "2026-11-01",
+      "update_date": "2026-11-01",
+      "published_at": "2026-11-01T15:15:34Z",
+      "updated_at": "2026-11-01T15:15:34Z",
+      "tags": [
+        {
+          "name": "summary",
+          "key": "summary"
+        }
+      ],
       "path": "blog/reflections-on-turning-thirty.md"
     },
     {
-      "issue_number": 102,
+      "discussion_id": "D_kwDOLxLKAM4Asm2Q",
+      "discussion_number": 186,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/186",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Magpie 是怎么把 Claude 订阅接进 Pi 的",
       "slug": "how-magpie-connects-claude-subscription-to-pi",
+      "description": "真实请求由本机的 claude -p 发出。Pi 的工具变成 MCP 工具，Pi 的系统提示词拼在用户的话前面，压缩和会话历史都留在 Pi。",
+      "created_date": "2026-10-25",
+      "update_date": "2026-10-25",
+      "published_at": "2026-10-25T13:48:04Z",
+      "updated_at": "2026-10-25T14:19:42Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "claude-code",
+          "key": "claude-code"
+        },
+        {
+          "name": "pi",
+          "key": "pi"
+        }
+      ],
       "path": "blog/how-magpie-connects-claude-subscription-to-pi.md"
     },
     {
-      "issue_number": 100,
+      "discussion_id": "D_kwDOLxLKAM4Asm2P",
+      "discussion_number": 185,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/185",
+      "category": "Blog",
+      "type": "blog",
+      "title": "MCP 为什么费 token？Pi 为什么态度大转变",
       "slug": "why-mcp-costs-tokens-and-why-pi-changed-its-mind",
+      "description": "MCP 的 token 开销在工具说明和工具输出两处；Pi 作者曾因此拒绝 MCP，2026 年 9 月 Pi 却借 Code Mode 内置了它。",
+      "created_date": "2026-10-15",
+      "update_date": "2026-10-15",
+      "published_at": "2026-10-15T15:07:06Z",
+      "updated_at": "2026-10-15T15:07:06Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "pi",
+          "key": "pi"
+        },
+        {
+          "name": "code-mode",
+          "key": "code-mode"
+        }
+      ],
       "path": "blog/why-mcp-costs-tokens-and-why-pi-changed-its-mind.md"
     },
     {
-      "issue_number": 91,
+      "discussion_id": "D_kwDOLxLKAM4Asm2O",
+      "discussion_number": 184,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/184",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Pi Agent 配置清单（2026-10）：Paseo + Pi + Claude，只留 6 个插件",
       "slug": "whats-on-my-pi-agent-october-2026",
+      "description": "8 月我用 Pi + Herdr + Neovim 在终端里搭了一套 Codex Desktop，两个月后换成了 Paseo + Pi，主力模型也从 GPT 换成 Claude。这篇按功能对照哪些插件被取代、Claude 订阅怎么接进 Pi、内置 Code Mode 的补测结果、六档模型分工，以及还装着的 6 个插件。",
+      "created_date": "2026-10-01",
+      "update_date": "2026-10-01",
+      "published_at": "2026-10-01T16:31:12Z",
+      "updated_at": "2026-11-28T08:58:34Z",
+      "tags": [
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "pi",
+          "key": "pi"
+        },
+        {
+          "name": "paseo",
+          "key": "paseo"
+        }
+      ],
       "path": "blog/whats-on-my-pi-agent-october-2026.md"
     },
     {
-      "issue_number": 83,
+      "discussion_id": "D_kwDOLxLKAM4Asm2N",
+      "discussion_number": 183,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/183",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Pi + Codex + Paseo 工作流配置（2026-09）：浏览器自动化、Code Mode 与多模型分工",
       "slug": "pi-codex-paseo-workflow",
+      "description": "从浏览器自动化、桌面操作、多 Agent 与远程接管、Pi 原生工具改造、提问与用量分析五项功能出发，用图表介绍我的 Pi + Codex + Paseo 配置。结合此前的实测和使用经历，说明对应工具及选择理由。",
+      "created_date": "2026-09-21",
+      "update_date": "2026-09-21",
+      "published_at": "2026-09-21T16:36:44Z",
+      "updated_at": "2026-11-28T08:58:32Z",
+      "tags": [
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "pi",
+          "key": "pi"
+        },
+        {
+          "name": "paseo",
+          "key": "paseo"
+        }
+      ],
       "path": "blog/pi-codex-paseo-workflow.md"
     },
     {
-      "issue_number": 74,
+      "discussion_id": "D_kwDOLxLKAM4Asm2I",
+      "discussion_number": 182,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/182",
+      "category": "Blog",
+      "type": "blog",
+      "title": "2026 年 AI Agent Harness 怎么选：Pi、Codex、Claude Code 评测对比",
       "slug": "which-ai-agent-harness-should-you-use-in-2026",
+      "description": "综合 Databricks、FrontierHarness、HarnessRank、Mercury、Composio 与我的 escaping 实测，从完成率、成本和 Pareto 前沿比较 Pi、Codex、Claude Code 等 Harness，给出 2026 年的选型建议。",
+      "created_date": "2026-09-13",
+      "update_date": "2026-09-13",
+      "published_at": "2026-09-13T14:32:08Z",
+      "updated_at": "2026-10-12T15:26:41Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "pi",
+          "key": "pi"
+        }
+      ],
       "path": "blog/which-ai-agent-harness-should-you-use-in-2026.md"
     },
     {
-      "issue_number": 73,
+      "discussion_id": "D_kwDOLxLKAM4Asm2G",
+      "discussion_number": 181,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/181",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Pi Code Mode 实测：长任务 token 减少 75%，费用降 64%",
       "slug": "is-code-mode-the-future",
+      "description": "在Long-Running 任务中，PI + Code Mode 对比原生工具，累计 token 减少 75%，固定单价估算费用降低 64%；而 PI + 原生工具的 token 消耗是前者的 4 倍，账单消耗是前者的 3 倍。",
+      "created_date": "2026-09-10",
+      "update_date": "2026-09-10",
+      "published_at": "2026-09-10T15:42:23Z",
+      "updated_at": "2026-10-12T15:26:39Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "pi",
+          "key": "pi"
+        },
+        {
+          "name": "code-mode",
+          "key": "code-mode"
+        }
+      ],
       "path": "blog/is-code-mode-the-future.md"
     },
     {
-      "issue_number": 67,
+      "discussion_id": "D_kwDOLxLKAM4Asm2F",
+      "discussion_number": 180,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/180",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Paseo 进阶实战：多 Agent 分工、Profile 配置与手机远程验收流程",
       "slug": "how-i-use-paseo",
+      "description": "重度使用 Paseo 一个月后的进阶工作流：拆解多 Agent 分栏界面、按职责分档的 Agent Profile 配置、手机远程跟进与验收闭环，以及我配合使用的 Pi 扩展。",
+      "created_date": "2026-09-09",
+      "update_date": "2026-09-09",
+      "published_at": "2026-09-08T17:17:48Z",
+      "updated_at": "2026-11-28T08:58:26Z",
+      "tags": [
+        {
+          "name": "pi",
+          "key": "pi"
+        },
+        {
+          "name": "agent-orchestrator",
+          "key": "agent-orchestrator"
+        },
+        {
+          "name": "paseo",
+          "key": "paseo"
+        }
+      ],
       "path": "blog/how-i-use-paseo.md"
     },
     {
-      "issue_number": 62,
+      "discussion_id": "D_kwDOLxLKAM4Asm2E",
+      "discussion_number": 179,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/179",
+      "category": "Blog",
+      "type": "blog",
+      "title": "2026 AI 编程订阅（Coding Plan）对比：Codex、Claude Code、Kimi 怎么选？",
       "slug": "ai-coding-subscriptions-api-value-comparison",
+      "description": "2026 AI 编程订阅（Coding Plan）怎么选，哪个更划算？对比 Codex、Claude Code、Cursor、Kimi 等主流套餐的月费、Token 额度、每百万 Token 成本和 API 等价倍率，并以 DeepSeek API 价格为参照，结合模型能力与满额使用条件，判断是否值得订阅或升级。",
+      "created_date": "2026-09-05",
+      "update_date": "2026-09-05",
+      "published_at": "2026-09-05T09:07:55Z",
+      "updated_at": "2026-10-12T15:26:35Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        }
+      ],
       "path": "blog/ai-coding-subscriptions-api-value-comparison.md"
     },
     {
-      "issue_number": 49,
+      "discussion_id": "D_kwDOLxLKAM4Asm2D",
+      "discussion_number": 178,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/178",
+      "category": "Blog",
+      "type": "blog",
+      "title": "6 款 AI Agent Orchestrator 对比：Paseo、Orca、Codex Desktop、T3 Code 怎么选",
       "slug": "agent-orchestrator-desktop-selection",
+      "description": "如何选择桌面 Agent 管理工具？我按 Pi 支持、GUI、多模型和手机远程接管需求，比较了 Codex Desktop、Orca、T3 Code、Superset、Pigi 与 Paseo，并说明为什么选 Paseo。这是我的试用取舍，不是六款产品的全面评测。",
+      "created_date": "2026-08-09",
+      "update_date": "2026-08-09",
+      "published_at": "2026-08-08T19:20:33Z",
+      "updated_at": "2026-11-28T08:58:28Z",
+      "tags": [
+        {
+          "name": "pi",
+          "key": "pi"
+        },
+        {
+          "name": "agent-orchestrator",
+          "key": "agent-orchestrator"
+        },
+        {
+          "name": "paseo",
+          "key": "paseo"
+        }
+      ],
       "path": "blog/agent-orchestrator-desktop-selection.md"
     },
     {
-      "issue_number": 41,
+      "discussion_id": "D_kwDOLxLKAM4Asm2C",
+      "discussion_number": 177,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/177",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Pi + Herdr + Neovim：把 90% 的 Codex Desktop 装进终端",
       "slug": "terminal-codex-workflow-with-pi-and-herdr",
+      "description": "如果你熟悉终端和 Neovim，想把 Agent、编辑器与并行任务放进同一套工作流，这篇记录了我的 Pi + Herdr 配置分工。读完可以按自己的任务挑选插件，理解代码上下文、Side Chat 和子 Agent 如何配合；它不是开箱即用的 Codex Desktop 替代品。",
+      "created_date": "2026-08-01",
+      "update_date": "2026-08-01",
+      "published_at": "2026-08-01T18:50:25Z",
+      "updated_at": "2026-10-12T15:26:33Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "herdr",
+          "key": "herdr"
+        },
+        {
+          "name": "pi",
+          "key": "pi"
+        },
+        {
+          "name": "terminal-workflow",
+          "key": "terminal-workflow"
+        }
+      ],
       "path": "blog/terminal-codex-workflow-with-pi-and-herdr.md"
     },
     {
-      "issue_number": 36,
+      "discussion_id": "D_kwDOLxLKAM4Asm2A",
+      "discussion_number": 176,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/176",
+      "category": "Blog",
+      "type": "blog",
+      "title": "从 Obsidian 到博客：我如何用一条命令把笔记变成网站",
       "slug": "publish-obsidian-notes-with-one-command",
+      "description": "我在 Obsidian 里写完文章，对 AI 说一句“发出去”，博客就自动更新。这篇拆解三层工作流：Obsidian 负责写作，Claude Code 负责整理和发布，Escaping 负责构建部署。",
+      "created_date": "2026-04-18",
+      "update_date": "2026-04-18",
+      "published_at": "2026-04-18T12:41:36Z",
+      "updated_at": "2026-10-12T15:26:31Z",
+      "tags": [
+        {
+          "name": "claude-code",
+          "key": "claude-code"
+        },
+        {
+          "name": "escaping",
+          "key": "escaping"
+        },
+        {
+          "name": "github-issues",
+          "key": "github-issues"
+        },
+        {
+          "name": "obsidian",
+          "key": "obsidian"
+        },
+        {
+          "name": "workflow",
+          "key": "workflow"
+        }
+      ],
       "path": "blog/publish-obsidian-notes-with-one-command.md"
     },
     {
-      "issue_number": 35,
+      "discussion_id": "D_kwDOLxLKAM4Asm1_",
+      "discussion_number": 175,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/175",
+      "category": "Blog",
+      "type": "blog",
+      "title": "从 Superpowers 学习高质量 AI 协作：一份给策略分析师的 Claude Code 指南",
       "slug": "superpowers-claude-code-guide-for-strategy-analysts",
+      "description": "Superpowers 是一套 agentic skills 框架。这篇讲它的设计哲学和工作流，给数据分析人员 5 个落地实践，以及把 MCP-SQL 查询与分析解耦的省 token 做法，并说明如何在 Claude Code 中安装使用。",
+      "created_date": "2026-04-18",
+      "update_date": "2026-04-18",
+      "published_at": "2026-04-18T12:09:41Z",
+      "updated_at": "2026-10-12T15:26:28Z",
+      "tags": [
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "claude-code",
+          "key": "claude-code"
+        },
+        {
+          "name": "data-analysis",
+          "key": "data-analysis"
+        },
+        {
+          "name": "superpowers",
+          "key": "superpowers"
+        }
+      ],
       "path": "blog/superpowers-claude-code-guide-for-strategy-analysts.md"
     },
     {
-      "issue_number": 34,
+      "discussion_id": "D_kwDOLxLKAM4Asm1U",
+      "discussion_number": 148,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/148",
+      "category": "Blog",
+      "type": "blog",
+      "title": "不懂Git、不会前端，一个文科生的GitHub Blog",
       "slug": "build-a-github-blog-without-git-or-frontend",
+      "description": "escaping 的工作原理，以及如何用 GitHub Issues 写作、通过 GitHub Pages 发布个人博客。",
+      "created_date": "2026-04-05",
+      "update_date": "2026-04-05",
+      "published_at": "2026-04-05T09:48:06Z",
+      "updated_at": "2026-10-12T15:26:26Z",
+      "tags": [
+        {
+          "name": "escaping",
+          "key": "escaping"
+        },
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/build-a-github-blog-without-git-or-frontend.md"
     },
     {
-      "issue_number": 32,
+      "discussion_id": "D_kwDOLxLKAM4Asm1I",
+      "discussion_number": 144,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/144",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Vibe Coding 实战后感 - github_blog with Trae",
       "slug": "vibe-coding-github-blog-with-trae",
+      "description": "我用 Trae IDE 给 github_blog 项目重做了前端，全程 vibe coding，没有手写一行代码。记录为什么选 Trae、两小时的过程，以及对上下文、提示词、回滚和环境隔离的体会。",
+      "created_date": "2026-03-21",
+      "update_date": "2026-03-21",
+      "published_at": "2026-03-21T09:54:26Z",
+      "updated_at": "2026-10-12T15:26:24Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        },
+        {
+          "name": "vibe-coding",
+          "key": "vibe-coding"
+        },
+        {
+          "name": "vscode",
+          "key": "vscode"
+        }
+      ],
       "path": "blog/vibe-coding-github-blog-with-trae.md"
     },
     {
-      "issue_number": 31,
+      "discussion_id": "D_kwDOLxLKAM4Asm1-",
+      "discussion_number": 174,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/174",
+      "category": "Blog",
+      "type": "blog",
+      "title": "2025年终总结：关注自己",
       "slug": "2025-review-focus-on-yourself",
+      "description": "是时候回顾一下了。26年已经到来，祝有缘读到这篇的朋友新年快乐！",
+      "created_date": "2026-02-21",
+      "update_date": "2026-02-21",
+      "published_at": "2026-02-21T14:35:26Z",
+      "updated_at": "2026-08-03T09:44:14Z",
+      "tags": [
+        {
+          "name": "summary",
+          "key": "summary"
+        }
+      ],
       "path": "blog/2025-review-focus-on-yourself.md"
     },
     {
-      "issue_number": 30,
+      "discussion_id": "D_kwDOLxLKAM4Asm18",
+      "discussion_number": 173,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/173",
+      "category": "Blog",
+      "type": "blog",
+      "title": "我喜欢冬天的下午走路去成都的茶馆喝茶",
       "slug": "winter-walks-to-chengdu-teahouses",
+      "description": "带妈妈去杭州、苏州、上海和成都走了一圈之后的记录：我也可以做旅游规划，很喜欢成都的茶馆文化，比起历史文化景点更喜欢自然景点。",
+      "created_date": "2025-02-05",
+      "update_date": "2025-02-05",
+      "published_at": "2025-02-05T12:39:28Z",
+      "updated_at": "2026-10-12T15:26:22Z",
+      "tags": [
+        {
+          "name": "travel",
+          "key": "travel"
+        }
+      ],
       "path": "blog/winter-walks-to-chengdu-teahouses.md"
     },
     {
-      "issue_number": 29,
+      "discussion_id": "D_kwDOLxLKAM4Asm1S",
+      "discussion_number": 147,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/147",
+      "category": "Blog",
+      "type": "blog",
+      "title": "2024年终总结：控制预期，坚持下去",
       "slug": "2024-review-manage-expectations-and-keep-going",
+      "description": "2024 年终总结：回顾这一年的 Python 学习、工作、感情和生活，以及还没做完的事。做事要控制难度、控制预期，然后坚持下去。",
+      "created_date": "2024-12-31",
+      "update_date": "2024-12-31",
+      "published_at": "2024-12-31T15:42:13Z",
+      "updated_at": "2026-10-12T15:26:20Z",
+      "tags": [
+        {
+          "name": "summary",
+          "key": "summary"
+        }
+      ],
       "path": "blog/2024-review-manage-expectations-and-keep-going.md"
     },
     {
-      "issue_number": 28,
+      "discussion_id": "D_kwDOLxLKAM4Asm17",
+      "discussion_number": 172,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/172",
+      "category": "Blog",
+      "type": "blog",
+      "title": "配置 VSCode 的免费 AI 编程助手：Ollama 、Groq和 Continue 扩展",
       "slug": "free-vscode-ai-with-ollama-groq-and-continue",
+      "description": "这篇 issue 展示通过配置 Ollama 和 Continue 扩展，为 VSCode 配置免费、本地的 AI 编程助手。",
+      "created_date": "2024-11-16",
+      "update_date": "2024-11-16",
+      "published_at": "2024-11-16T08:53:27Z",
+      "updated_at": "2026-09-05T11:16:47Z",
+      "tags": [
+        {
+          "name": "copilot",
+          "key": "copilot"
+        },
+        {
+          "name": "vscode",
+          "key": "vscode"
+        }
+      ],
       "path": "blog/free-vscode-ai-with-ollama-groq-and-continue.md"
     },
     {
-      "issue_number": 27,
+      "discussion_id": "D_kwDOLxLKAM4Asm16",
+      "discussion_number": 171,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/171",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Python 环境配置从零开始： uv、pdm 和 VSCode 的最佳实践",
       "slug": "python-setup-with-uv-pdm-and-vscode",
+      "description": "给 Python 新手的环境配置指南：用 uv 或 pdm 管理 Python 版本、虚拟环境和依赖，编辑器用 VSCode，五步完成从安装到添加依赖的配置。",
+      "created_date": "2024-11-03",
+      "update_date": "2024-11-03",
+      "published_at": "2024-11-03T09:53:26Z",
+      "updated_at": "2026-10-12T15:26:18Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        },
+        {
+          "name": "vscode",
+          "key": "vscode"
+        }
+      ],
       "path": "blog/python-setup-with-uv-pdm-and-vscode.md"
     },
     {
-      "issue_number": 26,
+      "discussion_id": "D_kwDOLxLKAM4Asm11",
+      "discussion_number": 170,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/170",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Python 连续型数据怎么分箱：用 optbinning 做最优分箱",
       "slug": "optimal-binning-for-continuous-data-in-python",
+      "description": "在做数据分析时，经常要对连续型数据进行分箱。面临的主要问题是：怎么分箱才是最优的？",
+      "created_date": "2024-10-26",
+      "update_date": "2024-10-26",
+      "published_at": "2024-10-26T09:03:51Z",
+      "updated_at": "2026-10-12T15:26:16Z",
+      "tags": [
+        {
+          "name": "data-analysis",
+          "key": "data-analysis"
+        },
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/optimal-binning-for-continuous-data-in-python.md"
     },
     {
-      "issue_number": 25,
+      "discussion_id": "D_kwDOLxLKAM4Asm1z",
+      "discussion_number": 169,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/169",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Pandas 数据筛选就用 .loc：条件、多条件和行列筛选",
       "slug": "filter-pandas-dataframes-with-loc",
+      "description": "Pandas 筛选 DataFrame 的方法很多，我建议统一用 .loc：能同时筛选行和列，支持多条件、区间和变量条件。文中给出示例代码，也说明 .loc 的两个缺点。",
+      "created_date": "2024-10-07",
+      "update_date": "2024-10-07",
+      "published_at": "2024-10-07T06:42:00Z",
+      "updated_at": "2026-10-12T15:26:14Z",
+      "tags": [
+        {
+          "name": "data-analysis",
+          "key": "data-analysis"
+        },
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/filter-pandas-dataframes-with-loc.md"
     },
     {
-      "issue_number": 24,
+      "discussion_id": "D_kwDOLxLKAM4Asm1y",
+      "discussion_number": 168,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/168",
+      "category": "Blog",
+      "type": "blog",
+      "title": "为 GitHub Pages 个人博客添加 YAML 配置功能 - 基于 Python",
       "slug": "add-yaml-config-to-github-pages-blog",
+      "description": "好长一段时间了，工作上事情很多，很烦。也很久没有写工作以外的 Python 了。趁着假期和一些其他原因，今天又重新捡起了 github blog 这个项目。",
+      "created_date": "2024-10-03",
+      "update_date": "2024-10-03",
+      "published_at": "2024-10-03T11:12:43Z",
+      "updated_at": "2026-10-12T15:26:12Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/add-yaml-config-to-github-pages-blog.md"
     },
     {
-      "issue_number": 23,
+      "discussion_id": "D_kwDOLxLKAM4Asm1w",
+      "discussion_number": 167,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/167",
+      "category": "Blog",
+      "type": "blog",
+      "title": "uv 是什么、怎么用：Python 版本、依赖和项目管理",
       "slug": "uv-python-project-management-guide",
+      "description": "uv 是 Astral 开发的 Python 项目管理和包管理工具。这篇从新手安装 Python、安装三方库的两个难题讲起，介绍 uv 如何管理 Python 版本和项目依赖，以及我为什么没选 conda 和 pdm。",
+      "created_date": "2024-09-08",
+      "update_date": "2024-09-08",
+      "published_at": "2024-09-08T07:52:02Z",
+      "updated_at": "2026-10-12T15:26:10Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/uv-python-project-management-guide.md"
     },
     {
-      "issue_number": 21,
+      "discussion_id": "D_kwDOLxLKAM4Asm1v",
+      "discussion_number": 166,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/166",
+      "category": "Blog",
+      "type": "blog",
+      "title": "使用 Python 和 GitHub Pages 搭建个人博客",
       "slug": "build-a-python-blog-on-github-pages",
+      "description": "用 Python 读取 GitHub Issues、用 marko 转成 HTML、套上模板，再由 GitHub Actions 自动发布到 GitHub Pages：记录我从零搭建个人博客的思路和实现。",
+      "created_date": "2024-05-12",
+      "update_date": "2024-05-12",
+      "published_at": "2024-05-12T09:14:39Z",
+      "updated_at": "2026-10-12T15:26:08Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/build-a-python-blog-on-github-pages.md"
     },
     {
-      "issue_number": 20,
+      "discussion_id": "D_kwDOLxLKAM4Asm1u",
+      "discussion_number": 165,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/165",
+      "category": "Blog",
+      "type": "blog",
+      "title": "基于 fastAPI 的 CRUD 练习- RSS 订阅管理",
       "slug": "build-an-rss-manager-with-fastapi",
+      "description": "用 FastAPI、SQLite 和 SQLAlchemy 做一个 RSS 订阅管理的 CRUD 练习：创建数据库、定义增删查函数、写接口，并在本地运行预览。",
+      "created_date": "2024-05-10",
+      "update_date": "2024-05-10",
+      "published_at": "2024-05-10T15:41:01Z",
+      "updated_at": "2026-10-12T15:26:07Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        },
+        {
+          "name": "rss",
+          "key": "rss"
+        }
+      ],
       "path": "blog/build-an-rss-manager-with-fastapi.md"
     },
     {
-      "issue_number": 1,
+      "discussion_id": "D_kwDOLxLKAM4Asm1W",
+      "discussion_number": 149,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/149",
+      "category": "Blog",
+      "type": "blog",
+      "title": "rye - 好用的Python包管理工具",
       "slug": "rye-python-package-manager-guide",
+      "description": "rye是一个 Python 的包管理器，可以更轻松的管理 Python 项目和虚拟环境，作者是流行 web 框架 flask 的作者Armin Ronacher",
+      "created_date": "2024-01-06",
+      "update_date": "2024-01-06",
+      "published_at": "2024-01-06T07:38:36Z",
+      "updated_at": "2026-10-12T15:25:38Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/rye-python-package-manager-guide.md"
     },
     {
-      "issue_number": 18,
+      "discussion_id": "D_kwDOLxLKAM4Asm1L",
+      "discussion_number": 145,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/145",
+      "category": "Blog",
+      "type": "blog",
+      "title": "VSCode Python 配置：插件、Ruff 格式化和 settings.json",
       "slug": "my-vscode-setup-for-python",
+      "description": "我的 VSCode Python 配置：为什么选 VSCode，装了哪些插件（Jupyter、Rainbow CSV、Ruff 等），以及开启 Ruff 保存时格式化的 settings.json。",
+      "created_date": "2023-12-10",
+      "update_date": "2023-12-10",
+      "published_at": "2023-12-10T07:14:08Z",
+      "updated_at": "2026-10-12T15:26:05Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        },
+        {
+          "name": "vscode",
+          "key": "vscode"
+        }
+      ],
       "path": "blog/my-vscode-setup-for-python.md"
     },
     {
-      "issue_number": 17,
+      "discussion_id": "D_kwDOLxLKAM4Asm1t",
+      "discussion_number": 164,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/164",
+      "category": "Blog",
+      "type": "blog",
+      "title": "App Defaults 2023",
       "slug": "app-defaults-2023",
+      "description": "我的 App Defaults 2023 清单：在 macOS 上日常使用的邮件、笔记、日历、RSS、浏览器、密码管理、编辑器、启动器等默认应用。",
+      "created_date": "2023-11-11",
+      "update_date": "2023-11-11",
+      "published_at": "2023-11-11T09:01:56Z",
+      "updated_at": "2026-10-12T15:26:03Z",
+      "tags": [
+        {
+          "name": "app-defaults",
+          "key": "app-defaults"
+        }
+      ],
       "path": "blog/app-defaults-2023.md"
     },
     {
-      "issue_number": 16,
+      "discussion_id": "D_kwDOLxLKAM4Asm1r",
+      "discussion_number": 163,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/163",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Vim 不可怕：只学修改、保存、退出三条命令",
       "slug": "vim-don-t-be-afraid",
+      "description": "作为一名初学者，遇到问题时经常 Google 相关教程。不可避免的，某些教程默认读者会使用 Vim。",
+      "created_date": "2023-10-22",
+      "update_date": "2023-10-22",
+      "published_at": "2023-10-22T06:52:44Z",
+      "updated_at": "2026-10-12T15:26:01Z",
+      "tags": [
+        {
+          "name": "vim",
+          "key": "vim"
+        }
+      ],
       "path": "blog/vim-don-t-be-afraid.md"
     },
     {
-      "issue_number": 15,
+      "discussion_id": "D_kwDOLxLKAM4Asm1q",
+      "discussion_number": 162,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/162",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Mac 上运行 Windows 应用：我为什么选 VMware 虚拟机",
       "slug": "run-windows-apps-on-mac-with-vmware",
+      "description": "总有一些 app 只有 Windows 版本，最近对象就碰到这样一个问题，不得已只能安装一个虚拟机了。",
+      "created_date": "2023-09-24",
+      "update_date": "2023-09-24",
+      "published_at": "2023-09-24T14:02:41Z",
+      "updated_at": "2026-10-12T15:25:59Z",
+      "tags": [
+        {
+          "name": "windows",
+          "key": "windows"
+        }
+      ],
       "path": "blog/run-windows-apps-on-mac-with-vmware.md"
     },
     {
-      "issue_number": 14,
+      "discussion_id": "D_kwDOLxLKAM4Asm1p",
+      "discussion_number": 161,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/161",
+      "category": "Blog",
+      "type": "blog",
+      "title": "CS50P Coke Machine 练习：用 Python 循环实现可乐售卖机",
       "slug": "coke-machine-challenge",
+      "description": "Coke Machine 是 CS50P 课程 loop 章节的课后练习：用 Python 循环实现一台只收 25、10、5 美分硬币的可乐售卖机。这篇记录任务拆解、分步实现和完整代码。",
+      "created_date": "2023-09-03",
+      "update_date": "2023-09-03",
+      "published_at": "2023-09-03T13:02:25Z",
+      "updated_at": "2026-10-12T15:25:58Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/coke-machine-challenge.md"
     },
     {
-      "issue_number": 13,
+      "discussion_id": "D_kwDOLxLKAM4Asm1o",
+      "discussion_number": 160,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/160",
+      "category": "Blog",
+      "type": "blog",
+      "title": "我的第一个完整的机器学习项目-Titanic总结",
       "slug": "my-first-titanic-machine-learning-project",
+      "description": "记录我第一次参加 Kaggle Titanic 比赛的过程和收获：三次提交，尝试 XGBoost、随机森林和决策树，排名从 12000 名提升到 2300 名（top 16%），附代码示例。",
+      "created_date": "2023-08-31",
+      "update_date": "2023-08-31",
+      "published_at": "2023-08-31T13:47:47Z",
+      "updated_at": "2026-10-12T15:25:56Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/my-first-titanic-machine-learning-project.md"
     },
     {
-      "issue_number": 12,
+      "discussion_id": "D_kwDOLxLKAM4Asm1m",
+      "discussion_number": 159,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/159",
+      "category": "Blog",
+      "type": "blog",
+      "title": "重器轻用：我如何简单地用 Obsidian",
       "slug": "use-obsidian-the-simple-way",
+      "description": "Obsidian 是本地存储、用 Markdown 写作的笔记工具。这篇讲我为什么用它，以及精简后的用法：不用模板，只装 memos 和 PanGu 两个插件，加上双向链接。",
+      "created_date": "2023-08-19",
+      "update_date": "2023-08-19",
+      "published_at": "2023-08-19T07:57:20Z",
+      "updated_at": "2026-10-12T15:25:54Z",
+      "tags": [
+        {
+          "name": "obsidian",
+          "key": "obsidian"
+        }
+      ],
       "path": "blog/use-obsidian-the-simple-way.md"
     },
     {
-      "issue_number": 11,
+      "discussion_id": "D_kwDOLxLKAM4Asm1j",
+      "discussion_number": 158,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/158",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Python环境安装-Anaconda为例",
       "slug": "install-python-with-anaconda",
+      "description": "学习 Python 第一步就是需要安装一个 Python 环境，这可劝退了大部分人。",
+      "created_date": "2023-07-30",
+      "update_date": "2023-07-30",
+      "published_at": "2023-07-30T11:09:46Z",
+      "updated_at": "2026-10-12T15:25:52Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/install-python-with-anaconda.md"
     },
     {
-      "issue_number": 10,
+      "discussion_id": "D_kwDOLxLKAM4Asm1h",
+      "discussion_number": 157,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/157",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Shottr- 原生、轻巧且功能强大的免费macOS截图工具",
       "slug": "shottr-lightweight-macos-screenshot-tool",
+      "description": "Shottr 是一款免费的 macOS 截图工具。这篇记录我的使用体验：区域截图、顺序标记、免费的滚动截图、按 Delete 打码、快捷键 OCR 和贴图。",
+      "created_date": "2023-07-29",
+      "update_date": "2023-07-29",
+      "published_at": "2023-07-29T06:28:23Z",
+      "updated_at": "2026-10-12T15:25:49Z",
+      "tags": [
+        {
+          "name": "macos",
+          "key": "macos"
+        }
+      ],
       "path": "blog/shottr-lightweight-macos-screenshot-tool.md"
     },
     {
-      "issue_number": 9,
+      "discussion_id": "D_kwDOLxLKAM4Asm1g",
+      "discussion_number": 156,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/156",
+      "category": "Blog",
+      "type": "blog",
+      "title": "What's on my Mac",
       "slug": "what-s-on-my-mac",
+      "description": "和大多数人一样，拿到一台MacBook第一件事就是找各种软件，以下是我目前在用的一些。它们的整体使用体验都很不错，且部分软件可以联动形成 workflow ，供大家参考。",
+      "created_date": "2023-07-29",
+      "update_date": "2023-07-29",
+      "published_at": "2023-07-29T06:20:29Z",
+      "updated_at": "2026-10-12T15:25:48Z",
+      "tags": [
+        {
+          "name": "macos",
+          "key": "macos"
+        }
+      ],
       "path": "blog/what-s-on-my-mac.md"
     },
     {
-      "issue_number": 8,
+      "discussion_id": "D_kwDOLxLKAM4Asm1N",
+      "discussion_number": 146,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/146",
+      "category": "Blog",
+      "type": "blog",
+      "title": "基于 GitHub issues 的个人 blog 搭建",
       "slug": "github-issues-blog-setup-guide",
+      "description": "不懂代码、不想花钱也能有个人博客：基于 yihong0618 的 gitblog 项目，用 GitHub Issues 写文章，附操作教程链接和一处需要补充的设置。",
+      "created_date": "2023-07-18",
+      "update_date": "2023-07-18",
+      "published_at": "2023-07-18T13:10:40Z",
+      "updated_at": "2026-10-12T15:25:46Z",
+      "tags": [
+        {
+          "name": "python",
+          "key": "python"
+        }
+      ],
       "path": "blog/github-issues-blog-setup-guide.md"
     },
     {
-      "issue_number": 7,
+      "discussion_id": "D_kwDOLxLKAM4Asm1e",
+      "discussion_number": 155,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/155",
+      "category": "Blog",
+      "type": "blog",
+      "title": "总得活着吧？",
       "slug": "why-we-still-choose-to-live",
+      "description": "世俗价值都是禁不起推敲的，推敲下去觉得活着没意义。",
+      "created_date": "2023-07-15",
+      "update_date": "2023-07-15",
+      "published_at": "2023-07-15T14:40:01Z",
+      "updated_at": "2026-08-03T09:45:47Z",
+      "tags": [],
       "path": "blog/why-we-still-choose-to-live.md"
     },
     {
-      "issue_number": 6,
+      "discussion_id": "D_kwDOLxLKAM4Asm1d",
+      "discussion_number": 154,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/154",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Out of the depth of misfortune comes bliss",
       "slug": "out-of-the-depth-of-misfortune-comes-bliss",
+      "description": "大方无隅",
+      "created_date": "2023-07-15",
+      "update_date": "2023-07-15",
+      "published_at": "2023-07-15T03:34:29Z",
+      "updated_at": "2026-08-02T10:03:02Z",
+      "tags": [],
       "path": "blog/out-of-the-depth-of-misfortune-comes-bliss.md"
     },
     {
-      "issue_number": 5,
+      "discussion_id": "D_kwDOLxLKAM4Asm1b",
+      "discussion_number": 153,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/153",
+      "category": "Blog",
+      "type": "blog",
+      "title": "空调剥削理论的提出",
       "slug": "air-conditioning-exploitation-theory",
+      "description": "一个胡思乱想：从空调制冷原理和能量守恒出发，推出空调长期来看会加剧全球变暖，再谈“空调剥削”的两层含义。",
+      "created_date": "2023-07-15",
+      "update_date": "2023-07-15",
+      "published_at": "2023-07-15T03:25:05Z",
+      "updated_at": "2026-10-12T15:25:44Z",
+      "tags": [],
       "path": "blog/air-conditioning-exploitation-theory.md"
     },
     {
-      "issue_number": 4,
+      "discussion_id": "D_kwDOLxLKAM4Asm1a",
+      "discussion_number": 152,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/152",
+      "category": "Blog",
+      "type": "blog",
+      "title": "关于历史",
       "slug": "history-as-a-rolling-wheel",
+      "description": "吃饭的时候突然想到，把历史比喻成一个车轮真的是生动形象且具体。",
+      "created_date": "2023-07-15",
+      "update_date": "2023-07-15",
+      "published_at": "2023-07-15T03:17:05Z",
+      "updated_at": "2026-08-03T09:45:43Z",
+      "tags": [],
       "path": "blog/history-as-a-rolling-wheel.md"
     },
     {
-      "issue_number": 3,
+      "discussion_id": "D_kwDOLxLKAM4Asm1Z",
+      "discussion_number": 151,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/151",
+      "category": "Blog",
+      "type": "blog",
+      "title": "把 SQL 当英语读：select、from、where 和 left join",
       "slug": "learn-sql-in-plain-english",
+      "description": "学 SQL 的经验分享：知道 select、from、where、left join 这几个英文单词的意思，再把 left join 当成 Excel 的 vlookup，就能读懂 SQL 代码。",
+      "created_date": "2023-07-15",
+      "update_date": "2023-07-15",
+      "published_at": "2023-07-15T03:09:11Z",
+      "updated_at": "2026-10-12T15:25:42Z",
+      "tags": [
+        {
+          "name": "sql",
+          "key": "sql"
+        }
+      ],
       "path": "blog/learn-sql-in-plain-english.md"
     },
     {
-      "issue_number": 2,
+      "discussion_id": "D_kwDOLxLKAM4Asm1X",
+      "discussion_number": 150,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/150",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Excel 学习经验：把函数当方程，用好数据透视表",
       "slug": "practical-excel-learning-tips",
+      "description": "分享我学 Excel 的两个思路：把函数理解成 y=x+2 这样的方程，再用数据透视表的拖、拉、拽完成分析。这些思路同样能用在 SQL 和 Python 的学习中。",
+      "created_date": "2023-07-15",
+      "update_date": "2023-07-15",
+      "published_at": "2023-07-15T02:54:59Z",
+      "updated_at": "2026-10-12T15:25:40Z",
+      "tags": [
+        {
+          "name": "excel",
+          "key": "excel"
+        }
+      ],
       "path": "blog/practical-excel-learning-tips.md"
     }
   ],
   "ideas": [],
   "about": {
-    "issue_number": 42,
+    "discussion_id": "D_kwDOLxLKAM4Asm2c",
+    "discussion_number": 195,
+    "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/195",
+    "category": "Pages",
+    "type": "about",
+    "title": "Hi, I'm Geo Qiao.",
+    "description": "A post-loan strategy analyst in the financial industry building LLM collections agents (Voicebot & Chatbot orchestration), and tinkering with Python, TypeScript, and AI coding workflows.",
     "path": "about.md"
   },
-  "skipped_issues": []
+  "skipped_discussions": []
 }

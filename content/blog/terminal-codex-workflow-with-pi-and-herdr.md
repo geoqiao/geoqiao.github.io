@@ -1,5 +1,8 @@
 ---
-issue_number: 41
+discussion_id: D_kwDOLxLKAM4Asm2C
+discussion_number: 177
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/177
+category: Blog
 type: blog
 title: Pi + Herdr + Neovim：把 90% 的 Codex Desktop 装进终端
 slug: terminal-codex-workflow-with-pi-and-herdr

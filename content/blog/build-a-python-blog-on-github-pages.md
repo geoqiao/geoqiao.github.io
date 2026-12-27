@@ -1,5 +1,8 @@
 ---
-issue_number: 21
+discussion_id: D_kwDOLxLKAM4Asm1v
+discussion_number: 166
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/166
+category: Blog
 type: blog
 title: 使用 Python 和 GitHub Pages 搭建个人博客
 slug: build-a-python-blog-on-github-pages
@@ -7,7 +10,7 @@ description: 用 Python 读取 GitHub Issues、用 marko 转成 HTML、套上模
 created_date: '2024-05-12'
 update_date: '2024-05-12'
 published_at: '2024-05-12T09:14:39Z'
-updated_at: '2026-10-12T15:26:09Z'
+updated_at: '2026-10-12T15:26:08Z'
 tags:
 - name: python
   key: python
