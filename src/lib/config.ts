@@ -16,7 +16,6 @@ export interface ProjectEntry {
   home_title?: string;
   home_summary?: string;
   image?: string;
-  featured?: boolean;
   order?: number;
   fallback_metadata?: { language?: string; topics?: string[] };
 }

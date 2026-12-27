@@ -72,6 +72,7 @@ class GeoThemeBrowserTests(unittest.TestCase):
                 "https://github.com/geoqiao/escaping", "https://md2xarticle.com/", "https://boji-club.geoqiao.me/",
                 "https://github.com/geoqiao/pi-tools", "https://github.com/geoqiao/paseo-stuff", "https://pixelstand.geoqiao.me/",
             ])
+            expect(links.first).to_contain_text("Discussions")
             self.assertNotIn("↗", projects.inner_text())
             expect(page.locator(".project-deck")).to_have_count(0)
 
@@ -321,9 +322,14 @@ class GeoThemeBrowserTests(unittest.TestCase):
 
     def test_catalog_about_and_search_open_external_projects(self):
         with self.page() as page:
-            for path, count in (("/projects/", 6), ("/about/", 3)):
+            for path in ("/projects/", "/about/"):
                 page.goto(self.origin + path)
-                expect(page.locator(".project-entry")).to_have_count(count)
+                expect(page.locator(".project-entry")).to_have_count(6)
+                expect(page.locator("#escaping .project-summary")).to_contain_text("Discussions")
+                if path == "/about/":
+                    expect(page.locator(".about-projects h3")).to_have_text([
+                        "escaping", "md2xarticle", "Boji Club", "pi-tools", "paseo-stuff", "PixelStand",
+                    ])
                 for width in (320, 390, 768, 1440):
                     page.set_viewport_size({"width": width, "height": 844})
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
@@ -342,7 +348,7 @@ class GeoThemeBrowserTests(unittest.TestCase):
                         })"""))
                 link = page.locator("a#md2xarticle")
                 pill = link.locator(".project-destination")
-                expect(pill).to_have_text("官网")
+                expect(pill).to_have_text("Website")
                 page.mouse.move(0, 0)
                 initial = pill.evaluate("element => getComputedStyle(element).backgroundColor")
                 pill.hover()

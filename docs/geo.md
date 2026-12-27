@@ -38,7 +38,7 @@ Markdown images backed by immutable repository attachments or public assets rece
 
 Spectral, JetBrains Mono (5.3.0) and Noto Serif SC (5.3.1) are self-hosted from Fontsource; OFL notices are alongside the font files. Noto Serif SC follows Spectral in an article's own headings only (`.article-heading h1` and `.post-content` h1–h3). It is subset at build time (`src/lib/title-font.ts`, `subset-font`) from Fontsource's `chinese-simplified` 600 file to the characters of each article's headings, written to `/assets/fonts/title/<slug>-<hash>.woff2` (5–22 KB), preloaded and declared in an inline `@font-face` in the page head. There is no font stylesheet and an article without Chinese headings loads nothing. A character outside the font falls back to Songti SC.
 
-Project content lives under `projects:` in `config.yaml`. The homepage grid uses the catalog's order and links. Optional `home_title` and `home_summary` fields supply shorter homepage copy and default to `title` and `summary`. `image` supplies the shared Home, Projects and About logo.
+Project content lives under `projects:` in `config.yaml`. Home and About show every project in catalog order. Optional `home_title` and `home_summary` fields supply shorter copy for both grids and default to `title` and `summary`. `image` supplies the shared Home, Projects and About logo.
 
 Home, Projects, About and search open each project’s HTTPS website in a new tab, falling back to its GitHub repository. The catalog at `/projects/` stays in the sitemap. Keep each `slug` stable so bookmarks with and without the final slash redirect to that same destination. If retiring an entry, preserve both forms by adding its slash-terminated path to `redirects`. The Markdown renderer also resolves existing project links in exported articles and Atom without modifying the export.
 
@@ -55,7 +55,7 @@ Open the local address printed by Astro. Canonical URLs continue to use `https:/
 
 ## Interaction contract
 
-The homepage grid uses one column below 700px of available space and two at 700px and above. Each card is one link. Its pill identifies the destination (官网 for a website or GitHub for a repository). Only the catalog uses inset separators between rows, aligned with the title. Keyboard focus shows an outline. Home and About cards lift slightly on hover or keyboard focus when motion is enabled. Each project opens with one activation and works with JavaScript disabled.
+The homepage grid uses one column below 700px of available space and two at 700px and above. Each card is one link. Its pill identifies the destination (`Website` or `GitHub`). Only the catalog uses inset separators between rows, aligned with the title. Keyboard focus shows an outline. Home and About cards lift slightly on hover or keyboard focus when motion is enabled. Each project opens with one activation and works with JavaScript disabled.
 
 ## Checks
 

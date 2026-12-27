@@ -176,7 +176,7 @@
   .project-destination {
     display: grid;
     place-items: center;
-    min-width: 64px;
+    min-width: 72px;
     min-height: 28px;
     padding: 4px 11px;
     border-radius: 99px;
@@ -354,7 +354,7 @@
     .project-list .project-logo { border-radius: 10px; align-self: start; }
     .project-list .project-entry { padding-block: 16px; }
     .project-list .project-heading { align-self: center; text-wrap: balance; }
-    .project-list .project-destination { grid-row: 1; min-width: 68px; min-height: 30px; font-size: .8125rem; }
+    .project-list .project-destination { grid-row: 1; min-width: 74px; min-height: 30px; font-size: .8125rem; }
     .project-list .project-summary { grid-column-end: -1; font-size: .875rem; line-height: 1.6; text-wrap: balance; }
     .search-dialog { border-radius: 0 0 24px 24px; }
     .article-heading h1 { font-size: 1.625rem; line-height: 1.25; }

@@ -8,7 +8,6 @@ export interface Project {
   summary: string;
   homeTitle: string;
   homeSummary: string;
-  featured: boolean;
   language: string | null;
   topics: string[];
   image: string;
@@ -56,11 +55,10 @@ async function load(): Promise<Project[]> {
         slug: entry.slug,
         title: entry.title,
         url: entry.url,
-        destination: entry.website ? "官网" : "GitHub",
+        destination: entry.website ? "Website" : "GitHub",
         summary: entry.summary ?? "",
         homeTitle: entry.home_title ?? entry.title,
         homeSummary: entry.home_summary ?? entry.summary ?? "",
-        featured: entry.featured ?? false,
         language: fetched?.language || fallback.language || null,
         topics: fetched?.topics.length ? fetched.topics : (fallback.topics ?? []),
         image: entry.image ?? "",

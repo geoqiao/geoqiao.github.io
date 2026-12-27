@@ -7,15 +7,16 @@ interface Props {
 }
 
 const { project, compact = false } = Astro.props;
+const summary = compact ? project.homeSummary : project.summary;
 const Heading = compact ? "h3" : "h2";
 ---
 <a href={project.url} target="_blank" rel="noopener noreferrer"
   class:list={["project-entry", compact && "project-entry--compact"]} id={project.slug}>
   <span class="project-logo" aria-hidden="true">{project.image ? <img src={project.image} width="48" height="48" alt="" loading="lazy" decoding="async"> : <span>{project.title.slice(0, 1).toUpperCase()}</span>}</span>
   <div class="project-heading">
-    <Heading>{project.title}</Heading>
+    <Heading>{compact ? project.homeTitle : project.title}</Heading>
     {project.language && !compact && <span class="project-language">{project.language}</span>}
   </div>
-  {project.summary && <p class="project-summary">{project.summary}</p>}
+  {summary && <p class="project-summary" lang="zh-CN">{summary}</p>}
   <span class="project-destination">{project.destination}</span>
 </a>
