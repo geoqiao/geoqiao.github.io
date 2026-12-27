@@ -26,7 +26,7 @@ export function buildTagPages(posts: readonly Post[]): TagPage[] {
   for (const tag of tags) {
     if (tag.posts.length < 2) continue;
     // Every list was populated in the same post order.
-    const signature = JSON.stringify(tag.posts.map(({ issueNumber }) => issueNumber));
+    const signature = JSON.stringify(tag.posts.map(({ slug }) => slug));
     tag.indexable = !indexedSets.has(signature);
     indexedSets.add(signature);
   }

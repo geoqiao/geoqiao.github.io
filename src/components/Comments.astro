@@ -1,14 +1,19 @@
 ---
-import { commentAvatar, renderComment } from "../lib/comments";
+import { commentAvatar, issueComments, renderComment } from "../lib/comments";
 import { site } from "../lib/config";
+import type { Post } from "../lib/content";
 
 interface Props {
-  issueNumber: number;
-  comments?: ReturnType<typeof import("../lib/comments").issueComments>;
+  post: Post;
 }
 
-const { issueNumber, comments } = Astro.props;
-const issueUrl = `https://github.com/${site.repo}/issues/${issueNumber}`;
+const { post } = Astro.props;
+const discussion = post.discussionNumber !== undefined ? post : null;
+if (discussion && (!site.comments.repoId || !site.comments.categoryId)) {
+  throw new Error("Set comments.repo_id and comments.category_id before enabling Giscus.");
+}
+const comments = post.issueNumber !== undefined ? issueComments(post.issueNumber) : undefined;
+const threadUrl = discussion?.discussionUrl ?? `https://github.com/${site.repo}/issues/${post.issueNumber}`;
 const owner = site.repo.split("/")[0].toLowerCase();
 const entries = await Promise.all((comments ?? []).map(async (comment) => ({
   ...comment,
@@ -23,9 +28,22 @@ const entries = await Promise.all((comments ?? []).map(async (comment) => ({
       <h2 id="comments-title" tabindex="-1">Comments</h2>
       {entries.length > 0 && <span class="comment-count">{entries.length}<span class="visually-hidden"> comments</span></span>}
     </div>
-    <a class="comments-action" href={issueUrl}>Comment on GitHub <span aria-hidden="true">↗</span></a>
+    <a class="comments-action" href={threadUrl}>{discussion ? "View on GitHub" : "Comment on GitHub"} <span aria-hidden="true">↗</span></a>
   </div>
-  {entries.length > 0 ? (
+  {discussion ? (
+    <Fragment>
+      <div class="discussion" data-discussion-id={discussion.discussionId}>
+        <div class="giscus" data-repo={site.repo} data-repo-id={site.comments.repoId}
+          data-category={discussion.category} data-category-id={site.comments.categoryId}
+          data-mapping="number" data-term={discussion.discussionNumber}
+          data-reactions-enabled="1" data-emit-metadata="1" data-lang="zh-CN"></div>
+        <div class="discussion-status" role="status"></div>
+        <button class="comments-action" type="button" hidden>重试</button>
+      </div>
+      <noscript><p class="comments-empty"><a href={threadUrl}>在 GitHub 查看和参与讨论</a></p></noscript>
+      <script is:inline defer src="/assets/js/giscus.js"></script>
+    </Fragment>
+  ) : entries.length > 0 ? (
     <ol class="comment-list" role="list">
       {entries.map((entry) => (
         <li class="comment-entry">
@@ -39,7 +57,7 @@ const entries = await Promise.all((comments ?? []).map(async (comment) => ({
                 <b>{entry.author}</b>
                 {entry.isAuthor && <span class="comment-author-label" lang="en">Author</span>}
               </span>
-              <a class="comment-date" href={`${issueUrl}#issuecomment-${entry.id}`}><time datetime={entry.createdAt}>{entry.createdAt.slice(0, 10)}</time></a>
+              <a class="comment-date" href={`${threadUrl}#issuecomment-${entry.id}`}><time datetime={entry.createdAt}>{entry.createdAt.slice(0, 10)}</time></a>
             </div>
             <div class="comment-body" set:html={entry.html} />
           </div>

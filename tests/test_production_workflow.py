@@ -13,7 +13,37 @@ class ProductionWorkflowTests(unittest.TestCase):
     def setUp(self):
         self.workflow = yaml.safe_load((ROOT / ".github/workflows/content.yml").read_text())
 
+    def test_discussion_cutover(self):
+        staged = yaml.safe_load((ROOT / "docs/content-discussions.yml").read_text())
+        events = staged[True]
+        self.assertEqual(set(events), {"discussion", "workflow_dispatch", "schedule", "push"})
+        self.assertEqual(set(events["discussion"]["types"]), {
+            "created", "edited", "labeled", "unlabeled", "category_changed", "deleted", "transferred",
+        })
+        self.assertIn("giscus.json", events["push"]["paths"])
+        self.assertEqual(staged["permissions"], {})
+        self.assertEqual(staged["concurrency"], self.workflow["concurrency"])
+        job = staged["jobs"]["build"]
+        self.assertEqual(job["permissions"], {"contents": "write", "discussions": "read"})
+        self.assertIn("github.event.discussion.author_association", job["if"])
+        steps = {step["name"]: step for step in job["steps"]}
+        self.assertFalse(steps["Checkout site repository"]["with"]["persist-credentials"])
+        self.assertNotIn("Refresh the comment snapshot", steps)
+        self.assertRegex(steps["Export the content"]["run"],
+                         r"^test -s content-migrations/discussions\.json\nuvx --python 3\.14 escaping-site@\d+\.\d+\.\d+ export --config config.yaml --output content$")
+        self.assertEqual(list(steps)[-5:], ["Test the Markdown and static site", "Check site and Worker types",
+                                           "Build the site", "Check Cloudflare packages offline", "Commit the content"])
+        commit = steps["Commit the content"]["run"]
+        self.assertIn('if [ "$GITHUB_REF" != "refs/heads/main" ]; then', commit)
+        self.assertIn("git add --all content\nif git diff --cached --quiet; then", commit)
+        self.assertNotIn("--force", commit)
+        if "discussion" in self.workflow[True]:
+            self.assertEqual(staged, self.workflow)
+            self.assertFalse((ROOT / ".github/workflows/sync-comments.yml").exists())
+
     def test_content_lifecycle_events_trigger_rebuilds(self):
+        if "discussion" in self.workflow[True]:
+            self.skipTest("Issue workflow retired")
         # PyYAML's YAML 1.1 loader reads the unquoted Actions `on` key as True.
         events = set(self.workflow[True]["issues"]["types"])
         self.assertTrue({
@@ -22,6 +52,8 @@ class ProductionWorkflowTests(unittest.TestCase):
         }.issubset(events), events)
 
     def test_checks_gate_the_content_commit_and_skipped_issues_are_reported(self):
+        if "discussion" in self.workflow[True]:
+            self.skipTest("Issue workflow retired")
         self.assertEqual(self.workflow["permissions"], {})
         jobs = self.workflow["jobs"]
         # Cloudflare publishes on the push; this workflow never deploys.
@@ -71,6 +103,8 @@ class ProductionWorkflowTests(unittest.TestCase):
 
 
     def test_comment_events_refresh_only_public_blog_comments_and_share_the_write_queue(self):
+        if "discussion" in self.workflow[True]:
+            self.skipTest("Issue workflow retired")
         workflow = yaml.safe_load((ROOT / ".github/workflows/sync-comments.yml").read_text())
         self.assertEqual(set(workflow[True]["issue_comment"]["types"]), {"created", "edited", "deleted"})
         self.assertIn("schedule", workflow[True])

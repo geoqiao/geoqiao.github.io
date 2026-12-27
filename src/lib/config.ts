@@ -36,13 +36,13 @@ interface Config {
   profile?: { bio?: string; avatar?: string; links?: Link[] };
   paths?: { page_size?: number };
   seo?: { google_search_console?: string; social_image?: string; social_image_alt?: string };
-  comments?: { enabled?: boolean };
+  comments?: { enabled?: boolean; repo_id?: string; category_id?: string };
   redirects?: Record<string, string>;
   projects?: ProjectEntry[];
 }
 
 // config.yaml is shared with escaping, which reads the repository, the allowed
-// authors and the About Issue from it. The site reads the rest.
+// authors and the About entry from it. The site reads the rest.
 const config = parse(readFileSync(resolve(process.cwd(), "config.yaml"), "utf8")) as Config;
 
 /** The origin without a trailing slash, e.g. https://geoqiao.me */
@@ -68,6 +68,8 @@ export const site = {
   },
   comments: {
     enabled: config.comments?.enabled ?? false,
+    repoId: config.comments?.repo_id,
+    categoryId: config.comments?.category_id,
   },
   pageSize: config.paths?.page_size ?? 10,
 };

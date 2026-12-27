@@ -9,6 +9,7 @@
 
   function setAppearance(theme) {
     root.dataset.theme = theme;
+    document.dispatchEvent(new Event("geo:appearance"));
     themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
   }
   setAppearance(choice || (system.matches ? "dark" : "light"));

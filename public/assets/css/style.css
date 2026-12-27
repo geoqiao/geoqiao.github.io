@@ -248,6 +248,20 @@ main { min-height: calc(100svh - 220px); }
 .comment-count { color: var(--muted); font: .75rem/1.5 var(--mono); }
 .comments-action { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: .8125rem; font-weight: 500; }
 .comments-action:hover { border-color: var(--accent); }
+.discussion[data-state] { margin-top: 16px; min-height: 260px; }
+.discussion .giscus-frame { display: block; width: 100%; border: 0; }
+.discussion:not([data-state="ready"]) .giscus { visibility: hidden; height: 0; overflow: hidden; }
+.discussion[data-state="loading"]::before {
+  content: ""; display: block; height: 108px; border-radius: 12px;
+  background: linear-gradient(var(--paper),var(--paper)) 0 0 / 28% 28px,
+              linear-gradient(var(--paper),var(--paper)) 0 52px / 100% 14px,
+              linear-gradient(var(--paper),var(--paper)) 0 82px / 68% 14px;
+  background-repeat: no-repeat;
+}
+.discussion-status { color: var(--muted); font-size: .9375rem; }
+.discussion button { cursor: pointer; margin-top: 12px; }
+.discussion button[hidden] { display: none; }
+.comments-empty a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
 .comments-empty { color: var(--muted); font-size: .9375rem; margin-top: 18px; }
 .comment-list { list-style: none; padding: 0; margin: 12px 0 0; }
 .comment-entry { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 17px 0; }

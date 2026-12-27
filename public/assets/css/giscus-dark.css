@@ -1,0 +1,13 @@
+@import "./giscus.css";
+
+:root {
+  color-scheme: dark;
+  --canvas: #09090b;
+  --paper: #1b1b1f;
+  --ink: #f5f5f7;
+  --muted: #b2b2bb;
+  --line: #35353b;
+  --accent: #4faf90;
+  --on-accent: #09090b;
+  --danger: #ff939d;
+}

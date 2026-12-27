@@ -1,14 +1,13 @@
 ---
-import Comments from "../components/Comments.astro";
 import ProjectEntry from "../components/ProjectEntry.astro";
 import Base from "../layouts/Base.astro";
-import { absolute, site } from "../lib/config";
+import { absolute } from "../lib/config";
 import { about } from "../lib/content";
 import { renderMarkdown } from "../lib/markdown";
 import { personProfile, personRef } from "../lib/person";
 import { getProjects } from "../lib/projects";
 
-// config.yaml names an About Issue; escaping refuses to export without it.
+// config.yaml names an About page; escaping refuses to export without it.
 if (!about) throw new Error("The export has no About page.");
 const body = await renderMarkdown(about.markdown);
 const featuredProjects = (await getProjects()).filter((project) => project.featured).slice(0, 4);
@@ -38,6 +37,5 @@ const jsonLd = {
     </section>
   )}
   <div class="article-end"><a href="/">Back to Home</a><a href="#top">Back to top ↑</a></div>
-  {site.comments.enabled && <Comments issueNumber={about.issueNumber} />}
 </article>
 </Base>

@@ -8,6 +8,8 @@ on:
     paths:
       - ".github/workflows/*.yml"
       - "config.yaml"
+      - "giscus.json"
+      - "docs/content-discussions.yml"
       - "content-migrations/**"
       - "scripts/**"
       - "tests/**"

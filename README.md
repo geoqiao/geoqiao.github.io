@@ -2,6 +2,10 @@
 
 Status: **active**
 
+The checked-in export and production workflow still use Issues (v1). The reader also supports Discussions (v2). See the [cutover checklist](docs/discussions.md) before changing the source.
+
+当前生产流程仍从 Issues 导出。切换到 Discussions 后，博客按讨论编号加载 Giscus，首页精选按文章 slug 查找。About 不显示评论。切换步骤、时间戳保留和回退方法见[迁移说明](docs/discussions.md)。以下发布步骤适用于 v1。
+
 The site is an [Astro](https://astro.build/) project with its own design, **[Geo](docs/geo.md)**. Content is written in GitHub Issues; [escaping](https://github.com/geoqiao/escaping) exports the published Issues as Markdown and this repository builds every page from them. For local development, run `bun run dev` using the committed content export.
 
 这是站点源码仓库。站点内容来自 GitHub Issues。工作流用 escaping 把已发布的 Issue 导出为 Markdown（`content/`），通过 Astro 构建和 Cloudflare 离线检查后，将 `content/` 与 `data/issue-comments/` 的改动提交回 main。Cloudflare Workers Builds 随 main 提交发布主站。`content/` 由工作流写入，请勿手工修改。
@@ -20,7 +24,7 @@ The site is an [Astro](https://astro.build/) project with its own design, **[Geo
 - `assets/social/`：全站分享图；`seo.social_image` 引用固定 commit 直链，维护步骤见[图片说明](assets/social/README.md)
 - `assets/issues/<issue-number>/`：文章附件原件；正文使用固定 commit 的 GitHub 直链
 - `assets/charts/`：已有 #62 图表与 CSV，保留原路径
-- `content-migrations/`：附件迁移映射与 SHA-256 校验值
+- `content-migrations/`：附件迁移映射与 SHA-256 校验值，以及切换时生成的讨论映射和文章日期基线
 
 附件上传顺序、备份及部署边界见 [附件维护约定](docs/attachments.md)。
 
