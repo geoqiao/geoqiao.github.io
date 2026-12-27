@@ -55,7 +55,7 @@ Open the local address printed by Astro. Canonical URLs continue to use `https:/
 
 ## Interaction contract
 
-The homepage grid uses one column below 700px of available space and two at 700px and above. On hover, the selected logo grows slightly when motion is enabled. Keyboard focus highlights the active link and shows an outline. Reduced motion disables the transitions and arrow movement. Each project opens with one activation and works with JavaScript disabled.
+The homepage grid uses one column below 700px of available space and two at 700px and above. Each card is one link. Its pill identifies the destination (官网 for a website or GitHub for a repository). Only the catalog uses inset separators between rows, aligned with the title. Keyboard focus shows an outline. Home and About cards lift slightly on hover or keyboard focus when motion is enabled. Each project opens with one activation and works with JavaScript disabled.
 
 ## Checks
 

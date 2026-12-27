@@ -72,6 +72,7 @@ class GeoThemeBrowserTests(unittest.TestCase):
                 "https://github.com/geoqiao/escaping", "https://md2xarticle.com/", "https://boji-club.geoqiao.me/",
                 "https://github.com/geoqiao/pi-tools", "https://github.com/geoqiao/paseo-stuff", "https://pixelstand.geoqiao.me/",
             ])
+            self.assertNotIn("↗", projects.inner_text())
             expect(page.locator(".project-deck")).to_have_count(0)
 
     def assert_external_navigation(self, page, link, activate):
@@ -310,14 +311,13 @@ class GeoThemeBrowserTests(unittest.TestCase):
     def test_runtime_reduced_motion_keeps_project_focus(self):
         with self.page() as page:
             link = page.locator(".project-grid a").last
-            arrow = link.locator(".project-grid-arrow")
             link.focus()
             page.emulate_media(reduced_motion="reduce")
             expect(link).to_be_focused()
-            expect(arrow).to_have_css("transform", "none")
+            expect(link).to_have_css("transform", "none")
             page.emulate_media(reduced_motion="no-preference")
             expect(link).to_be_focused()
-            expect(arrow).to_have_css("transform", "matrix(1, 0, 0, 1, 1.5, -1.5)")
+            expect(link).not_to_have_css("transform", "none")
 
     def test_catalog_about_and_search_open_external_projects(self):
         with self.page() as page:
@@ -327,7 +327,27 @@ class GeoThemeBrowserTests(unittest.TestCase):
                 for width in (320, 390, 768, 1440):
                     page.set_viewport_size({"width": width, "height": 844})
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                    cards = page.locator(".project-entry")
+                    self.assertTrue(cards.evaluate_all("""links => links.every(link =>
+                        link.clientHeight >= 44 && link.scrollWidth <= link.clientWidth &&
+                        !link.textContent.includes('↗') && getComputedStyle(link).borderTopWidth === '0px'
+                    )"""))
+                    if path == "/projects/":
+                        expect(page.locator(".project-list")).to_have_css("border-bottom-width", "0px")
+                        self.assertTrue(cards.evaluate_all("""links => links.every((link, index) => {
+                            const rule = getComputedStyle(link, '::before');
+                            if (index === 0) return rule.content === 'none';
+                            const title = link.querySelector('h2').getBoundingClientRect();
+                            return Math.abs(title.left - link.getBoundingClientRect().left - parseFloat(rule.left)) < 1;
+                        })"""))
                 link = page.locator("a#md2xarticle")
+                pill = link.locator(".project-destination")
+                expect(pill).to_have_text("官网")
+                page.mouse.move(0, 0)
+                initial = pill.evaluate("element => getComputedStyle(element).backgroundColor")
+                pill.hover()
+                expect(pill).not_to_have_css("background-color", initial)
+                self.assert_external_navigation(page, link, pill.click)
                 expect(link.locator("img")).to_have_attribute("src", "/assets/images/projects/md2xarticle.svg")
                 self.assert_external_navigation(page, link, link.locator(".project-summary").click)
             page.get_by_role("button", name="Search", exact=True).click()

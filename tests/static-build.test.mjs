@@ -207,6 +207,8 @@ test("projects share direct links, and only the catalog remains in the site and 
       const cards = nodes.filter(node => node.tagName === "a" && [...elements(node)].some(
         child => child.tagName === "img" && attr(child, "src") === image));
       assert.equal(cards.length, 1, slug);
+      const pill = [...elements(cards[0])].find(node => attr(node, "class") === "project-destination");
+      assert.equal(pill?.childNodes[0].value, website ? "官网" : "GitHub", slug);
       assert.equal(attr(cards[0], "href"), url);
       assert.equal(attr(cards[0], "target"), "_blank");
       assert.equal(attr(cards[0], "rel"), "noopener noreferrer");

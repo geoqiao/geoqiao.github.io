@@ -82,8 +82,7 @@
   .project-grid-logo { grid-row: 1 / 3; align-self: center; object-fit: contain; }
   .home-section > .section-heading { margin-bottom: 12px; }
   .home-section > .section-heading > a { font-size: .875rem; font-weight: 500; }
-  .project-grid a { display: grid; align-content: center; height: 100%; min-height: 72px; }
-  .project-grid-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; }
+  .project-grid a { display: grid; height: 100%; min-height: 72px; }
   .project-grid-summary { margin-top: 2px; font-size: .875rem; }
   .home-writing a { line-height: 1.6; }
   .home-writing time { font-size: .75rem; }
@@ -101,7 +100,6 @@
     .site-footer { margin-top: 40px; padding-block: 16px; justify-content: center; }
     .site-footer nav { justify-content: center; }
     .site-footer > div { justify-content: center; gap: 4px 12px; }
-    .project-entry { gap: 12px; }
   }
 
   /* Sticky navigation and page widths */
@@ -152,25 +150,85 @@
   .home-section > .section-heading h2 { font: 650 1.875rem/1.2 var(--sans); letter-spacing: -.02em; }
   .section-heading > a span { font-size: 0; }
   .section-heading > a span::after { content: "›"; font: 400 1.3rem/1 var(--sans); }
-  .project-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 48px; }
-  .project-grid a { grid-template-columns: auto minmax(0,1fr); column-gap: 18px; padding-block: 17px; position: relative; }
-  .project-grid-logo, .project-list .project-logo { width: 60px; height: 60px; border-radius: 14px; box-shadow: 0 0 0 1px #7772, 0 4px 10px #0000000c; background: transparent; }
-  .project-grid-title { font-size: 1.125rem; letter-spacing: -.02em; }
-  .project-grid a:not(:has(.project-grid-logo)) { grid-template-columns: 0 minmax(0,1fr); gap: 0; }
-  .project-grid-arrow, .project-arrow { color: var(--muted); font: 500 1.125rem/1 var(--sans); }
-  .project-grid-arrow { position: absolute; right: 2px; top: calc(50% - .5em); }
-  .project-entry { align-items: center; }
-  .project-entry:is(:hover, :focus-visible), .project-entry:is(:hover, :focus-visible) .project-arrow { color: var(--accent); }
-  .project-grid :is(.project-grid-title,.project-grid-summary) { grid-column: 2; margin-inline-end: 32px; }
   .home-writing a { padding-block: 18px; }
+
+  /* One link per project. The pill labels the destination within that hit area. */
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-top: 14px; }
+  .project-grid a { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; }
+  .project-grid a, .project-entry {
+    align-content: center;
+    color: var(--ink);
+  }
+  .project-grid a, .project-entry--compact {
+    border-radius: 18px;
+    padding: 16px;
+    background: var(--paper);
+  }
+  .project-grid-logo, .project-list .project-logo {
+    width: 56px; height: 56px; border-radius: 13px;
+    box-shadow: 0 0 0 1px #7772, 0 3px 8px #00000008;
+    background: var(--canvas);
+  }
+  .project-grid-title { font-size: 1.0625rem; letter-spacing: -.02em; }
+  .project-grid a:not(:has(.project-grid-logo)) { grid-template-columns: 0 minmax(0, 1fr) auto; }
+  .project-grid-title, .project-heading { grid-column: 2; align-self: end; }
+  .project-grid-summary, .project-summary { grid-column: 2; }
+  .project-destination {
+    display: grid;
+    place-items: center;
+    min-width: 64px;
+    min-height: 28px;
+    padding: 4px 11px;
+    border-radius: 99px;
+    background: light-dark(#e9e9ed, #2b2b31);
+    color: var(--accent);
+    font: 600 .75rem/1.3 var(--sans);
+    white-space: nowrap;
+  }
+  :is(.project-grid a, .project-entry):is(:hover, :focus-visible) .project-destination {
+    background: light-dark(#dedee4, #35353b);
+  }
+  :is(.project-grid a, .project-entry):active .project-destination {
+    background: var(--accent);
+    color: light-dark(white, #071810);
+  }
+  .about-works { container: about-works / inline-size; }
+  .project-entry--compact { column-gap: 12px; }
+  .project-entry--compact .project-summary { grid-column-end: -1; }
+  .project-entry--compact :is(.project-logo, .project-destination) { grid-row: 1; }
+  .project-entry--compact .project-heading { align-self: center; }
+  @container about-works (width >= 660px) {
+    .about-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-entry--compact { align-content: start; }
+    .project-entry--compact .project-heading { grid-column: 1 / -1; margin-top: 12px; }
+    .project-entry--compact .project-summary { grid-column: 1 / -1; text-wrap: balance; }
+  }
+  .project-list {
+    --inset: 24px;
+    --logo: 60px;
+    --gap: 20px;
+    background: var(--paper);
+    border-radius: 24px;
+  }
+  .project-list .project-entry { position: relative; padding: 20px var(--inset); column-gap: var(--gap); }
+  .project-list .project-entry:focus-visible { outline-offset: -3px; border-radius: inherit; }
+  .project-list .project-entry + .project-entry::before {
+    content: "";
+    position: absolute;
+    inset: 0 var(--inset) auto calc(var(--inset) + var(--logo) + var(--gap));
+    height: 1px;
+    background: light-dark(#00000010, #ffffff16);
+  }
+  .project-list .project-logo { width: var(--logo); height: var(--logo); }
+  .project-list .project-destination { min-width: 82px; min-height: 34px; font-size: .875rem; }
+  .project-list .project-summary { font-size: 1rem; }
+  .project-list .project-language { overflow-wrap: anywhere; }
 
   /* Pages and archive */
   .page-heading h1, .about-header h1 { font-size: clamp(2.25rem,1rem + 3.5vw,3.75rem); font-weight: 700; letter-spacing: -.023em; }
   .page-heading { margin: 0 0 32px; }
   .heading-dot { display: none; }
   .page-heading .eyebrow { color: var(--accent); }
-  .project-list .project-entry { grid-template-columns: 60px minmax(0, 1fr) auto; padding-block: 24px; }
-  .project-list .project-summary { font-size: 1rem; }
   .comments-action, .entry-summary summary {
     padding: 0 16px; background: var(--paper); color: var(--accent); border: 0; border-radius: 24px; font-weight: 600;
   }
@@ -268,6 +326,9 @@
   .search-input-row, .search-close { border-radius: 24px; }
   @media (prefers-reduced-motion: no-preference) {
     .site-footer a { transition: color 160ms ease, background-color 160ms ease; }
+    .project-destination { transition: background-color 160ms ease; }
+    .project-grid a, .project-entry--compact { transition: transform 160ms ease; }
+    :is(.project-grid a, .project-entry--compact):is(:hover, :focus-visible) { transform: translateY(-2px); }
     .project-grid-logo { transition: transform .22s ease; }
     .project-grid a:hover .project-grid-logo { transform: scale(1.055); }
   }
@@ -276,7 +337,7 @@
   }
   @container home-projects (width < 700px) {
     .project-grid { grid-template-columns: minmax(0,1fr); }
-    .project-grid a { column-gap: 14px; padding-block: 15px; }
+    .project-grid a { column-gap: 12px; padding: 14px; }
     .project-grid-logo { width: 52px; height: 52px; border-radius: 12px; }
   }
   @media (max-width: 640px) {
@@ -289,13 +350,22 @@
     .home-section > .section-heading h2 { font-size: 1.625rem; }
     .home-section > .section-heading { margin-bottom: 4px; }
     .home-art { height: 350px; }
-    .project-list .project-entry { grid-template-columns: 44px minmax(0,1fr) auto; }
-    .project-list .project-logo { width: 44px; height: 44px; border-radius: 10px; }
+    .project-list { --logo: 44px; --inset: 16px; --gap: 12px; border-radius: 20px; }
+    .project-list .project-logo { border-radius: 10px; align-self: start; }
+    .project-list .project-entry { padding-block: 16px; }
+    .project-list .project-heading { align-self: center; text-wrap: balance; }
+    .project-list .project-destination { grid-row: 1; min-width: 68px; min-height: 30px; font-size: .8125rem; }
+    .project-list .project-summary { grid-column-end: -1; font-size: .875rem; line-height: 1.6; text-wrap: balance; }
     .search-dialog { border-radius: 0 0 24px 24px; }
     .article-heading h1 { font-size: 1.625rem; line-height: 1.25; }
     .article-page .post-content { line-height: 1.75; }
     .article-page .post-content h2 { line-height: 1.35; padding-bottom: 0; }
     .article-page .post-content h3 { line-height: 1.4; }
+  }
+  @container home-projects (width < 400px) {
+    .project-grid a .project-destination { grid-row: 1; }
+    .project-grid-summary { grid-column-end: -1; }
+    .project-grid-logo { width: 46px; height: 46px; }
   }
   @media (max-width: 360px) {
     .home-tools { max-width: calc(100% - 8px); }

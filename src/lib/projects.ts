@@ -4,6 +4,7 @@ export interface Project {
   slug: string;
   title: string;
   url: string;
+  destination: string;
   summary: string;
   homeTitle: string;
   homeSummary: string;
@@ -55,6 +56,7 @@ async function load(): Promise<Project[]> {
         slug: entry.slug,
         title: entry.title,
         url: entry.url,
+        destination: entry.website ? "官网" : "GitHub",
         summary: entry.summary ?? "",
         homeTitle: entry.home_title ?? entry.title,
         homeSummary: entry.home_summary ?? entry.summary ?? "",
