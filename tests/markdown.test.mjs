@@ -106,6 +106,26 @@ test("a table scrolls inside a focusable region", async () => {
   assert.match(html, /<td align="right">20<\/td><\/tr>\s*<\/tbody>\s*<\/table><\/div>/);
 });
 
+test("column hints use every row and preserve inline commands", async () => {
+  const command = "paseo run --host workstation.local --cwd /workspace";
+  const html = await renderMarkdown([
+    "| 顺序 | 动作 | 组×次（新手） | 休息 | 说明 | 演示 |",
+    "| --- | --- | --- | --- | --- | --- |",
+    "| 1 | 深蹲 | 3×5–8（2 组） | 2–3 分钟 | 短 | [示范](/a) |",
+    "| 2 | 卧推 | 3×5–8（2 组） | 1–2 分钟 | 这一行有超过十二个字的详细说明 | [示范](/b) |",
+    "",
+    "| Tool | Command |",
+    "| --- | --- |",
+    "| `paseo` | `" + command + "` |",
+  ].join("\n"));
+  assert.deepEqual([...html.matchAll(/data-column="(\w+)"/g)].map(match => match[1]),
+    ["index", "label", "measure", "quantity", "description", "link", "label", "description"]);
+  assert.ok(html.includes("<code>paseo</code>"));
+  assert.ok(html.includes(`<code data-wrap="true">${command}</code>`));
+  const merged = await renderMarkdown('<table><tr><th>A</th><th>B</th></tr><tr><td colspan="2">one</td></tr></table>');
+  assert.doesNotMatch(merged, /data-column/);
+});
+
 test("repository images reserve space without changing their URLs or authored sizing", async () => {
   const src = "https://raw.githubusercontent.com/geoqiao/geoqiao.github.io/2716e271eb7a86ade616ba4bb0e237bd454709e4/assets/issues/73/aa0e2e6f2ff80458.png";
   const html = await renderMarkdown(`![screenshot](${src})\n\n<img src="/assets/images/avatar.png" width="128">\n\n<img src="/assets/images/avatar.png" width="80" height="60">`);

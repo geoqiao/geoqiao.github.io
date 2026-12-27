@@ -136,16 +136,58 @@ function imageDimensions() {
   };
 }
 
+// Approximate full-width glyphs only to choose a minimum. The browser still
+// distributes the available space using the actual font and all cell contents.
+function textUnits(text: string) {
+  return text.replace(/[^\x00-\x7f]/gu, "xx").length / 2;
+}
+
+function sizeColumns(table: Element) {
+  const rows: Element[][] = [];
+  let complex = false;
+  visit(table, "element", (node) => {
+    if (node !== table && node.tagName === "table") complex = true;
+    if (node.tagName === "code" && textUnits(toString(node)) > 10) {
+      node.properties.dataWrap = "true";
+    }
+    if (node.tagName === "tr") {
+      rows.push(node.children.filter((cell): cell is Element =>
+        cell.type === "element" && (cell.tagName === "td" || cell.tagName === "th")));
+    }
+    if (node.properties.colSpan || node.properties.rowSpan) complex = true;
+  });
+  const [headers, ...body] = rows;
+  if (complex || !body.length || !headers.every(cell => cell.tagName === "th")
+    || body.some(row => row.length !== headers.length)) return;
+
+  headers.forEach((header, i) => {
+    const cells = body.map(row => row[i]);
+    const values = cells.map(cell => toString(cell).trim()).filter(Boolean);
+    const width = Math.max(textUnits(toString(header)), ...values.map(textUnits));
+    let kind = "label";
+    if (width <= 3 && values.length && values.every(value => /^\d{1,3}$/.test(value))) kind = "index";
+    else if (width <= 5 && cells.every(cell => cell.children.some(c => c.type === "element" && c.tagName === "a"))) kind = "link";
+    else if (width <= 8 && values.length && values.every(value => /^\d/.test(value))) kind = width <= 4.5 ? "quantity" : "measure";
+    else if (width > 12) kind = "description";
+    header.properties.dataColumn = kind;
+    header.properties.scope ??= "col";
+  });
+}
+
 /** A wide table scrolls inside its own keyboard-focusable region instead of being cut off. */
 function scrollableTables() {
   return (tree: Root) => {
     visit(tree, "element", (node, index, parent) => {
       if (node.tagName !== "table" || !parent || index === undefined) return;
-      parent.children[index] = {
+      sizeColumns(node);
+      const scroll: Element = {
         type: "element",
         tagName: "div",
         properties: { className: ["table-scroll"], role: "region", tabIndex: 0, ariaLabel: "Table, scroll horizontally" },
         children: [node],
+      };
+      parent.children[index] = {
+        type: "element", tagName: "div", properties: { className: ["table-frame"] }, children: [scroll],
       };
       return SKIP;
     });

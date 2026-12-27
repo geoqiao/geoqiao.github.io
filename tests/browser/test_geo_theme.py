@@ -408,6 +408,44 @@ class GeoThemeBrowserTests(unittest.TestCase):
                 expect(comments.locator("iframe")).to_have_count(0)
                 self.assertEqual(external, [])
 
+    def test_responsive_table_edges_and_keyboard(self):
+        with self.page() as page:
+            page.goto(self.origin + "/blog/weekly-three-day-workout-plan/")
+            plans = page.locator(".table-frame").all()[1:4]
+            self.assertEqual(len(plans), 3)
+            for plan in plans:
+                self.assertEqual(plan.locator("th").count(), 6)
+                self.assertTrue(plan.locator(".table-scroll").evaluate("t => t.scrollWidth === t.clientWidth"))
+            page.set_viewport_size({"width": 390, "height": 844})
+            scroll = plans[0].locator(".table-scroll")
+            expect(plans[0]).to_have_attribute("data-right", "")
+            scroll.focus()
+            page.keyboard.press("ArrowRight")
+            expect(plans[0]).to_have_attribute("data-left", "")
+            scroll.evaluate("t => t.scrollLeft = t.scrollWidth")
+            expect(plans[0]).not_to_have_attribute("data-right", "")
+            page.set_viewport_size({"width": 1440, "height": 900})
+            expect(plans[0]).not_to_have_attribute("data-wide", "")
+
+    def test_long_contents_disclosure(self):
+        with self.page() as page:
+            page.goto(self.origin + "/blog/paseo-guide/")
+            nav = page.locator(".reading-margin")
+            toggle = nav.locator(".toc-toggle").first
+            expect(toggle).to_have_attribute("aria-expanded", "false")
+            toggle.press("Enter")
+            expect(toggle).to_have_attribute("aria-expanded", "true")
+            page.locator(".post-content h2").nth(4).evaluate("h => h.scrollIntoView()")
+            expect(nav.locator(".toc-row a").nth(4)).to_have_attribute("aria-current", "location")
+            expect(toggle).to_have_attribute("aria-expanded", "true")
+            nav.locator(".toc-all").click()
+            expect(nav.locator("a:visible")).to_have_count(23)
+            nav.locator(".toc-all").click()
+            expect(nav.locator("a:visible")).to_have_count(7)
+            page.set_viewport_size({"width": 1440, "height": 1800})
+            expect(toggle).not_to_be_visible()
+            expect(nav.locator("a:visible")).to_have_count(23)
+
     def test_static_article_contents_navigate_with_scripts_disabled(self):
         path = "/blog/how-gemini-4-neon-uses-gpt/"
         for mobile in (False, True):

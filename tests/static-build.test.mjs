@@ -276,6 +276,15 @@ test("the generated article has both static TOCs and keyboard-focusable heading 
     for (const list of lists) {
       const links = [...elements(list)].filter((node) => node.tagName === "a");
       assert.deepEqual(links.map((node) => attr(node, "href")), fragments, slug);
+      const groups = [...elements(list)].filter(node => attr(node, "class") === "toc-group");
+      assert.ok(groups.length, slug);
+      for (const group of groups) {
+        const members = [...elements(group)];
+        const levels = members.filter(node => node.tagName === "a").map(node => attr(node, "data-level"));
+        assert.equal(members.filter(node => node.tagName === "button").length, levels.length > 1 ? 1 : 0, slug);
+        if (levels.length > 1) assert.equal(levels[0], "2", slug);
+        assert.ok(levels.slice(1).every(level => level === "3"), slug);
+      }
     }
     headings.forEach((heading, index) => {
       assert.ok(ids[index], slug);

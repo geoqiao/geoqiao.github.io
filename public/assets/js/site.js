@@ -28,10 +28,114 @@
 
   const body = document.querySelector(".post-content");
   if (!body) return;
+  // Native scrolling and the background shadows work without this enhancement.
+  for (const frame of body.querySelectorAll(".table-frame")) {
+    const scroll = frame.querySelector(".table-scroll");
+    const table = scroll?.querySelector("table");
+    if (!table) continue;
+    function edges() {
+      frame.toggleAttribute("data-left", scroll.scrollLeft > 0.5);
+      frame.toggleAttribute("data-right", scroll.scrollWidth - scroll.clientWidth - scroll.scrollLeft > 0.5);
+    }
+    function measure() {
+      // Ignore the optional side margins when deciding whether they are needed.
+      const wide = table.offsetWidth > scroll.clientWidth;
+      frame.toggleAttribute("data-wide", wide);
+      frame.toggleAttribute("data-fit", !wide);
+      scroll.tabIndex = wide ? 0 : -1;
+      if (wide) frame.style.setProperty("--bar-gap", (8 + scroll.offsetHeight - scroll.clientHeight) + "px");
+      edges();
+    }
+    scroll.addEventListener("scroll", edges, { passive: true });
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(measure);
+      observer.observe(table);
+      observer.observe(scroll);
+    } else {
+      window.addEventListener("resize", measure);
+    }
+    measure();
+  }
+
+  function contents(nav) {
+    const toc = nav.closest(".toc");
+    const mobile = toc.matches("details");
+    const links = [...nav.querySelectorAll("a")];
+    const all = toc.querySelector(".toc-all");
+    const groups = [...nav.querySelectorAll(".toc-toggle")].map(button => ({
+      button, group: button.closest(".toc-group"), pinned: false, open: false,
+    }));
+    let current;
+    let parent;
+
+    function setOpen(item, open) {
+      item.open = open;
+      item.group.toggleAttribute("data-open", open);
+      item.button.setAttribute("aria-expanded", String(open));
+    }
+    function syncAll() {
+      const expanded = groups.every(item => item.open);
+      all.setAttribute("aria-expanded", String(expanded));
+      all.textContent = expanded ? "Collapse all" : "Expand all";
+    }
+    for (const item of groups) {
+      setOpen(item, false);
+      item.button.addEventListener("click", () => {
+        item.pinned = !item.open;
+        setOpen(item, item.pinned);
+        syncAll();
+      });
+    }
+    all?.addEventListener("click", () => {
+      const expand = all.getAttribute("aria-expanded") !== "true";
+      for (const item of groups) {
+        item.pinned = expand;
+        setOpen(item, expand);
+      }
+      syncAll();
+    });
+
+    function measure() {
+      if (!all || !nav.clientWidth || (mobile && !toc.open)) return;
+      // Measure the unabridged static list, even when a previous resize folded it.
+      toc.setAttribute("data-measuring", "");
+      const available = mobile ? window.innerHeight - 144 : nav.clientHeight;
+      toc.toggleAttribute("data-fold", nav.scrollHeight > available + 1);
+      toc.removeAttribute("data-measuring");
+      syncAll();
+    }
+    if (mobile) toc.addEventListener("toggle", measure);
+    window.addEventListener("resize", measure);
+    measure();
+
+    return (index) => {
+      const link = links[index];
+      const chapter = link.closest(".toc-group");
+      current?.removeAttribute("aria-current");
+      link.setAttribute("aria-current", "location");
+      current = link;
+      parent?.removeAttribute("data-parent");
+      parent = link.dataset.level === "3" ? chapter.querySelector(".toc-row") : null;
+      parent?.setAttribute("data-parent", "");
+      if (mobile) return;
+      for (const item of groups) {
+        if (item.group.matches(":focus-within") && item.open) continue;
+        setOpen(item, item.pinned || item.group === chapter);
+      }
+      if (all) syncAll();
+      // Only scroll the sidebar, and never move it out from under keyboard focus.
+      if (nav.clientHeight && !nav.matches(":focus-within")) {
+        const viewport = nav.getBoundingClientRect();
+        const rect = link.getBoundingClientRect();
+        const offset = rect.top < viewport.top ? rect.top - viewport.top : Math.max(0, rect.bottom - viewport.bottom);
+        if (offset) nav.scrollTo({ top: nav.scrollTop + offset });
+      }
+    };
+  }
+
   const headings = [...body.querySelectorAll("h1[id], h2[id], h3[id]")];
-  const lists = [...document.querySelectorAll("[data-toc]")].map((nav) => [...nav.querySelectorAll("a")]);
+  const lists = [...document.querySelectorAll("[data-toc]")].map(contents);
   if (headings.length && lists.length) {
-    const desktopToc = document.querySelector(".reading-margin [data-toc]");
     let current = -1;
     let scheduled = false;
     function updateLocation() {
@@ -41,19 +145,8 @@
         if (heading.getBoundingClientRect().top <= 160) active = index;
       });
       if (active === current) return;
-      for (const links of lists) {
-        links[current]?.removeAttribute("aria-current");
-        links[active].setAttribute("aria-current", "location");
-      }
+      for (const update of lists) update(active);
       current = active;
-      // Move only the sidebar's scroll position, never the article or keyboard focus.
-      const link = desktopToc?.querySelector('[aria-current="location"]');
-      if (link && desktopToc.clientHeight && !desktopToc.matches(":focus-within")) {
-        const viewport = desktopToc.getBoundingClientRect();
-        const item = link.getBoundingClientRect();
-        const offset = item.top < viewport.top ? item.top - viewport.top : Math.max(0, item.bottom - viewport.bottom);
-        desktopToc.scrollTo({ top: desktopToc.scrollTop + offset });
-      }
     }
     function scheduleLocation() {
       if (!scheduled) {

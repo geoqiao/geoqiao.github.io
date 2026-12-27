@@ -6,15 +6,37 @@ interface Props {
 }
 
 const { headings } = Astro.props;
+const groups: { heading: ArticleHeading; children: ArticleHeading[] }[] = [];
+for (const heading of headings) {
+  const previous = groups.at(-1);
+  if (heading.level === 3 && previous?.heading.level === 2) previous.children.push(heading);
+  else groups.push({ heading, children: [] });
+}
 ---
 {headings.length > 0 && [false, true].map((mobile) => {
   const Container = mobile ? "details" : "aside";
   return (
     <Container class:list={["toc", mobile ? "toc-mobile" : "reading-margin"]}>
-      {mobile ? <summary lang="en">On this page</summary> : <p class="toc-title" lang="en">On this page</p>}
+      {mobile && <summary lang="en">On this page</summary>}
+      <div class="toc-title" lang="en">
+        {!mobile && "On this page"}
+        {groups.some(group => group.children.length) && <button type="button" class="toc-all">Expand all</button>}
+      </div>
       <nav data-toc aria-label="On this page" tabindex={mobile ? undefined : 0}>
-        {headings.map(({ id, level, text }) => (
-          <a href={`#${encodeURIComponent(id)}`} data-level={level}>{text || id}</a>
+        {groups.map(({ heading, children }) => (
+          <div class="toc-group">
+            <div class="toc-row">
+              <a href={`#${encodeURIComponent(heading.id)}`} data-level={heading.level}>{heading.text || heading.id}</a>
+              {children.length > 0 && <button type="button" class="toc-toggle" aria-label={`子章节 · ${heading.text || heading.id}`}></button>}
+            </div>
+            {children.length > 0 && (
+              <div class="toc-children">
+                {children.map(({ id, level, text }) => (
+                  <a href={`#${encodeURIComponent(id)}`} data-level={level}>{text || id}</a>
+                ))}
+              </div>
+            )}
+          </div>
         ))}
       </nav>
     </Container>
