@@ -1,21 +1,16 @@
-import { projectEntries, type Link } from "./config";
+import { projectEntries } from "./config";
 
 export interface Project {
   slug: string;
   title: string;
-  repository: string;
-  website?: string;
-  schemaType: "SoftwareApplication" | "WebSite";
+  url: string;
+  destination: string;
   summary: string;
   homeTitle: string;
   homeSummary: string;
-  /** The project's page on this site. */
-  path: string;
-  featured: boolean;
   language: string | null;
   topics: string[];
   image: string;
-  links: Link[];
 }
 
 interface Repository {
@@ -59,18 +54,14 @@ async function load(): Promise<Project[]> {
       return {
         slug: entry.slug,
         title: entry.title,
-        repository: entry.repository ?? "",
-        website: entry.website,
-        schemaType: entry.schema_type ?? "SoftwareApplication",
+        url: entry.url,
+        destination: entry.website ? "Website" : "GitHub",
         summary: entry.summary ?? "",
         homeTitle: entry.home_title ?? entry.title,
         homeSummary: entry.home_summary ?? entry.summary ?? "",
-        path: `/projects/${entry.slug}/`,
-        featured: entry.featured ?? false,
         language: fetched?.language || fallback.language || null,
         topics: fetched?.topics.length ? fetched.topics : (fallback.topics ?? []),
         image: entry.image ?? "",
-        links: entry.links ?? [],
       };
     }),
   );

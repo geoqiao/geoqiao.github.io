@@ -10,7 +10,7 @@ import { getProjects } from "../lib/projects";
 // config.yaml names an About page; escaping refuses to export without it.
 if (!about) throw new Error("The export has no About page.");
 const body = await renderMarkdown(about.markdown);
-const featuredProjects = (await getProjects()).filter((project) => project.featured).slice(0, 4);
+const projects = await getProjects();
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -30,10 +30,10 @@ const jsonLd = {
 <article class="about-page">
   <header class="about-header"><p class="eyebrow muted">About</p><h1>{about.title}</h1></header>
   <div class="post-content about-story" set:html={body} />
-  {featuredProjects.length > 0 && (
+  {projects.length > 0 && (
     <section class="about-works" aria-labelledby="projects-title">
-      <div class="section-heading"><h2 id="projects-title">Also building</h2><a class="more-projects" href="/projects/">All projects <span aria-hidden="true">↗</span></a></div>
-      <div class="about-projects">{featuredProjects.map((project) => <ProjectEntry project={project} compact />)}</div>
+      <div class="section-heading"><h2 id="projects-title">Also building</h2><a class="more-projects" href="/projects/">All projects <span aria-hidden="true">→</span></a></div>
+      <div class="about-projects">{projects.map((project) => <ProjectEntry project={project} compact />)}</div>
     </section>
   )}
   <div class="article-end"><a href="/">Back to Home</a><a href="#top">Back to top ↑</a></div>

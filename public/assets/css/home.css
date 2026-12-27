@@ -13,24 +13,8 @@
 .home-writing time { flex-shrink: 0; white-space: nowrap; font-size: .6875rem; color: var(--muted); }
 .home-projects { container: home-projects / inline-size; }
 .project-grid { display: grid; list-style: none; padding: 0; margin: 0; }
-.project-grid a { border-radius: 2px; color: var(--ink); overflow-wrap: anywhere; }
-.project-grid-title { line-height: 1.45; }
-.project-grid-name { transition: color 160ms ease; }
-.project-grid-arrow {
-  display: inline-block;
-  font-size: .78em;
-  line-height: 1;
-  color: color-mix(in srgb, var(--muted) 62%, transparent);
-  transition: transform 160ms cubic-bezier(.23, 1, .32, 1), color 160ms ease;
-}
-.project-grid a:is(:hover, :focus-visible) .project-grid-name {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
-}
-.project-grid a:is(:hover, :focus-visible) .project-grid-arrow { color: var(--accent); }
-@media (prefers-reduced-motion: no-preference) {
-  .project-grid a:is(:hover, :focus-visible) .project-grid-arrow { transform: translate(1.5px, -1.5px); }
-}
+.project-grid a { color: var(--ink); overflow-wrap: anywhere; }
+.project-grid-title { line-height: 1.45; font-weight: 600; }
 .project-grid-summary {
   display: block;
   margin-top: 5px;

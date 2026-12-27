@@ -1,6 +1,7 @@
 ---
 import EntryList from "../../components/EntryList.astro";
 import Base from "../../layouts/Base.astro";
+import { projectEntries } from "../../lib/config";
 import { tags } from "../../lib/site";
 
 export function getStaticPaths() {
@@ -15,6 +16,7 @@ const tagDescriptions: Record<string, string> = {
 
 const { tag } = Astro.props;
 const description = tagDescriptions[tag.key];
+const piTools = projectEntries.find(({ slug }) => slug === "pi-tools");
 ---
 <Base title={tag.name} description={description} path={tag.path} section="/tags/" noindex={!tag.indexable}>
 <div class="page-heading">
@@ -24,7 +26,7 @@ const description = tagDescriptions[tag.key];
     <p>本专题汇总我使用开源 AI 编程工作台 Paseo（<code>paseo.sh</code>）的全部一手记录：第一次上手请先看 <a href="/blog/paseo-guide/">Paseo 完整安装与使用教程</a>，进阶分工、六款编排工具横评、社区插件与 Orca 对比见下方列表。</p>
   )}
   {tag.key === "pi" && (
-    <p>Pi 是我长期用作底层底座的极简终端 Coding Agent。本专题收录从 2026 年 8 月终端版到 10 月 Paseo + Claude 极简方案的完整演进、Code Mode 与 MCP 成本实测，以及 <a href="/projects/pi-tools/">pi-tools</a> 开源插件记录。</p>
+    <p>Pi 是我长期用作底层底座的极简终端 Coding Agent。本专题收录从 2026 年 8 月终端版到 10 月 Paseo + Claude 极简方案的完整演进、Code Mode 与 MCP 成本实测，以及 <a href={piTools?.url} target="_blank" rel="noopener noreferrer">pi-tools</a> 开源插件记录。</p>
   )}
   {tag.key === "orca" && (
     <p>本专题记录我从早期试用 Orca 到 2026 年 11 月重测并切入日常多项目调度的真实过程，重点拆解“总管 Bot + 后台 Worker”工作流，以及它和 <a href="/blog/paseo-guide/">Paseo</a> 各自的适用边界。</p>

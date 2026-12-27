@@ -52,12 +52,11 @@ const lists: { id: string; title: string; posts: Post[]; all?: boolean }[] = [
     <ul class="project-grid" role="list">
       {projects.map((project) => (
         <li>
-          <a href={project.path}>
+          <a href={project.url} target="_blank" rel="noopener noreferrer">
             {project.image && <img class="project-grid-logo" src={project.image} width="48" height="48" alt="">}
-            <span class="project-grid-title">
-              <span class="project-grid-name">{project.homeTitle}</span><span class="project-grid-arrow" aria-hidden="true">↗</span>
-            </span>
-            {project.homeSummary && <span class="project-grid-summary">{project.homeSummary}</span>}
+            <span class="project-grid-title">{project.homeTitle}</span>
+            {project.homeSummary && <span class="project-grid-summary" lang="zh-CN">{project.homeSummary}</span>}
+            <span class="project-destination">{project.destination}</span>
           </a>
         </li>
       ))}

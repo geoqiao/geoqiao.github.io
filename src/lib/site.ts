@@ -1,6 +1,5 @@
-import { origin, redirectMap, site } from "./config";
+import { origin, projectRedirects, redirectMap, site } from "./config";
 import { posts, type Post } from "./content";
-import { getProjects } from "./projects";
 import { buildTagPages, tagPath } from "./tags";
 
 export const tags = buildTagPages(posts);
@@ -32,7 +31,7 @@ export const archives: Archive[] = (() => {
 })();
 
 /** Every page of the site, in sitemap order. */
-export async function pagePaths(): Promise<string[]> {
+export function pagePaths(): string[] {
   const paths = ["/", "/blog/", "/about/", "/projects/", "/tags/"];
   const seen = new Set<string>();
   // Append new posts after the frozen sequence, with each tag before its first post.
@@ -47,7 +46,6 @@ export async function pagePaths(): Promise<string[]> {
     }
     paths.push(post.path);
   }
-  for (const project of await getProjects()) paths.push(project.path);
   for (const archive of archives.slice(1)) paths.push(archive.path);
   return paths;
 }
@@ -74,10 +72,10 @@ function shadowsPage(from: string, pageRoutes: Set<string>): boolean {
  * to another old address follows it to the page. A page always wins over a
  * redirect, and a redirect whose page is gone is left out: both depend on published posts.
  */
-export async function redirects(): Promise<Redirect[]> {
-  const pages = new Set(await pagePaths());
+export function redirects(): Redirect[] {
+  const pages = new Set(pagePaths());
   const pageRoutes = new Set([...pages].flatMap((page) => page === "/" ? [page] : [page, page.slice(0, -1)]));
-  const result: Redirect[] = [];
+  const result: Redirect[] = Array.from(projectRedirects, ([from, to]) => ({ from, to }));
   for (const [from, configured] of Object.entries(redirectMap)) {
     if (shadowsPage(from, pageRoutes)) {
       console.warn(`redirects: ${from} matches a page of this site; the redirect is left out`);

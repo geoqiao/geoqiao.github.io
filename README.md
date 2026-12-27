@@ -14,7 +14,7 @@ The site uses [Astro](https://astro.build/) and the [Geo theme](docs/geo.md). [e
 - `config.yaml`：站点配置。escaping 读取仓库、作者白名单和 About Discussion；站点读取其余部分（身份、导航、SEO、评论、旧地址、项目）
 - `src/`：页面、布局、Markdown 渲染与清洗、feed/sitemap/搜索索引；`src/site.config.ts` 是首页精选文章等展示选项
 - `public/`：原样发布的静态资源（`public/assets/` 即 `/assets/`）
-- `config.yaml` 的 `projects:`、`src/project-pages/`：项目目录与独立产品首页；每个项目需要 `src/project-pages/<slug>.html`，发布在 `/projects/<slug>/`
+- `config.yaml` 的 `projects:`：首页、Projects、About 和搜索共用同一项目目录。优先跳到 `website`，否则打开 `repository` 对应的 GitHub 仓库。旧项目地址由 `slug` 自动生成 301 规则。
 - `.github/workflows/content.yml` 负责导出、检查和提交内容。主站的 Cloudflare 配置在 `cloudflare/`，`www` 跳转 Worker 的配置在 `worker/`。
 - `assets/profile/`：头像原件；Geo 使用 `public/assets/images/avatar.png` 的本地副本作为头像与 favicon
 - `assets/social/`：全站分享图；`seo.social_image` 引用固定 commit 直链，维护步骤见[图片说明](assets/social/README.md)
@@ -54,7 +54,7 @@ escaping 的通用契约允许省略部分元数据，但本站博客必须显�
 | --- | --- |
 | 测试 | 站点 unittest 在导出前运行：`uv run --no-project --python 3.14 --with pyyaml==6.0.3`；Markdown 清洗规则的测试在构建前运行：`bun run test` |
 | 导出 | `escaping-site export` 读取根目录 `config.yaml`，校验讨论并把已发布内容写到 `content/` |
-| 构建 | `bun run build` 生成整站（含 `/projects/<slug>/` 和 `_redirects`）到 `dist/`，并检查所有站内链接都指向已生成的页面或文件 |
+| 构建 | `bun run build` 生成整站（含 `/projects/` 和 `_redirects`）到 `dist/`，并检查所有站内链接都指向已生成的页面或文件 |
 | 提交内容 | main 上构建通过且 `content/` 有变化时，workflow 以 `github-actions[bot]` 提交 `content: update from Discussions`；内容没变就不提交，构建失败也不提交 |
 | 发布 | Cloudflare 的 Git 构建在 main 的每次提交后构建并部署；分支不部署。跳过任何讨论都会使导出检查失败并阻止写回 |
 
@@ -91,4 +91,4 @@ sitemap 和静态资源。构建成功不代替线上检查。
 
 首页依次展示带手写注释的个人介绍、项目网格、精选文章和最近文章。内页使用左侧导航，手机使用 Menu 展开导航。支持深浅主题、搜索、文章目录和 Giscus 评论。布局与交互见 [Geo 说明](docs/geo.md)。
 
-项目目录保留 Boji Club，页脚提供 GitHub、Twitter/X、视频号、抖音和 RSS。视频号 `/channels/` 展示官方作品二维码，进入作品后可点头像查看主页；二维码来源见 [来源记录](public/assets/images/weixin-video-qr-source.md)。
+项目目录保留 Boji Club，页脚提供 GitHub、Twitter/X、视频号、抖音、RSS 和 escaping 的图标链接。视频号 `/channels/` 展示官方作品二维码，进入作品后可点头像查看主页；二维码来源见 [来源记录](public/assets/images/weixin-video-qr-source.md)。

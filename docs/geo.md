@@ -7,9 +7,9 @@ The site is an [Astro](https://astro.build/) project in this repository. escapin
 - `src/lib/content.ts` reads the export (`content/`, which the workflow commits, or `CONTENT_DIR`); `src/lib/config.ts` reads `config.yaml`.
 - `src/lib/markdown.ts` renders article bodies with GitHub-flavored Markdown, an HTML allowlist, and code colors at build time. `tests/markdown.test.mjs` guards the allowlist.
 - `src/lib/site.ts` derives tags, Blog pages, the sitemap order and the old-address redirects.
-- `src/pages/` writes the pages, `atom.xml`, `sitemap.xml`, `robots.txt` and `search.json`; `src/pages/[...file].ts` writes the product pages and the old-address pages.
+- `src/pages/` writes the pages, `atom.xml`, `sitemap.xml`, `robots.txt` and `search.json`.
 - `src/integrations/check-links.mjs` fails the build when a page links to an address of this site that was not built.
-- `src/pages/[...file].ts` writes `_redirects` from `config.yaml` `redirects`: each old address, with or without its closing slash, moves permanently (301) to its page in one step. `src/integrations/slash-redirects.mjs` then adds a line for each page, so that an address without its closing slash moves permanently (301) to the page.
+- `src/pages/[...file].ts` writes `_redirects` from the project catalog and `config.yaml` redirects. Each old address, with or without its closing slash, moves permanently (301) to its page in one step. `src/integrations/slash-redirects.mjs` then adds a line for each page, so that an address without its closing slash moves permanently (301) to the page.
 - `src/site.config.ts` holds the presentation choices: featured post slugs and the escaping footer link.
 - `public/assets/` is published as `/assets/` unchanged. Mermaid diagrams are drawn at build time by `src/lib/diagram.ts` (beautiful-mermaid, pinned and patched in `patches/`), so no diagram script is shipped.
 
@@ -38,13 +38,13 @@ Markdown images backed by immutable repository attachments or public assets rece
 
 Spectral, JetBrains Mono (5.3.0) and Noto Serif SC (5.3.1) are self-hosted from Fontsource; OFL notices are alongside the font files. Noto Serif SC follows Spectral in an article's own headings only (`.article-heading h1` and `.post-content` h1–h3). It is subset at build time (`src/lib/title-font.ts`, `subset-font`) from Fontsource's `chinese-simplified` 600 file to the characters of each article's headings, written to `/assets/fonts/title/<slug>-<hash>.woff2` (5–22 KB), preloaded and declared in an inline `@font-face` in the page head. There is no font stylesheet and an article without Chinese headings loads nothing. A character outside the font falls back to Songti SC.
 
-Project content lives under `projects:` in `config.yaml`. The homepage grid uses the catalog's order and links. Optional `home_title` and `home_summary` fields supply shorter homepage copy and default to `title` and `summary`. `image` supplies the shared Home, Projects, About, and product-page logo.
+Project content lives under `projects:` in `config.yaml`. Home and About show every project in catalog order. Optional `home_title` and `home_summary` fields supply shorter copy for both grids and default to `title` and `summary`. `image` supplies the shared Home, Projects and About logo.
 
-Each project has a product page at `/projects/<slug>/`, written from `src/project-pages/<slug>.html`. Every project in `config.yaml` therefore needs its own file there; the build fails without it. The pages are listed in search and the sitemap. md2xarticle is a website-only project with an explicit `slug`. Maintenance, media provenance and compatibility limits are documented in [product homepages](product-homepages.md).
+Home, Projects, About and search open each project’s HTTPS website in a new tab, falling back to its GitHub repository. The catalog at `/projects/` stays in the sitemap. Keep each `slug` stable so bookmarks with and without the final slash redirect to that same destination. If retiring an entry, preserve both forms by adding its slash-terminated path to `redirects`. The Markdown renderer also resolves existing project links in exported articles and Atom without modifying the export.
 
 ## Local preview
 
-With Node.js 24 and Bun 1.3.13, run `bun run dev` for live reload from the committed `content/` export. For a preview of the generated files, including the old-address pages:
+With Node.js 24 and Bun 1.3.13, run `bun run dev` for live reload from the committed `content/` export. For a preview of the generated files, including the generated redirect rules:
 
 ```sh
 PROJECT_METADATA=offline ASTRO_TELEMETRY_DISABLED=1 bun run build
@@ -55,7 +55,7 @@ Open the local address printed by Astro. Canonical URLs continue to use `https:/
 
 ## Interaction contract
 
-The homepage grid uses one column below 700px of available space and two at 700px and above. On hover, the selected logo grows slightly when motion is enabled. Keyboard focus highlights the active link and shows an outline. Reduced motion disables the transitions and arrow movement. Each project opens with one activation and works with JavaScript disabled.
+The homepage grid uses one column below 700px of available space and two at 700px and above. Each card is one link. Its pill identifies the destination (`Website` or `GitHub`). Only the catalog uses inset separators between rows, aligned with the title. Keyboard focus shows an outline. Home and About cards lift slightly on hover or keyboard focus when motion is enabled. Each project opens with one activation and works with JavaScript disabled.
 
 ## Checks
 
@@ -76,4 +76,4 @@ git diff --check
 
 If browser executables are missing, install them using `uv run --no-project --python 3.14 --with playwright==1.62.0 playwright install chromium webkit`.
 
-The browser suite exercises the generated site's project grid, article code colors, diagrams, contents and comment binding, an old-address page, responsive navigation and focus, control alignment, runtime motion changes, search, and persisted appearance. It also checks the distinct light and dark palettes with and without scripts. Visually inspect homepage artwork, the project grid, both color schemes, long article pages, and intermediate widths when changing the design. Browser checks run separately from the Python unit tests.
+The browser suite exercises the generated site's project grid, article code colors, diagrams, contents and comment binding, old-address rules, accessible footer icons, responsive navigation and focus, control alignment, runtime motion changes, search, and persisted appearance. It also checks the distinct light and dark palettes with and without scripts. Visually inspect homepage artwork, the project grid, both color schemes, long article pages, and intermediate widths when changing the design. Browser checks run separately from the Python unit tests.

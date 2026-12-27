@@ -1,11 +1,11 @@
 ---
 import appearanceScript from "../../public/assets/js/appearance.js?raw";
+import FooterLinks from "../components/FooterLinks.astro";
 import HeaderControls from "../components/HeaderControls.astro";
 import NavigationScript from "../components/NavigationScript.astro";
 import Search from "../components/Search.astro";
 import { absolute, site } from "../lib/config";
 import { scriptJson } from "../lib/html";
-import { showPoweredBy } from "../site.config";
 
 interface Props {
   kind?: "home" | "post" | "page";
@@ -134,11 +134,7 @@ const webMcpOriginTrial = import.meta.env.WEBMCP_ORIGIN_TRIAL_TOKEN?.trim();
     <main id="main-content" tabindex="-1"><slot /></main>
     <footer class="site-footer" lang="en">
       <div><strong>{site.author}</strong><span>Thanks for reading.</span></div>
-      <nav aria-label="Footer links">
-        {site.profile.links.map((link) => <a href={link.url}>{link.name} ↗</a>)}
-        <a href="/atom.xml">RSS ↗</a>
-        {showPoweredBy && <a href="https://github.com/geoqiao/escaping">escaping</a>}
-      </nav>
+      <FooterLinks />
     </footer>
   </div>
 </body>
