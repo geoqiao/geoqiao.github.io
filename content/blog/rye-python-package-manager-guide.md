@@ -1,5 +1,8 @@
 ---
-issue_number: 1
+discussion_id: D_kwDOLxLKAM4Asm1W
+discussion_number: 149
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/149
+category: Blog
 type: blog
 title: rye - 好用的Python包管理工具
 slug: rye-python-package-manager-guide

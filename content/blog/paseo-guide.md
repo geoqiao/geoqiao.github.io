@@ -1,5 +1,8 @@
 ---
-issue_number: 133
+discussion_id: D_kwDOLxLKAM4Asm2a
+discussion_number: 193
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/193
+category: Blog
 type: blog
 title: Paseo 是什么？怎么用：AI Agent 工作台安装、手机配对与避坑教程（2026）
 slug: paseo-guide

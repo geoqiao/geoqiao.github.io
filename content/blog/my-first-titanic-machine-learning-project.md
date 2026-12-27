@@ -1,5 +1,8 @@
 ---
-issue_number: 13
+discussion_id: D_kwDOLxLKAM4Asm1o
+discussion_number: 160
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/160
+category: Blog
 type: blog
 title: 我的第一个完整的机器学习项目-Titanic总结
 slug: my-first-titanic-machine-learning-project

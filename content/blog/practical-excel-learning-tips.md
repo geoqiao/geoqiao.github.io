@@ -1,5 +1,8 @@
 ---
-issue_number: 2
+discussion_id: D_kwDOLxLKAM4Asm1X
+discussion_number: 150
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/150
+category: Blog
 type: blog
 title: Excel 学习经验：把函数当方程，用好数据透视表
 slug: practical-excel-learning-tips

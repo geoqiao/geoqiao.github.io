@@ -1,5 +1,8 @@
 ---
-issue_number: 12
+discussion_id: D_kwDOLxLKAM4Asm1m
+discussion_number: 159
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/159
+category: Blog
 type: blog
 title: 重器轻用：我如何简单地用 Obsidian
 slug: use-obsidian-the-simple-way

@@ -1,5 +1,8 @@
 ---
-issue_number: 28
+discussion_id: D_kwDOLxLKAM4Asm17
+discussion_number: 172
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/172
+category: Blog
 type: blog
 title: 配置 VSCode 的免费 AI 编程助手：Ollama 、Groq和 Continue 扩展
 slug: free-vscode-ai-with-ollama-groq-and-continue

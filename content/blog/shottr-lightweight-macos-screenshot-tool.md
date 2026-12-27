@@ -1,5 +1,8 @@
 ---
-issue_number: 10
+discussion_id: D_kwDOLxLKAM4Asm1h
+discussion_number: 157
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/157
+category: Blog
 type: blog
 title: Shottr- 原生、轻巧且功能强大的免费macOS截图工具
 slug: shottr-lightweight-macos-screenshot-tool
@@ -7,7 +10,7 @@ description: Shottr 是一款免费的 macOS 截图工具。这篇记录我的�
 created_date: '2023-07-29'
 update_date: '2023-07-29'
 published_at: '2023-07-29T06:28:23Z'
-updated_at: '2026-10-12T15:25:50Z'
+updated_at: '2026-10-12T15:25:49Z'
 tags:
 - name: macos
   key: macos

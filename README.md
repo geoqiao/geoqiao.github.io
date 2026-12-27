@@ -2,16 +2,16 @@
 
 Status: **active**
 
-The site is an [Astro](https://astro.build/) project with its own design, **[Geo](docs/geo.md)**. Content is written in GitHub Issues; [escaping](https://github.com/geoqiao/escaping) exports the published Issues as Markdown and this repository builds every page from them. For local development, run `bun run dev` using the committed content export.
+The site uses [Astro](https://astro.build/) and the [Geo theme](docs/geo.md). [escaping](https://github.com/geoqiao/escaping) exports published GitHub Discussions as Markdown. Run `bun run dev` with the checked-in export for a local preview.
 
-这是站点源码仓库。站点内容来自 GitHub Issues。工作流用 escaping 把已发布的 Issue 导出为 Markdown（`content/`），通过 Astro 构建和 Cloudflare 离线检查后，将 `content/` 与 `data/issue-comments/` 的改动提交回 main。Cloudflare Workers Builds 随 main 提交发布主站。`content/` 由工作流写入，请勿手工修改。
+本站从 GitHub Discussions 导出 Blog 和 About。主站工作流完成构建和 Cloudflare 离线检查后，仅将 `content/` 的变化提交回 main。Cloudflare Workers Builds 随 main 提交发布主站。请勿手工修改导出文件。
 
-文章评论来自原 GitHub Issue，在 Astro 构建时从 `data/issue-comments/index.json` 读入。评论新增、编辑或删除时，评论工作流只刷新对应的已发布文章，每天再做一次全量校对。手动在仓库根目录运行 `GITHUB_TOKEN="$(gh auth token --hostname github.com)" node scripts/sync-issue-comments.mjs` 可刷新全部，追加 `--issue 18` 可只刷新一篇。这个命令只读取 GitHub。
+博客通过 Giscus 按讨论编号加载评论。读者评论和表情不触发构建，About 不显示评论。旧版 Issue 快照保留用于回退。迁移基线、日期保留和恢复步骤见[迁移说明](docs/discussions.md)。
 
 主要源码：
 
-- GitHub Issues：Blog 与 About 内容源
-- `config.yaml`：站点配置。escaping 读取仓库、作者白名单和 About Issue；站点读取其余部分（身份、导航、SEO、评论、旧地址、项目）
+- GitHub Discussions：Blog 与 About 内容源
+- `config.yaml`：站点配置。escaping 读取仓库、作者白名单和 About Discussion；站点读取其余部分（身份、导航、SEO、评论、旧地址、项目）
 - `src/`：页面、布局、Markdown 渲染与清洗、feed/sitemap/搜索索引；`src/site.config.ts` 是首页精选文章等展示选项
 - `public/`：原样发布的静态资源（`public/assets/` 即 `/assets/`）
 - `config.yaml` 的 `projects:`、`src/project-pages/`：项目目录与独立产品首页；每个项目需要 `src/project-pages/<slug>.html`，发布在 `/projects/<slug>/`
@@ -20,7 +20,7 @@ The site is an [Astro](https://astro.build/) project with its own design, **[Geo
 - `assets/social/`：全站分享图；`seo.social_image` 引用固定 commit 直链，维护步骤见[图片说明](assets/social/README.md)
 - `assets/issues/<issue-number>/`：文章附件原件；正文使用固定 commit 的 GitHub 直链
 - `assets/charts/`：已有 #62 图表与 CSV，保留原路径
-- `content-migrations/`：附件迁移映射与 SHA-256 校验值
+- `content-migrations/`：附件迁移映射与 SHA-256 校验值，以及切换时生成的讨论映射和文章日期基线
 
 附件上传顺序、备份及部署边界见 [附件维护约定](docs/attachments.md)。
 
@@ -29,36 +29,34 @@ The site is an [Astro](https://astro.build/) project with its own design, **[Geo
 ## 本站博客发布规范
 
 escaping 的通用契约允许省略部分元数据，但本站博客必须显式填写 `slug`、`description`、`created_date`。
-`slug` 使用表达文章主题的英文单词，以连字符分隔，可含年份；正式地址为 `/blog/{slug}/`，不使用 Issue 编号或纯数字占位。`description` 是简洁的内容摘要，`created_date` 是带引号的真实原始创作日期。
-标题使用 Issue 原生标题，类型/标签/发布状态使用 GitHub labels；Issue body 的 front matter 仅保留上述三项。
+`slug` 使用表达文章主题的英文单词，以连字符分隔，可含年份；正式地址为 `/blog/{slug}/`，不使用讨论编号或纯数字占位。`description` 是简洁的内容摘要，`created_date` 是带引号的真实原始创作日期。
+文章沿用讨论标题，类型/标签/发布状态使用 GitHub labels；讨论正文的 front matter 仅保留上述三项。
 
-正文标题从二级（`##`）开始。Issue 原生标题是页面唯一的 `<h1>`。构建和静态测试会解析生成的 HTML，博客详情页缺少一级标题或出现多个一级标题都会失败。
+正文标题从二级（`##`）开始。讨论标题是页面唯一的 `<h1>`。构建和静态测试会解析生成的 HTML，博客详情页缺少一级标题或出现多个一级标题都会失败。
 
-既有文章通常保持地址不变。作者明确授权纠正错误地址时，先在 `config.yaml` 的 `redirects` 增加旧地址到新地址的一行，再修改最新远端 Issue 的 slug；不从本地历史稿覆盖正文。构建把每个旧地址（带或不带结尾斜杠）写进 Cloudflare 的 `_redirects`，一步 301 到文章；旧地址仍是文章页时，文章页优先，这条跳转暂不生成（构建日志给出警告）。
-修改后核验新页、旧址跳转、首页、Atom、sitemap 和评论的原 Issue 绑定；不得因改地址新建 Issue、重置日期或搬动附件。
+既有文章通常保持地址不变。作者明确授权纠正错误地址时，先在 `config.yaml` 的 `redirects` 增加旧地址到新地址的一行，再修改最新远端讨论的 slug；不从本地历史稿覆盖正文。构建把每个旧地址（带或不带结尾斜杠）写进 Cloudflare 的 `_redirects`，一步 301 到文章；旧地址仍是文章页时，文章页优先，这条跳转暂不生成（构建日志给出警告）。
+修改后核验新页、旧址跳转、首页、Atom、sitemap 和评论的原讨论绑定；不得因改地址新建讨论、重置日期或搬动附件。
 
 同一篇文章再次改名时，保留原来那行，并追加当前地址到新地址的一行。站点沿着这些行找到仍存在的文章页，让所有旧地址直接跳到最新地址，不依赖顺序；循环的旧地址会让构建失败。
 
 ## 内容变更与撤稿
 
-工作流监听 Issue 的创建、编辑、标签变更、关闭、重开、删除与转移。
-`deleted`、`transferred` 是 GitHub 支持的 [`issues` 事件类型](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#issues)，不是需要创建的标签；这类事件要求工作流文件位于默认分支。
+工作流监听[讨论事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#discussion)，包括创建、编辑、标签变更、分类变更、删除和转移。每天另做一次全量核对。
 
-移除 `published` 才是常规撤稿操作，仅关闭 Issue 不会撤稿。撤稿、删除或转移时，一并处理 `src/site.config.ts` 的 `featuredPosts`、指向该文的正文内链和 `redirects` 里指向它的行；指向已不存在页面的站内链接会让构建失败，失效的精选文章和旧地址只给出警告并被略过。只有构建、校验和部署全部成功后，线上内容才更新；不要删除校验来绕过失败。
+移除 `published` 才是常规撤稿操作，仅关闭讨论不会撤稿。撤稿、删除或转移时，一并处理 `src/site.config.ts` 的 `featuredPosts`、指向该文的正文内链和 `redirects` 里指向它的行；指向已不存在页面的站内链接会让构建失败，失效的精选文章和旧地址只给出警告并被略过。只有构建、校验和部署全部成功后，线上内容才更新；不要删除校验来绕过失败。
 
 ## 构建与升级
 
-工作流里的 `uvx escaping-site@X.Y.Z` 是 escaping 版本的唯一固定值；升级时改版本号。
-`uvx` 从 PyPI 安装这个版本到临时环境并导出内容，PyPI 上已发布的版本不可覆盖；导出格式见 [content export v1](https://github.com/geoqiao/escaping/blob/main/docs/contracts/content-export-v1.md)，站点只接受 `export_version: 1`。
+升级时同步更新 `.github/workflows/content.yml` 与 `docs/content-discussions.yml` 的 `uvx` 版本。当前使用 [escaping-site 0.7.0](https://pypi.org/project/escaping-site/0.7.0/) 导出 `export_version: 2`。站点仍兼容冻结的 v1 快照。
 站点依赖由 `bun.lock` 固定，CI 使用 `bun install --frozen-lockfile`。
 
 | 环节 | 约定 |
 | --- | --- |
 | 测试 | 站点 unittest 在导出前运行：`uv run --no-project --python 3.14 --with pyyaml==6.0.3`；Markdown 清洗规则的测试在构建前运行：`bun run test` |
-| 导出 | `escaping-site export` 读取根目录 `config.yaml`，校验 Issue 并把已发布内容写到 `content/` |
+| 导出 | `escaping-site export` 读取根目录 `config.yaml`，校验讨论并把已发布内容写到 `content/` |
 | 构建 | `bun run build` 生成整站（含 `/projects/<slug>/` 和 `_redirects`）到 `dist/`，并检查所有站内链接都指向已生成的页面或文件 |
-| 提交内容 | main 上构建通过且 `content/` 有变化时，workflow 以 `github-actions[bot]` 提交 `content: update from Issues`；内容没变就不提交，构建失败也不提交 |
-| 发布 | Cloudflare 的 Git 构建在 main 的每次提交后构建并部署；分支不部署。有 Issue 被跳过时其余内容照常提交和发布，随后工作流标红并列出这些 Issue |
+| 提交内容 | main 上构建通过且 `content/` 有变化时，workflow 以 `github-actions[bot]` 提交 `content: update from Discussions`；内容没变就不提交，构建失败也不提交 |
+| 发布 | Cloudflare 的 Git 构建在 main 的每次提交后构建并部署；分支不部署。跳过任何讨论都会使导出检查失败并阻止写回 |
 
 本地预览与检查见 [Geo 说明](docs/geo.md)。
 
@@ -80,8 +78,8 @@ GitHub Pages 的设置（自定义域名 `geoqiao.me`）保持不动：它让 `g
 sitemap 和静态资源。构建成功不代替线上检查。
 
 回滚通过新 revert commit 成套恢复已验证的 Config、workflow、站点源码与 escaping 版本，
-不能只回退 pin。先核对期间的代码和 Issue 变化，以及当前内容对旧版本的兼容性；
-代码回滚不会撤销 Issue 编辑。保留成功产物，不覆盖期间的新内容。
+不能只回退 pin。先核对期间的代码和讨论变化，以及当前内容对旧版本的兼容性；
+代码回滚不会撤销讨论编辑。保留成功产物，不覆盖期间的新内容。
 
 ## 浏览器支持
 
@@ -91,6 +89,6 @@ sitemap 和静态资源。构建成功不代替线上检查。
 
 ## Geo 主题
 
-首页依次展示带手写注释的个人介绍、项目网格、精选文章和最近文章。内页使用左侧导航，手机使用 Menu 展开导航。支持深浅主题、搜索、文章目录和 GitHub Issue 评论。布局与交互见 [Geo 说明](docs/geo.md)。
+首页依次展示带手写注释的个人介绍、项目网格、精选文章和最近文章。内页使用左侧导航，手机使用 Menu 展开导航。支持深浅主题、搜索、文章目录和 Giscus 评论。布局与交互见 [Geo 说明](docs/geo.md)。
 
 项目目录保留 Boji Club，页脚提供 GitHub、Twitter/X、视频号、抖音和 RSS。视频号 `/channels/` 展示官方作品二维码，进入作品后可点头像查看主页；二维码来源见 [来源记录](public/assets/images/weixin-video-qr-source.md)。

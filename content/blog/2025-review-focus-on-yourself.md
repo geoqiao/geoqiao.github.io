@@ -1,5 +1,8 @@
 ---
-issue_number: 31
+discussion_id: D_kwDOLxLKAM4Asm1-
+discussion_number: 174
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/174
+category: Blog
 type: blog
 title: 2025年终总结：关注自己
 slug: 2025-review-focus-on-yourself

@@ -35,8 +35,10 @@ export const archives: Archive[] = (() => {
 export async function pagePaths(): Promise<string[]> {
   const paths = ["/", "/blog/", "/about/", "/projects/", "/tags/"];
   const seen = new Set<string>();
-  // Oldest first; a tag appears before the first post that uses it.
-  for (const post of [...posts].sort((a, b) => a.issueNumber - b.issueNumber)) {
+  // Append new posts after the frozen sequence, with each tag before its first post.
+  const ordered = [...posts].sort((a, b) => a.sitemapOrder - b.sitemapOrder
+    || a.createdDate.localeCompare(b.createdDate) || a.slug.localeCompare(b.slug));
+  for (const post of ordered) {
     for (const tag of post.tags) {
       if (!seen.has(tag.key)) {
         seen.add(tag.key);
@@ -70,7 +72,7 @@ function shadowsPage(from: string, pageRoutes: Set<string>): boolean {
 /**
  * Old addresses that lead to a page of this site or to another site. A redirect
  * to another old address follows it to the page. A page always wins over a
- * redirect, and a redirect whose page is gone is left out: both depend on Issues.
+ * redirect, and a redirect whose page is gone is left out: both depend on published posts.
  */
 export async function redirects(): Promise<Redirect[]> {
   const pages = new Set(await pagePaths());

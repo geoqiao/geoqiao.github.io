@@ -2,16 +2,16 @@
 
 Geo is geoqiao.me's own design. Its starting point was Quiet, escaping's built-in theme, at escaping commit `9b16dbbea2dd2dd2a38e742198b0f7300f0404eb`; this is historical provenance, not an upstream to track.
 
-The site is an [Astro](https://astro.build/) project in this repository. escaping only exports the published Issues as Markdown (`escaping-site export`, [content export v1](https://github.com/geoqiao/escaping/blob/main/docs/contracts/content-export-v1.md)); everything a reader or a crawler receives is built here:
+The site is an [Astro](https://astro.build/) project in this repository. escaping exports published Discussions as Markdown. See [content migration and live comments](discussions.md).
 
 - `src/lib/content.ts` reads the export (`content/`, which the workflow commits, or `CONTENT_DIR`); `src/lib/config.ts` reads `config.yaml`.
-- `src/lib/markdown.ts` renders Issue bodies: GitHub-flavored Markdown, an HTML allowlist, and code colors at build time. `tests/markdown.test.mjs` guards the allowlist.
+- `src/lib/markdown.ts` renders article bodies with GitHub-flavored Markdown, an HTML allowlist, and code colors at build time. `tests/markdown.test.mjs` guards the allowlist.
 - `src/lib/site.ts` derives tags, Blog pages, the sitemap order and the old-address redirects.
 - `src/pages/` writes the pages, `atom.xml`, `sitemap.xml`, `robots.txt` and `search.json`; `src/pages/[...file].ts` writes the product pages and the old-address pages.
 - `src/integrations/check-links.mjs` fails the build when a page links to an address of this site that was not built.
 - `src/pages/[...file].ts` writes `_redirects` from `config.yaml` `redirects`: each old address, with or without its closing slash, moves permanently (301) to its page in one step. `src/integrations/slash-redirects.mjs` then adds a line for each page, so that an address without its closing slash moves permanently (301) to the page.
-- `src/site.config.ts` holds the presentation choices: featured posts, the escaping footer link, comment colors.
-- `public/assets/` is published as `/assets/` unchanged. `public/assets/escaping/` is a copy of escaping's comments script (escaping v0.5.1); the site owns it now. Mermaid diagrams are drawn at build time by `src/lib/diagram.ts` (beautiful-mermaid, pinned and patched in `patches/`), so no diagram script is shipped.
+- `src/site.config.ts` holds the presentation choices: featured post slugs and the escaping footer link.
+- `public/assets/` is published as `/assets/` unchanged. Mermaid diagrams are drawn at build time by `src/lib/diagram.ts` (beautiful-mermaid, pinned and patched in `patches/`), so no diagram script is shipped.
 
 The design's MIT notice, inherited from Quiet, is [geo-license.txt](geo-license.txt).
 
@@ -30,7 +30,11 @@ Every address the site had under escaping's own renderer is kept.
 
 The accent is pink in light mode and green in dark mode. The system palette also works without JavaScript. Print retains neutral colors.
 
-Comments load within 300px of the viewport, with a GitHub link available if the embed fails. WebKit iframe handling is scoped to the comments container. Markdown images backed by immutable repository attachments or public assets receive missing dimensions at build time, preserving authored sizing and source URLs without downloading remote images.
+Blog articles have a keyboard-accessible Discuss anchor and a permanent GitHub link in the reading column. About omits comments. Issue exports render the static snapshot. With v2, `Comments.astro` binds the verified number and `giscus.js` loads the official client within 320px, on a direct anchor or on OAuth return. The iframe loads eagerly once mounted so WebKit can report its height. Only matching metadata clears the loading state. Errors and a 12-second timeout offer a retry. Theme changes update the existing iframe and preserve drafts.
+
+The [Apple accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) informs the 44px controls and contrast checks. The two Giscus stylesheets supply the same palette as `screen.css` and `geo.css`, with shared widget rules in `giscus.css`. Keep all three available with CSS MIME type and the cross-origin header from `public/_headers`.
+
+Markdown images backed by immutable repository attachments or public assets receive missing dimensions at build time, preserving authored sizing and source URLs without downloading remote images.
 
 Spectral, JetBrains Mono (5.3.0) and Noto Serif SC (5.3.1) are self-hosted from Fontsource; OFL notices are alongside the font files. Noto Serif SC follows Spectral in an article's own headings only (`.article-heading h1` and `.post-content` h1–h3). It is subset at build time (`src/lib/title-font.ts`, `subset-font`) from Fontsource's `chinese-simplified` 600 file to the characters of each article's headings, written to `/assets/fonts/title/<slug>-<hash>.woff2` (5–22 KB), preloaded and declared in an inline `@font-face` in the page head. There is no font stylesheet and an article without Chinese headings loads nothing. A character outside the font falls back to Songti SC.
 
@@ -60,6 +64,10 @@ Build before running browser checks:
 ```sh
 bun run test
 bun run check
+bun run cloudflare:build
+bun run cloudflare:dry-run
+bun run www:build
+bun run www:dry-run
 uv run --no-project --python 3.14 --with pyyaml==6.0.3 python -m unittest discover -s tests -v
 uv run --no-project --python 3.14 --with playwright==1.62.0 python tests/browser/test_geo_theme.py
 GEO_BROWSER=webkit uv run --no-project --python 3.14 --with playwright==1.62.0 python tests/browser/test_geo_theme.py

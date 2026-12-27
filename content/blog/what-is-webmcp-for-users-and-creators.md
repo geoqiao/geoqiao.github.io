@@ -1,5 +1,8 @@
 ---
-issue_number: 131
+discussion_id: D_kwDOLxLKAM4Asm2X
+discussion_number: 191
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/191
+category: Blog
 type: blog
 title: WebMCP 是什么？对用户和网站创作者分别意味着什么
 slug: what-is-webmcp-for-users-and-creators

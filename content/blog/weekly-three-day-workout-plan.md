@@ -1,5 +1,8 @@
 ---
-issue_number: 139
+discussion_id: D_kwDOLxLKAM4Asm2b
+discussion_number: 194
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/194
+category: Blog
 type: blog
 title: 健身房每天练什么？一周三练薄肌训练计划（附3D动作台）
 slug: weekly-three-day-workout-plan
@@ -7,7 +10,7 @@ description: 不知道去健身房每天练什么？这份一周三练薄肌训�
 created_date: '2026-12-24'
 update_date: '2026-12-24'
 published_at: '2026-12-24T14:08:53Z'
-updated_at: '2026-12-24T15:07:59Z'
+updated_at: '2026-12-24T15:07:58Z'
 tags:
 - name: fitness
   key: fitness

@@ -1,5 +1,8 @@
 ---
-issue_number: 35
+discussion_id: D_kwDOLxLKAM4Asm1_
+discussion_number: 175
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/175
+category: Blog
 type: blog
 title: 从 Superpowers 学习高质量 AI 协作：一份给策略分析师的 Claude Code 指南
 slug: superpowers-claude-code-guide-for-strategy-analysts

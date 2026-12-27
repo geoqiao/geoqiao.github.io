@@ -1,5 +1,8 @@
 ---
-issue_number: 42
+discussion_id: D_kwDOLxLKAM4Asm2c
+discussion_number: 195
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/195
+category: Pages
 type: about
 title: Hi, I'm Geo Qiao.
 description: A post-loan strategy analyst in the financial industry building LLM collections agents (Voicebot & Chatbot orchestration), and tinkering with Python, TypeScript, and AI coding workflows.

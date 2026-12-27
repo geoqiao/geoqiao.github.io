@@ -1,5 +1,8 @@
 ---
-issue_number: 27
+discussion_id: D_kwDOLxLKAM4Asm16
+discussion_number: 171
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/171
+category: Blog
 type: blog
 title: Python 环境配置从零开始： uv、pdm 和 VSCode 的最佳实践
 slug: python-setup-with-uv-pdm-and-vscode

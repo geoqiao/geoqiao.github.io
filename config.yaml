@@ -3,6 +3,8 @@
 # ============================================
 github:
   repo: geoqiao/geoqiao.github.io
+  source: discussions
+  categories: [Blog, Pages]
   allowed_authors:
     - geoqiao
 
@@ -33,7 +35,7 @@ site:
 
 # ============================================
 # 站点档案（Site Profile）
-# 头像与站点级链接；详细 About 叙述属于 About Issue Content
+# 头像与站点级链接；详细 About 叙述属于 About Discussion
 # ============================================
 profile:
   bio: Post-loan strategy analyst building LLM collections agents (Voicebot & Chatbot orchestration). Usually tinkering with Python, TypeScript, and AI coding workflows.
@@ -49,11 +51,11 @@ profile:
       url: https://www.douyin.com/user/MS4wLjABAAAAdyqgUdRPLiCRML4eqTzRw1yAD0tC4TMzZtzHAA8CRjAA4AQkhP_sLLiiGADSWdZa
 
 # ============================================
-# About Issue 选择（必填）
-# 通过不可变 Issue 编号选择 About 内容
+# About Discussion 选择（必填）
+# 通过 Discussion 编号选择 About 内容
 # ============================================
 about:
-  issue_number: 42
+  discussion_number: 195
 
 # ============================================
 # 博客列表每页文章数（正整数）
@@ -71,10 +73,13 @@ seo:
 
 # ============================================
 # 评论配置
-# 留言入口使用 github.repo 中原文章的 Issue。
+# 博客按讨论编号加载 Giscus。
 # ============================================
 comments:
   enabled: true
+  repo_id: R_kgDOLxLKAA
+  category: Blog
+  category_id: DIC_kwDOLxLKAM4DOelY
 
 # ============================================
 # 旧地址：2026-08 改过 slug 的文章，旧地址跳到新地址

@@ -1,5 +1,8 @@
 ---
-issue_number: 132
+discussion_id: D_kwDOLxLKAM4Asm2Z
+discussion_number: 192
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/192
+category: Blog
 type: blog
 title: Orca 怎么用（附 Orca vs Paseo 对比）：总管 Bot + 静默 Worker 工作流实战
 slug: how-i-use-orca

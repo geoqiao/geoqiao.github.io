@@ -1,5 +1,8 @@
 ---
-issue_number: 15
+discussion_id: D_kwDOLxLKAM4Asm1q
+discussion_number: 162
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/162
+category: Blog
 type: blog
 title: Mac 上运行 Windows 应用：我为什么选 VMware 虚拟机
 slug: run-windows-apps-on-mac-with-vmware

@@ -1,5 +1,8 @@
 ---
-issue_number: 24
+discussion_id: D_kwDOLxLKAM4Asm1y
+discussion_number: 168
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/168
+category: Blog
 type: blog
 title: 为 GitHub Pages 个人博客添加 YAML 配置功能 - 基于 Python
 slug: add-yaml-config-to-github-pages-blog

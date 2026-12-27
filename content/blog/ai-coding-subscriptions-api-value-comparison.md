@@ -1,5 +1,8 @@
 ---
-issue_number: 62
+discussion_id: D_kwDOLxLKAM4Asm2E
+discussion_number: 179
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/179
+category: Blog
 type: blog
 title: 2026 AI 编程订阅（Coding Plan）对比：Codex、Claude Code、Kimi 怎么选？
 slug: ai-coding-subscriptions-api-value-comparison

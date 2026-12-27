@@ -1,5 +1,8 @@
 ---
-issue_number: 49
+discussion_id: D_kwDOLxLKAM4Asm2D
+discussion_number: 178
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/178
+category: Blog
 type: blog
 title: 6 款 AI Agent Orchestrator 对比：Paseo、Orca、Codex Desktop、T3 Code 怎么选
 slug: agent-orchestrator-desktop-selection

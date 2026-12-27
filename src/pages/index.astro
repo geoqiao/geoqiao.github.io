@@ -8,9 +8,9 @@ import { personProfile, personRef } from "../lib/person";
 import { getProjects } from "../lib/projects";
 import { featuredPosts } from "../site.config";
 
-const featured = featuredPosts.flatMap((number) => {
-  const post = posts.find((item) => item.issueNumber === number);
-  if (!post) console.warn(`featuredPosts: Issue #${number} is not a published Blog post; it is left out`);
+const featured = featuredPosts.flatMap((slug) => {
+  const post = posts.find((item) => item.slug === slug);
+  if (!post) console.warn(`featuredPosts: ${slug} is not a published Blog post; it is left out`);
   return post ? [post] : [];
 });
 const projects = await getProjects();

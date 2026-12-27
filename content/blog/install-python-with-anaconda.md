@@ -1,5 +1,8 @@
 ---
-issue_number: 11
+discussion_id: D_kwDOLxLKAM4Asm1j
+discussion_number: 158
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/158
+category: Blog
 type: blog
 title: Python环境安装-Anaconda为例
 slug: install-python-with-anaconda

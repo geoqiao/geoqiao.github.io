@@ -1,5 +1,8 @@
 ---
-issue_number: 26
+discussion_id: D_kwDOLxLKAM4Asm11
+discussion_number: 170
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/170
+category: Blog
 type: blog
 title: Python 连续型数据怎么分箱：用 optbinning 做最优分箱
 slug: optimal-binning-for-continuous-data-in-python

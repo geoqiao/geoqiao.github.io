@@ -3,7 +3,6 @@ import ArticleToc from "../../components/ArticleToc.astro";
 import Comments from "../../components/Comments.astro";
 import TagLinks from "../../components/TagLinks.astro";
 import Base from "../../layouts/Base.astro";
-import { issueComments } from "../../lib/comments";
 import { absolute, site } from "../../lib/config";
 import { posts } from "../../lib/content";
 import { renderArticle } from "../../lib/markdown";
@@ -22,8 +21,8 @@ const { post, newer, older } = Astro.props;
 const { html: body, headings } = await renderArticle(post.markdown);
 const font = await titleFont(post);
 if (/<h1[\s>]/.test(body)) {
-  // The page's <h1> is the Issue title; see "本站博客发布规范" in README.md.
-  const message = `Issue #${post.issueNumber} (${post.slug}): the body has a level-1 heading; start the body at ##`;
+  // The page's <h1> is the post title; see "本站博客发布规范" in README.md.
+  const message = `Post ${post.slug}: the body has a level-1 heading; start the body at ##`;
   // Astro prints the page's path without a line break; an annotation must start its own line.
   console.warn(process.env.GITHUB_ACTIONS ? `\n::warning title=Heading level::${message}` : message);
 }
@@ -74,7 +73,7 @@ const jsonLd = {
           {older && <a class="article-step" rel="next" href={older.path}><span class="article-step-label">Next<span aria-hidden="true"> →</span></span><span class="article-step-title">{older.title}</span><time datetime={older.createdDate}>{older.createdDate}</time></a>}
         </nav>
       )}
-      {site.comments.enabled && <Comments issueNumber={post.issueNumber} comments={issueComments(post.issueNumber)} />}
+      {site.comments.enabled && <Comments post={post} />}
     </div>
   </div>
 </article>

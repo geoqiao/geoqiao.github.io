@@ -1,5 +1,8 @@
 ---
-issue_number: 91
+discussion_id: D_kwDOLxLKAM4Asm2O
+discussion_number: 184
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/184
+category: Blog
 type: blog
 title: Pi Agent 配置清单（2026-10）：Paseo + Pi + Claude，只留 6 个插件
 slug: whats-on-my-pi-agent-october-2026

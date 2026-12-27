@@ -1,5 +1,8 @@
 ---
-issue_number: 30
+discussion_id: D_kwDOLxLKAM4Asm18
+discussion_number: 173
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/173
+category: Blog
 type: blog
 title: 我喜欢冬天的下午走路去成都的茶馆喝茶
 slug: winter-walks-to-chengdu-teahouses

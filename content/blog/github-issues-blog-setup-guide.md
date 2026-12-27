@@ -1,5 +1,8 @@
 ---
-issue_number: 8
+discussion_id: D_kwDOLxLKAM4Asm1N
+discussion_number: 146
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/146
+category: Blog
 type: blog
 title: 基于 GitHub issues 的个人 blog 搭建
 slug: github-issues-blog-setup-guide

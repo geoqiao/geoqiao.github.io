@@ -3,7 +3,9 @@
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 import unittest
 from contextlib import contextmanager
 from functools import partial
@@ -380,7 +382,10 @@ class GeoThemeBrowserTests(unittest.TestCase):
                 expect(page.locator(".diagram svg").first).to_be_visible()
                 expect(page.locator("[data-toc] a").first).to_be_attached()
     def test_static_comments_and_discuss_anchor_without_javascript(self):
-        snapshot = json.loads((ROOT / "data/issue-comments/index.json").read_text())["issues"]
+        manifest = json.loads((ROOT / "content/manifest.json").read_text())
+        by_slug = {post["slug"]: post for post in manifest["blog"]}
+        if manifest["export_version"] == 1:
+            snapshot = json.loads((ROOT / "data/issue-comments/index.json").read_text())["issues"]
         for issue, slug in (
             (18, "my-vscode-setup-for-python"),
             (129, "how-gemini-4-neon-uses-gpt"),
@@ -397,6 +402,11 @@ class GeoThemeBrowserTests(unittest.TestCase):
                 expect(page).to_have_url(path + "#comments-title")
                 comments = page.locator(".comments-section")
                 expect(comments.get_by_role("heading", name="Comments")).to_be_in_viewport()
+                if manifest["export_version"] == 2:
+                    expect(comments.locator(".comments-header a")).to_have_attribute("href", by_slug[slug]["discussion_url"])
+                    expect(comments.locator("iframe")).to_have_count(0)
+                    self.assertEqual(external, [])
+                    continue
                 issue_url = f"https://github.com/geoqiao/geoqiao.github.io/issues/{issue}"
                 expect(comments.get_by_role("link", name="Comment on GitHub")).to_have_attribute("href", issue_url)
                 entries = snapshot[str(issue)]
@@ -407,6 +417,110 @@ class GeoThemeBrowserTests(unittest.TestCase):
                     expect(date).to_have_attribute("href", entry["url"])
                 expect(comments.locator("iframe")).to_have_count(0)
                 self.assertEqual(external, [])
+
+    @classmethod
+    def discussion_html(cls):
+        if not hasattr(cls, "_discussion_html"):
+            with tempfile.TemporaryDirectory() as directory:
+                subprocess.run(["bun", "tests/discussion-fixture.mjs", directory], cwd=ROOT, check=True)
+                cls._discussion_html = (Path(directory) / "dist/blog/sample/index.html").read_text()
+        return cls._discussion_html
+
+    def discussion(self, page, suffix="", *, term="7", blocked=False):
+        article = self.origin + "/blog/sample/"
+        html = self.discussion_html().replace('data-term="7"', f'data-term="{term}"')
+        page.route(article + "*", lambda route: route.fulfill(content_type="text/html", body=html))
+        # Serve the widget on a different origin. No network, OAuth or posting in this suite.
+        def client(route):
+            if blocked:
+                route.abort()
+                return
+            route.fulfill(content_type="application/javascript", headers={"Access-Control-Allow-Origin": "*"}, body="""
+                const iframe = document.createElement("iframe");
+                iframe.className = "giscus-frame";
+                iframe.src = "https://giscus.app/widget";
+                document.querySelector(".giscus").append(iframe);
+            """)
+        page.route("https://giscus.app/client.js", client)
+        page.route("https://giscus.app/widget", lambda route: route.fulfill(content_type="text/html", body="""
+            <textarea></textarea><script>
+            addEventListener("message", e => document.body.dataset.theme = e.data.giscus.setConfig.theme);
+            parent.postMessage({giscus: {resizeHeight: 500}}, "*");
+            </script>
+        """))
+        page.goto(article + suffix)
+        return page.locator(".discussion")
+
+    def test_discussion_without_javascript(self):
+        with self.page(java_script_enabled=False) as page:
+            external = []
+            page.on("request", lambda request: external.append(request.url) if request.url.startswith("https:") else None)
+            self.discussion(page)
+            page.get_by_role("link", name="Discuss").press("Enter")
+            expect(page.locator("#comments-title")).to_be_in_viewport()
+            expect(page.locator(".comments-header a")).to_have_attribute("href", "https://github.com/example/posts/discussions/7")
+            expect(page.locator("noscript a")).to_have_attribute("href", "https://github.com/example/posts/discussions/7")
+            expect(page.locator("iframe")).to_have_count(0)
+            self.assertEqual(external, [])
+
+    def test_giscus_deferred_origin_checks_and_appearance(self):
+        with self.page(color_scheme="light", reduced_motion="reduce") as page:
+            requests = []
+            page.on("request", lambda request: requests.append(request.url) if "giscus.app" in request.url else None)
+            panel = self.discussion(page)
+            self.assertEqual(requests, [])
+            expect(page.locator("iframe")).to_have_count(0)
+            page.evaluate("scrollBy(0, document.querySelector('.comments-section').getBoundingClientRect().top - innerHeight - 200)")
+            widget = page.frame_locator(".giscus-frame")
+            expect(widget.locator("textarea")).to_be_attached()
+            client = page.locator('script[src="https://giscus.app/client.js"]')
+            for key, value in {"mapping": "number", "term": "7", "reactions-enabled": "1", "emit-metadata": "1",
+                               "lang": "zh-CN", "theme": "https://geoqiao.me/assets/css/giscus-light.css"}.items():
+                expect(client).to_have_attribute("data-" + key, value)
+            self.assertIsNone(page.locator("iframe").get_attribute("loading"))
+            page.evaluate("""() => {
+              const data = {giscus: {discussion: {id: "D_fixture_7"}}};
+              const source = document.querySelector("iframe").contentWindow;
+              dispatchEvent(new MessageEvent("message", {origin: "https://giscus.app", source: window, data}));
+              dispatchEvent(new MessageEvent("message", {origin: "https://example.org", source, data}));
+            }""")
+            expect(panel).to_have_attribute("data-state", "loading")
+            widget.locator("body").evaluate('() => parent.postMessage({giscus:{discussion:{id:"D_fixture_7"}}}, "*")')
+            expect(panel).to_have_attribute("data-state", "ready")
+            widget.locator("textarea").fill("draft")
+            page.locator(".theme-toggle").click()
+            expect(widget.locator("body")).to_have_attribute("data-theme", "https://geoqiao.me/assets/css/giscus-dark.css")
+            expect(widget.locator("textarea")).to_have_value("draft")
+            self.assertEqual(requests.count("https://giscus.app/client.js"), 1)
+            widget.locator("body").evaluate('() => parent.postMessage({giscus:{error:"unavailable"}}, "*")')
+            expect(panel.locator("button")).to_be_visible()
+
+    def test_giscus_anchor_timeout_and_retry(self):
+        with self.page(reduced_motion="reduce") as page:
+            panel = self.discussion(page, "#comments-title")
+            expect(panel).to_have_attribute("data-state", "loading")
+            self.assertGreaterEqual(panel.bounding_box()["height"], 260)
+            expect(panel.locator("button")).to_be_visible(timeout=15000)
+            expect(page.locator(".comments-header a")).to_be_visible()
+            with page.expect_request("https://giscus.app/widget"):
+                panel.locator("button").click()
+            expect(panel.locator("iframe")).to_have_count(1)
+            frame = page.frame_locator("iframe")
+            frame.locator("body").evaluate('() => parent.postMessage({giscus:{discussion:{id:"D_fixture_7"}}}, "*")')
+            expect(panel).to_have_attribute("data-state", "ready")
+            expect(panel.locator("button")).to_be_hidden()
+
+    def test_giscus_invalid_number_and_oauth_return(self):
+        with self.page() as page:
+            for term in ("", "0", "-1", "1.2", "9007199254740992"):
+                self.discussion(page, "?giscus=test", term=term)
+                expect(page.locator('script[src*="giscus.app"]')).to_have_count(0)
+            panel = self.discussion(page, "?giscus=test", blocked=True)
+            expect(panel.locator("button")).to_be_visible()
+            self.assertEqual(page.evaluate("scrollY"), 0)
+            with page.expect_request("https://giscus.app/client.js"):
+                panel.locator("button").click()
+            expect(panel.locator("button")).to_be_visible()
 
     def test_responsive_table_edges_and_keyboard(self):
         with self.page() as page:
@@ -420,7 +534,8 @@ class GeoThemeBrowserTests(unittest.TestCase):
             scroll = plans[0].locator(".table-scroll")
             expect(plans[0]).to_have_attribute("data-right", "")
             scroll.focus()
-            page.keyboard.press("ArrowRight")
+            # WebKit may coalesce an instantaneous press/release before scrolling a frame.
+            page.keyboard.press("ArrowRight", delay=120)
             expect(plans[0]).to_have_attribute("data-left", "")
             scroll.evaluate("t => t.scrollLeft = t.scrollWidth")
             expect(plans[0]).not_to_have_attribute("data-right", "")

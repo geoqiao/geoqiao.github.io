@@ -1,5 +1,8 @@
 ---
-issue_number: 130
+discussion_id: D_kwDOLxLKAM4Asm2V
+discussion_number: 190
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/190
+category: Blog
 type: blog
 title: 老板模型与力工模型：遵循性极强是好事还是坏事
 slug: boss-model-vs-worker-model-instruction-following

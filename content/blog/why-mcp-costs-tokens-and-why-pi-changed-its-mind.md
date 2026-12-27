@@ -1,5 +1,8 @@
 ---
-issue_number: 100
+discussion_id: D_kwDOLxLKAM4Asm2P
+discussion_number: 185
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/185
+category: Blog
 type: blog
 title: MCP 为什么费 token？Pi 为什么态度大转变
 slug: why-mcp-costs-tokens-and-why-pi-changed-its-mind

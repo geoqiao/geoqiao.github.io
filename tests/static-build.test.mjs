@@ -199,11 +199,11 @@ test("project pages publish software or community schema using configured URLs",
 });
 
 test("one deterministic tag survives duplicate multi-article sets, while singletons stay noindex", () => {
-  const post = (issueNumber, ...keys) => ({ issueNumber, tags: keys.map((key) => ({ key, name: key })) });
+  const post = (slug, ...keys) => ({ slug, tags: keys.map((key) => ({ key, name: key })) });
   const tags = buildTagPages([
-    post(3, "zeta", "alpha", "overlap", "solo", "solo"),
-    post(2, "alpha", "zeta"),
-    post(1, "overlap", "other-singleton"),
+    post("three", "zeta", "alpha", "overlap", "solo", "solo"),
+    post("two", "alpha", "zeta"),
+    post("one", "overlap", "other-singleton"),
   ]);
   assert.deepEqual(tags.map(({ key, indexable }) => [key, indexable]), [
     ["alpha", true], ["other-singleton", false], ["overlap", true], ["solo", false], ["zeta", false],
@@ -221,7 +221,7 @@ test("sitemap uses editorial article dates and matches each tag page's robots di
     const frontmatter = readFileSync(join(process.env.CONTENT_DIR ?? "content", path), "utf8").split("---\n")[1];
     const data = parseYaml(frontmatter);
     assert.equal(urls.get(`${origin}/blog/${slug}/`), data.update_date ?? data.created_date, slug);
-    return { issueNumber: data.issue_number, tags: data.tags ?? [] };
+    return { slug, tags: data.tags ?? [] };
   });
   for (const tag of buildTagPages(posts)) {
     const nodes = page(`tags/${tag.key}/index.html`);
@@ -312,9 +312,11 @@ function textOf(node) {
   return node.nodeName === "#text" ? node.value : (node.childNodes ?? []).map(textOf).join("");
 }
 
-test("published articles contain the static comment snapshot and link to their original Issues", async () => {
-  const { issues } = JSON.parse(readFileSync("data/issue-comments/index.json", "utf8"));
-  for (const { issue_number: issue, slug } of manifest.blog) {
+test("About has no comments and articles link to their original thread without an eager iframe", async () => {
+  assert.ok(!page("about/index.html").some((node) => attr(node, "id") === "comments-title"));
+  const issues = manifest.export_version === 1
+    ? JSON.parse(readFileSync("data/issue-comments/index.json", "utf8")).issues : {};
+  for (const { issue_number: issue, discussion_number: number, discussion_url: url, slug } of manifest.blog) {
     const file = `blog/${slug}/index.html`;
     const html = readFileSync(join(dist, file), "utf8");
     assert.doesNotMatch(html, /utteranc\.es|comments\.js/i, slug);
@@ -323,6 +325,15 @@ test("published articles contain the static comment snapshot and link to their o
     assert.ok(section, slug);
     assert.ok(nodes.some((node) => attr(node, "href") === "#comments-title"), slug);
     const descendants = [...elements(section)];
+    if (manifest.export_version === 2) {
+      const host = descendants.find((node) => attr(node, "class") === "giscus");
+      assert.equal(attr(host, "data-mapping"), "number");
+      assert.equal(attr(host, "data-term"), String(number));
+      assert.equal(attr(descendants.find((node) => attr(node, "class") === "comments-action"), "href"), url);
+      assert.match(html, /<noscript>[\s\S]*?<a href="https:\/\/github.com\/[^"]+\/discussions\/\d+"/);
+      assert.ok(!descendants.some(({ tagName }) => tagName === "iframe"));
+      continue;
+    }
     const issueUrl = `https://github.com/${manifest.repository}/issues/${issue}`;
     assert.equal(attr(descendants.find((node) => attr(node, "class") === "comments-action"), "href"), issueUrl);
     assert.ok(!descendants.some(({ tagName }) => ["iframe", "img", "script"].includes(tagName)), slug);
@@ -343,5 +354,5 @@ test("published articles contain the static comment snapshot and link to their o
     }
   }
   const atom = readFileSync(join(dist, "atom.xml"), "utf8");
-  assert.doesNotMatch(atom, /comments-section|comment-entry|utteranc\.es|comments\.js/i);
+  assert.doesNotMatch(atom, /comments-section|comment-entry|giscus\.js|utteranc\.es|comments\.js/i);
 });

@@ -1,5 +1,8 @@
 ---
-issue_number: 67
+discussion_id: D_kwDOLxLKAM4Asm2F
+discussion_number: 180
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/180
+category: Blog
 type: blog
 title: Paseo 进阶实战：多 Agent 分工、Profile 配置与手机远程验收流程
 slug: how-i-use-paseo

@@ -1,5 +1,8 @@
 ---
-issue_number: 4
+discussion_id: D_kwDOLxLKAM4Asm1a
+discussion_number: 152
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/152
+category: Blog
 type: blog
 title: 关于历史
 slug: history-as-a-rolling-wheel

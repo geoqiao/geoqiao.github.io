@@ -1,5 +1,8 @@
 ---
-issue_number: 18
+discussion_id: D_kwDOLxLKAM4Asm1L
+discussion_number: 145
+discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/145
+category: Blog
 type: blog
 title: VSCode Python 配置：插件、Ruff 格式化和 settings.json
 slug: my-vscode-setup-for-python

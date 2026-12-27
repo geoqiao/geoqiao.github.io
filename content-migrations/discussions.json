@@ -1,0 +1,461 @@
+[
+  {
+    "slug": "weekly-three-day-workout-plan",
+    "issue_number": 139,
+    "discussion_id": "D_kwDOLxLKAM4Asm2b",
+    "discussion_number": 194,
+    "published_at": "2026-12-24T14:08:53Z",
+    "updated_at": "2026-12-24T15:07:59Z",
+    "markdown_sha256": "17762778bf95c9fde093add9e898244c77d819906744ef570da583ed8e2a504d"
+  },
+  {
+    "slug": "paseo-guide",
+    "issue_number": 133,
+    "discussion_id": "D_kwDOLxLKAM4Asm2a",
+    "discussion_number": 193,
+    "published_at": "2026-11-28T08:48:30Z",
+    "updated_at": "2026-11-28T08:48:30Z",
+    "markdown_sha256": "ba187d5ed48bc9e71ec68d3933badd07f5dc8476728230301c1091627d095302"
+  },
+  {
+    "slug": "how-i-use-orca",
+    "issue_number": 132,
+    "discussion_id": "D_kwDOLxLKAM4Asm2Z",
+    "discussion_number": 192,
+    "published_at": "2026-11-26T16:27:23Z",
+    "updated_at": "2026-11-28T08:58:30Z",
+    "markdown_sha256": "a2dc58a175362952fbcff674eac71558a3e48f3a81d051d2ad5baad7761cca3b"
+  },
+  {
+    "slug": "what-is-webmcp-for-users-and-creators",
+    "issue_number": 131,
+    "discussion_id": "D_kwDOLxLKAM4Asm2X",
+    "discussion_number": 191,
+    "published_at": "2026-11-26T15:44:36Z",
+    "updated_at": "2026-11-26T15:44:36Z",
+    "markdown_sha256": "40e4003bcbb4b023847dea5aed668d8accabc828e738dadbf8845a042a437dc4"
+  },
+  {
+    "slug": "boss-model-vs-worker-model-instruction-following",
+    "issue_number": 130,
+    "discussion_id": "D_kwDOLxLKAM4Asm2V",
+    "discussion_number": 190,
+    "published_at": "2026-11-26T15:34:35Z",
+    "updated_at": "2026-12-11T18:45:37Z",
+    "markdown_sha256": "4764fdb3b89a949b4810e06c2af46fdfa6b9fcd0511d3c4bef162aca641b9171"
+  },
+  {
+    "slug": "how-gemini-4-neon-uses-gpt",
+    "issue_number": 129,
+    "discussion_id": "D_kwDOLxLKAM4Asm2U",
+    "discussion_number": 189,
+    "published_at": "2026-11-22T04:04:02Z",
+    "updated_at": "2026-11-22T04:04:02Z",
+    "markdown_sha256": "ce59c7976ca22d0ae90b3348949023e063f710fcbc9258a0a2e89cb7cdaf7f48"
+  },
+  {
+    "slug": "ai-agent-orchestration-and-division-of-labor",
+    "issue_number": 128,
+    "discussion_id": "D_kwDOLxLKAM4Asm2T",
+    "discussion_number": 188,
+    "published_at": "2026-11-21T14:16:42Z",
+    "updated_at": "2026-11-21T14:22:24Z",
+    "markdown_sha256": "d63da9562ef310ef710883bf7593fdcefd824b4434be572b62eb63aee6fef799"
+  },
+  {
+    "slug": "reflections-on-turning-thirty",
+    "issue_number": 104,
+    "discussion_id": "D_kwDOLxLKAM4Asm2R",
+    "discussion_number": 187,
+    "published_at": "2026-11-01T15:15:34Z",
+    "updated_at": "2026-11-01T15:15:34Z",
+    "markdown_sha256": "258b736afd267f3400c30fff0ebd22800e8b79a26ee46376bd79654225924062"
+  },
+  {
+    "slug": "how-magpie-connects-claude-subscription-to-pi",
+    "issue_number": 102,
+    "discussion_id": "D_kwDOLxLKAM4Asm2Q",
+    "discussion_number": 186,
+    "published_at": "2026-10-25T13:48:04Z",
+    "updated_at": "2026-10-25T14:19:42Z",
+    "markdown_sha256": "4e2e219be27392401e21a453f1b210789f7bb96b442c4ca031b1fb53460699e4"
+  },
+  {
+    "slug": "why-mcp-costs-tokens-and-why-pi-changed-its-mind",
+    "issue_number": 100,
+    "discussion_id": "D_kwDOLxLKAM4Asm2P",
+    "discussion_number": 185,
+    "published_at": "2026-10-15T15:07:06Z",
+    "updated_at": "2026-10-15T15:07:06Z",
+    "markdown_sha256": "fc6f88493bbdcc4445a4eda7012d6fa58e3901867f8669c2d62438e9d77996f7"
+  },
+  {
+    "slug": "whats-on-my-pi-agent-october-2026",
+    "issue_number": 91,
+    "discussion_id": "D_kwDOLxLKAM4Asm2O",
+    "discussion_number": 184,
+    "published_at": "2026-10-01T16:31:12Z",
+    "updated_at": "2026-11-28T08:58:34Z",
+    "markdown_sha256": "c14a48ff7e6daf6f4277c3b6e77834823d12bd83d466d724196e81b9c5a6bc78"
+  },
+  {
+    "slug": "pi-codex-paseo-workflow",
+    "issue_number": 83,
+    "discussion_id": "D_kwDOLxLKAM4Asm2N",
+    "discussion_number": 183,
+    "published_at": "2026-09-21T16:36:44Z",
+    "updated_at": "2026-11-28T08:58:32Z",
+    "markdown_sha256": "b1f352e1d5640ddb3125cf3180289a9575092e42063aaaafa9e07d61a9f1cc70"
+  },
+  {
+    "slug": "which-ai-agent-harness-should-you-use-in-2026",
+    "issue_number": 74,
+    "discussion_id": "D_kwDOLxLKAM4Asm2I",
+    "discussion_number": 182,
+    "published_at": "2026-09-13T14:32:08Z",
+    "updated_at": "2026-10-12T15:26:41Z",
+    "markdown_sha256": "123b021be991ea5d413ebb618220fc79f710cd209fdc5a47281af9cfb17728fb"
+  },
+  {
+    "slug": "is-code-mode-the-future",
+    "issue_number": 73,
+    "discussion_id": "D_kwDOLxLKAM4Asm2G",
+    "discussion_number": 181,
+    "published_at": "2026-09-10T15:42:23Z",
+    "updated_at": "2026-10-12T15:26:39Z",
+    "markdown_sha256": "cfacc33147583af422c766cc065efbcf0927bfe81ffde44f63034506186cc99d"
+  },
+  {
+    "slug": "how-i-use-paseo",
+    "issue_number": 67,
+    "discussion_id": "D_kwDOLxLKAM4Asm2F",
+    "discussion_number": 180,
+    "published_at": "2026-09-08T17:17:48Z",
+    "updated_at": "2026-11-28T08:58:26Z",
+    "markdown_sha256": "85d033dbcf306d976e060f8504a290771b5435096a4ab5461495646d77cc51a7"
+  },
+  {
+    "slug": "ai-coding-subscriptions-api-value-comparison",
+    "issue_number": 62,
+    "discussion_id": "D_kwDOLxLKAM4Asm2E",
+    "discussion_number": 179,
+    "published_at": "2026-09-05T09:07:55Z",
+    "updated_at": "2026-10-12T15:26:35Z",
+    "markdown_sha256": "99fef0bc5e52b162d955ced15a0d14648331d6bd90d9daa860a65d9dbb4ac058"
+  },
+  {
+    "slug": "agent-orchestrator-desktop-selection",
+    "issue_number": 49,
+    "discussion_id": "D_kwDOLxLKAM4Asm2D",
+    "discussion_number": 178,
+    "published_at": "2026-08-08T19:20:33Z",
+    "updated_at": "2026-11-28T08:58:28Z",
+    "markdown_sha256": "a2d1329f8b562d32fe1e551fa9ff0fc3cc3f04e375323bddb4069ef4875a1b37"
+  },
+  {
+    "slug": "terminal-codex-workflow-with-pi-and-herdr",
+    "issue_number": 41,
+    "discussion_id": "D_kwDOLxLKAM4Asm2C",
+    "discussion_number": 177,
+    "published_at": "2026-08-01T18:50:25Z",
+    "updated_at": "2026-10-12T15:26:33Z",
+    "markdown_sha256": "9ed68214e517482d1c42369c7beb18716070a620a658231a151cd608e4951338"
+  },
+  {
+    "slug": "publish-obsidian-notes-with-one-command",
+    "issue_number": 36,
+    "discussion_id": "D_kwDOLxLKAM4Asm2A",
+    "discussion_number": 176,
+    "published_at": "2026-04-18T12:41:36Z",
+    "updated_at": "2026-10-12T15:26:31Z",
+    "markdown_sha256": "5361e85158a3a2c7d1e0fdc4d2c95940e460159f04049257a0e776e294073dba"
+  },
+  {
+    "slug": "superpowers-claude-code-guide-for-strategy-analysts",
+    "issue_number": 35,
+    "discussion_id": "D_kwDOLxLKAM4Asm1_",
+    "discussion_number": 175,
+    "published_at": "2026-04-18T12:09:41Z",
+    "updated_at": "2026-10-12T15:26:28Z",
+    "markdown_sha256": "fcaacac18ca6811b8426f68c54827154874e37986806aa9210338ffee07060bd"
+  },
+  {
+    "slug": "build-a-github-blog-without-git-or-frontend",
+    "issue_number": 34,
+    "discussion_id": "D_kwDOLxLKAM4Asm1U",
+    "discussion_number": 148,
+    "published_at": "2026-04-05T09:48:06Z",
+    "updated_at": "2026-10-12T15:26:26Z",
+    "markdown_sha256": "c51d85a245f15fb8bb97099279ccdbb2255845b3c603871297dc86cdcb7bbb02"
+  },
+  {
+    "slug": "vibe-coding-github-blog-with-trae",
+    "issue_number": 32,
+    "discussion_id": "D_kwDOLxLKAM4Asm1I",
+    "discussion_number": 144,
+    "published_at": "2026-03-21T09:54:26Z",
+    "updated_at": "2026-10-12T15:26:24Z",
+    "markdown_sha256": "2b1b9be494418595198501dc52c623b6fd487ab9a6fd6bbca383fc3e07d010b9"
+  },
+  {
+    "slug": "2025-review-focus-on-yourself",
+    "issue_number": 31,
+    "discussion_id": "D_kwDOLxLKAM4Asm1-",
+    "discussion_number": 174,
+    "published_at": "2026-02-21T14:35:26Z",
+    "updated_at": "2026-08-03T09:44:14Z",
+    "markdown_sha256": "812d467cfea36fecab822c02156088f78f49486c7a804f01afdc7cb62c2e1b4e"
+  },
+  {
+    "slug": "winter-walks-to-chengdu-teahouses",
+    "issue_number": 30,
+    "discussion_id": "D_kwDOLxLKAM4Asm18",
+    "discussion_number": 173,
+    "published_at": "2025-02-05T12:39:28Z",
+    "updated_at": "2026-10-12T15:26:22Z",
+    "markdown_sha256": "fa52be04ee23519df7bd99d522bac9248576df0da4dda13846216d2c41d7faf0"
+  },
+  {
+    "slug": "2024-review-manage-expectations-and-keep-going",
+    "issue_number": 29,
+    "discussion_id": "D_kwDOLxLKAM4Asm1S",
+    "discussion_number": 147,
+    "published_at": "2024-12-31T15:42:13Z",
+    "updated_at": "2026-10-12T15:26:20Z",
+    "markdown_sha256": "3007d25a432708d3c5e69a0a6eccc795407d9cfa65f8108a61ca9c3ac635efdd"
+  },
+  {
+    "slug": "free-vscode-ai-with-ollama-groq-and-continue",
+    "issue_number": 28,
+    "discussion_id": "D_kwDOLxLKAM4Asm17",
+    "discussion_number": 172,
+    "published_at": "2024-11-16T08:53:27Z",
+    "updated_at": "2026-09-05T11:16:47Z",
+    "markdown_sha256": "c5f98157fd942993566cd733ae70982ab5c0324866b67ac07bee429131551f60"
+  },
+  {
+    "slug": "python-setup-with-uv-pdm-and-vscode",
+    "issue_number": 27,
+    "discussion_id": "D_kwDOLxLKAM4Asm16",
+    "discussion_number": 171,
+    "published_at": "2024-11-03T09:53:26Z",
+    "updated_at": "2026-10-12T15:26:18Z",
+    "markdown_sha256": "e56d1de2dd48c477e412e7496822e27fb4ac104a21bcb87af4ddcae82f12fa77"
+  },
+  {
+    "slug": "optimal-binning-for-continuous-data-in-python",
+    "issue_number": 26,
+    "discussion_id": "D_kwDOLxLKAM4Asm11",
+    "discussion_number": 170,
+    "published_at": "2024-10-26T09:03:51Z",
+    "updated_at": "2026-10-12T15:26:16Z",
+    "markdown_sha256": "4ba31b92f69730c044d2733f24d6253947a1937368d1d62b7f47cd9d4ab12a58"
+  },
+  {
+    "slug": "filter-pandas-dataframes-with-loc",
+    "issue_number": 25,
+    "discussion_id": "D_kwDOLxLKAM4Asm1z",
+    "discussion_number": 169,
+    "published_at": "2024-10-07T06:42:00Z",
+    "updated_at": "2026-10-12T15:26:14Z",
+    "markdown_sha256": "8a6c5609e32d06e2f887e76e3cb36f0368c4f50fa2508744401f073038011302"
+  },
+  {
+    "slug": "add-yaml-config-to-github-pages-blog",
+    "issue_number": 24,
+    "discussion_id": "D_kwDOLxLKAM4Asm1y",
+    "discussion_number": 168,
+    "published_at": "2024-10-03T11:12:43Z",
+    "updated_at": "2026-10-12T15:26:12Z",
+    "markdown_sha256": "9a53b61e00bb155140cb6108d7da8d9b7ba9de0cb28d1cd9885bdc028a89ed46"
+  },
+  {
+    "slug": "uv-python-project-management-guide",
+    "issue_number": 23,
+    "discussion_id": "D_kwDOLxLKAM4Asm1w",
+    "discussion_number": 167,
+    "published_at": "2024-09-08T07:52:02Z",
+    "updated_at": "2026-10-12T15:26:11Z",
+    "markdown_sha256": "709cd067b7dcf8562fc3422ba3d11580d8f3d1292b4f74e336914a0cd72f9339"
+  },
+  {
+    "slug": "build-a-python-blog-on-github-pages",
+    "issue_number": 21,
+    "discussion_id": "D_kwDOLxLKAM4Asm1v",
+    "discussion_number": 166,
+    "published_at": "2024-05-12T09:14:39Z",
+    "updated_at": "2026-10-12T15:26:09Z",
+    "markdown_sha256": "327b3ac97572fa49bccc65fd60ae08aba76d4a2a377d6803b411af2cd632231a"
+  },
+  {
+    "slug": "build-an-rss-manager-with-fastapi",
+    "issue_number": 20,
+    "discussion_id": "D_kwDOLxLKAM4Asm1u",
+    "discussion_number": 165,
+    "published_at": "2024-05-10T15:41:01Z",
+    "updated_at": "2026-10-12T15:26:07Z",
+    "markdown_sha256": "657e2ee99977e4631caaa76492d668df3c2ed733180c04f5b537b49caf6be794"
+  },
+  {
+    "slug": "rye-python-package-manager-guide",
+    "issue_number": 1,
+    "discussion_id": "D_kwDOLxLKAM4Asm1W",
+    "discussion_number": 149,
+    "published_at": "2024-01-06T07:38:36Z",
+    "updated_at": "2026-10-12T15:25:38Z",
+    "markdown_sha256": "71725da5d26ce4e07232db5a836301a91c31a051218159d0c19daa672e1c0c7f"
+  },
+  {
+    "slug": "my-vscode-setup-for-python",
+    "issue_number": 18,
+    "discussion_id": "D_kwDOLxLKAM4Asm1L",
+    "discussion_number": 145,
+    "published_at": "2023-12-10T07:14:08Z",
+    "updated_at": "2026-10-12T15:26:05Z",
+    "markdown_sha256": "5f043632e30d58207e4e36e985535a280279ee71bd9db3c28308578e3ce6497c"
+  },
+  {
+    "slug": "app-defaults-2023",
+    "issue_number": 17,
+    "discussion_id": "D_kwDOLxLKAM4Asm1t",
+    "discussion_number": 164,
+    "published_at": "2023-11-11T09:01:56Z",
+    "updated_at": "2026-10-12T15:26:03Z",
+    "markdown_sha256": "7a3a28b80894f197f3cfbd592b5064b74a02a6eddc5a794f5604b7603655a6b6"
+  },
+  {
+    "slug": "vim-don-t-be-afraid",
+    "issue_number": 16,
+    "discussion_id": "D_kwDOLxLKAM4Asm1r",
+    "discussion_number": 163,
+    "published_at": "2023-10-22T06:52:44Z",
+    "updated_at": "2026-10-12T15:26:01Z",
+    "markdown_sha256": "602feca7c94a320ee22fece9c1817da507dfe391ab813eb97414345a586e8a58"
+  },
+  {
+    "slug": "run-windows-apps-on-mac-with-vmware",
+    "issue_number": 15,
+    "discussion_id": "D_kwDOLxLKAM4Asm1q",
+    "discussion_number": 162,
+    "published_at": "2023-09-24T14:02:41Z",
+    "updated_at": "2026-10-12T15:25:59Z",
+    "markdown_sha256": "273f31681d88553c4f8c13f5e3a9f94573c315cf332e129edd8e7840c09222ca"
+  },
+  {
+    "slug": "coke-machine-challenge",
+    "issue_number": 14,
+    "discussion_id": "D_kwDOLxLKAM4Asm1p",
+    "discussion_number": 161,
+    "published_at": "2023-09-03T13:02:25Z",
+    "updated_at": "2026-10-12T15:25:58Z",
+    "markdown_sha256": "dfe32a6b06ac9e863811b072b6e6475139a93ef72601177ef3e77299d2986c6b"
+  },
+  {
+    "slug": "my-first-titanic-machine-learning-project",
+    "issue_number": 13,
+    "discussion_id": "D_kwDOLxLKAM4Asm1o",
+    "discussion_number": 160,
+    "published_at": "2023-08-31T13:47:47Z",
+    "updated_at": "2026-10-12T15:25:56Z",
+    "markdown_sha256": "d3d708e133e9fb09424482141b8b3d22c338c9f7e192788dcd1ea2125b1c713f"
+  },
+  {
+    "slug": "use-obsidian-the-simple-way",
+    "issue_number": 12,
+    "discussion_id": "D_kwDOLxLKAM4Asm1m",
+    "discussion_number": 159,
+    "published_at": "2023-08-19T07:57:20Z",
+    "updated_at": "2026-10-12T15:25:54Z",
+    "markdown_sha256": "bffacd62447de98eece0609e069afe3781a1df8d29f3454e44e059c244b74e82"
+  },
+  {
+    "slug": "install-python-with-anaconda",
+    "issue_number": 11,
+    "discussion_id": "D_kwDOLxLKAM4Asm1j",
+    "discussion_number": 158,
+    "published_at": "2023-07-30T11:09:46Z",
+    "updated_at": "2026-10-12T15:25:52Z",
+    "markdown_sha256": "b87474537a4185cdb3e4662193cdfa1d6ab748e079c3df7f2a633e9d687f6598"
+  },
+  {
+    "slug": "shottr-lightweight-macos-screenshot-tool",
+    "issue_number": 10,
+    "discussion_id": "D_kwDOLxLKAM4Asm1h",
+    "discussion_number": 157,
+    "published_at": "2023-07-29T06:28:23Z",
+    "updated_at": "2026-10-12T15:25:50Z",
+    "markdown_sha256": "5136407f19b7b5cf6a0719e78703c6b2d43a3958606d8841252349e09e39b81f"
+  },
+  {
+    "slug": "what-s-on-my-mac",
+    "issue_number": 9,
+    "discussion_id": "D_kwDOLxLKAM4Asm1g",
+    "discussion_number": 156,
+    "published_at": "2023-07-29T06:20:29Z",
+    "updated_at": "2026-10-12T15:25:48Z",
+    "markdown_sha256": "07f79d19c077a7ca18f21c6240328e41d01ec8923d4315c919c772e2061a13f9"
+  },
+  {
+    "slug": "github-issues-blog-setup-guide",
+    "issue_number": 8,
+    "discussion_id": "D_kwDOLxLKAM4Asm1N",
+    "discussion_number": 146,
+    "published_at": "2023-07-18T13:10:40Z",
+    "updated_at": "2026-10-12T15:25:46Z",
+    "markdown_sha256": "d8e02715d4bb0f7e91ccb6da33153aab1ac34c1bca96076a9ca4b9338d4d2e75"
+  },
+  {
+    "slug": "why-we-still-choose-to-live",
+    "issue_number": 7,
+    "discussion_id": "D_kwDOLxLKAM4Asm1e",
+    "discussion_number": 155,
+    "published_at": "2023-07-15T14:40:01Z",
+    "updated_at": "2026-08-03T09:45:47Z",
+    "markdown_sha256": "b1ec03675f0241268d4d16c0a0727dba3968b855763b72a65e0fac60d96bf3a8"
+  },
+  {
+    "slug": "out-of-the-depth-of-misfortune-comes-bliss",
+    "issue_number": 6,
+    "discussion_id": "D_kwDOLxLKAM4Asm1d",
+    "discussion_number": 154,
+    "published_at": "2023-07-15T03:34:29Z",
+    "updated_at": "2026-08-02T10:03:03Z",
+    "markdown_sha256": "8d4d664e234b169af1a4c4da2bf27ac4ea3d8c64849be71b27c2284e78c156d3"
+  },
+  {
+    "slug": "air-conditioning-exploitation-theory",
+    "issue_number": 5,
+    "discussion_id": "D_kwDOLxLKAM4Asm1b",
+    "discussion_number": 153,
+    "published_at": "2023-07-15T03:25:05Z",
+    "updated_at": "2026-10-12T15:25:44Z",
+    "markdown_sha256": "c206519c7396501dfb9da5732868a2ead75afb297eeebe401179659da1763238"
+  },
+  {
+    "slug": "history-as-a-rolling-wheel",
+    "issue_number": 4,
+    "discussion_id": "D_kwDOLxLKAM4Asm1a",
+    "discussion_number": 152,
+    "published_at": "2023-07-15T03:17:05Z",
+    "updated_at": "2026-08-03T09:45:43Z",
+    "markdown_sha256": "d9087f8f2fd61e2eb343e312591fedbc9e79b9914cd649bb64c2f86fa2e2d668"
+  },
+  {
+    "slug": "learn-sql-in-plain-english",
+    "issue_number": 3,
+    "discussion_id": "D_kwDOLxLKAM4Asm1Z",
+    "discussion_number": 151,
+    "published_at": "2023-07-15T03:09:11Z",
+    "updated_at": "2026-10-12T15:25:42Z",
+    "markdown_sha256": "c02bc9adb0177950a12dccf6f960633756ed4bd3693d989880932178de748287"
+  },
+  {
+    "slug": "practical-excel-learning-tips",
+    "issue_number": 2,
+    "discussion_id": "D_kwDOLxLKAM4Asm1X",
+    "discussion_number": 150,
+    "published_at": "2023-07-15T02:54:59Z",
+    "updated_at": "2026-10-12T15:25:40Z",
+    "markdown_sha256": "af202b4a7ac1df21736c95c9f483eef52031936e46acac3bc503149f2f6da178"
+  }
+]
