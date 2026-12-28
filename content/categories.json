@@ -1,4 +1,7 @@
 {
+  "D_kwDOLxLKAM4Asm2b": [
+    "cat:life"
+  ],
   "D_kwDOLxLKAM4Asm2a": [
     "cat:ai"
   ],
@@ -16,6 +19,9 @@
   ],
   "D_kwDOLxLKAM4Asm2T": [
     "cat:ai"
+  ],
+  "D_kwDOLxLKAM4Asm2R": [
+    "cat:life"
   ],
   "D_kwDOLxLKAM4Asm2Q": [
     "cat:ai"
@@ -47,11 +53,26 @@
   "D_kwDOLxLKAM4Asm2C": [
     "cat:ai"
   ],
+  "D_kwDOLxLKAM4Asm2A": [
+    "cat:tools"
+  ],
   "D_kwDOLxLKAM4Asm1_": [
     "cat:ai"
   ],
+  "D_kwDOLxLKAM4Asm1U": [
+    "cat:tools"
+  ],
   "D_kwDOLxLKAM4Asm1I": [
     "cat:ai"
+  ],
+  "D_kwDOLxLKAM4Asm1-": [
+    "cat:life"
+  ],
+  "D_kwDOLxLKAM4Asm18": [
+    "cat:life"
+  ],
+  "D_kwDOLxLKAM4Asm1S": [
+    "cat:life"
   ],
   "D_kwDOLxLKAM4Asm17": [
     "cat:ai"
@@ -81,6 +102,54 @@
     "cat:code-data"
   ],
   "D_kwDOLxLKAM4Asm1L": [
+    "cat:code-data"
+  ],
+  "D_kwDOLxLKAM4Asm1t": [
+    "cat:tools"
+  ],
+  "D_kwDOLxLKAM4Asm1r": [
+    "cat:tools"
+  ],
+  "D_kwDOLxLKAM4Asm1q": [
+    "cat:tools"
+  ],
+  "D_kwDOLxLKAM4Asm1p": [
+    "cat:code-data"
+  ],
+  "D_kwDOLxLKAM4Asm1o": [
+    "cat:code-data"
+  ],
+  "D_kwDOLxLKAM4Asm1m": [
+    "cat:tools"
+  ],
+  "D_kwDOLxLKAM4Asm1j": [
+    "cat:code-data"
+  ],
+  "D_kwDOLxLKAM4Asm1h": [
+    "cat:tools"
+  ],
+  "D_kwDOLxLKAM4Asm1g": [
+    "cat:tools"
+  ],
+  "D_kwDOLxLKAM4Asm1N": [
+    "cat:tools"
+  ],
+  "D_kwDOLxLKAM4Asm1e": [
+    "cat:life"
+  ],
+  "D_kwDOLxLKAM4Asm1d": [
+    "cat:life"
+  ],
+  "D_kwDOLxLKAM4Asm1b": [
+    "cat:life"
+  ],
+  "D_kwDOLxLKAM4Asm1a": [
+    "cat:life"
+  ],
+  "D_kwDOLxLKAM4Asm1Z": [
+    "cat:code-data"
+  ],
+  "D_kwDOLxLKAM4Asm1X": [
     "cat:code-data"
   ]
 }
