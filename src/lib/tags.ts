@@ -1,5 +1,14 @@
 import type { Post, Tag } from "./content";
 
+const spelling = new Map(Object.entries({
+  ai: "AI", gpt: "GPT", geo: "GEO", macos: "macOS", sql: "SQL", rss: "RSS",
+  vscode: "VS Code", webmcp: "WebMCP", github: "GitHub",
+}));
+
+export function tagLabel({ name }: Tag) {
+  return name.split("-").map(word => spelling.get(word) ?? word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+}
+
 export interface TagPage extends Tag {
   path: string;
   posts: Post[];

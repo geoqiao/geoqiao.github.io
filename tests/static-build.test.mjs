@@ -339,8 +339,64 @@ function textOf(node) {
   return node.nodeName === "#text" ? node.value : (node.childNodes ?? []).map(textOf).join("");
 }
 
-test("About has no comments and articles link to their original thread without an eager iframe", async () => {
-  assert.ok(!page("about/index.html").some((node) => attr(node, "id") === "comments-title"));
+test("About links to the English Pages guestbook only for verified Discussion exports", () => {
+  const nodes = page("about/index.html");
+  const hosts = nodes.filter(node => attr(node, "class") === "giscus");
+  if (manifest.export_version === 1) return assert.equal(hosts.length, 0);
+  const config = parseYaml(readFileSync("config.yaml", "utf8"));
+  assert.equal(hosts.length, 1);
+  assert.ok(nodes.some(node => attr(node, "href") === "#comments-title" && textOf(node).includes("Guestbook")));
+  assert.ok(nodes.some(node => attr(node, "href") === manifest.about.discussion_url));
+  assert.ok(nodes.some(node => attr(node, "data-discussion-id") === manifest.about.discussion_id));
+  assert.ok(nodes.some(node => attr(node, "src") === "/assets/js/giscus.js"));
+  assert.equal(attr(hosts[0], "data-term"), String(config.about.discussion_number));
+  assert.equal(attr(hosts[0], "data-lang"), "en");
+  assert.equal(attr(hosts[0], "data-mapping"), "number");
+  assert.equal(attr(hosts[0], "data-category"), "Pages");
+  assert.equal(attr(hosts[0], "data-category-id"), config.comments.pages_category_id);
+  assert.notEqual(config.comments.pages_category_id, config.comments.category_id);
+  assert.ok(!nodes.some(node => node.tagName === "iframe"));
+});
+
+test("one category row filters the full archive and every original tag has a direct route", () => {
+  const blog = page("blog/index.html");
+  const directory = page("tags/index.html");
+  const entries = blog.filter(node => attr(node, "class") === "entry");
+  const keys = ["all", "ai", "code-data", "tools", "life"];
+  const buttons = blog.filter(node => attr(node, "data-group"));
+  assert.deepEqual(buttons.map(node => attr(node, "data-group")), keys);
+  assert.equal(blog.filter(node => attr(node, "class") === "filter-row").length, 1);
+  assert.ok(!blog.some(node => attr(node, "data-tag") || attr(node, "class") === "match-count"));
+  assert.equal(entries.length, manifest.blog.length);
+  const groups = directory.filter(node => attr(node, "class") === "category-row");
+  for (const [i, key] of keys.entries()) {
+    const members = entries.filter(node => key === "all" || attr(node, "data-category") === key);
+    assert.equal(Number(textOf(buttons[i]).trim().match(/\d+$/)[0]), members.length);
+    if (i === 0) continue;
+    const links = [...elements(groups[i - 1])].map(node => attr(node, "href")).filter(Boolean);
+    assert.equal(links.shift(), "/blog/#category=" + key);
+    const tags = members.flatMap(node => [...elements(node)].map(item => attr(item, "href"))
+      .filter(url => url?.startsWith("/tags/")));
+    assert.deepEqual(links.sort(), [...new Set(tags)].sort());
+  }
+  const topics = nodes => [...elements(nodes.find(node => attr(node, "class") === "post-topics") ?? {})]
+    .map(node => attr(node, "href")).filter(Boolean);
+  const original = new Set();
+  for (const [i, { path, slug }] of manifest.blog.entries()) {
+    const data = parseYaml(readFileSync(join(process.env.CONTENT_DIR ?? "content", path), "utf8").split("---\n")[1]);
+    const links = (data.tags ?? []).map(tag => "/tags/" + tag.key + "/");
+    for (const url of links) original.add(url);
+    const key = attr(entries[i], "data-category");
+    if (key) links.unshift("/blog/#category=" + key);
+    assert.deepEqual(topics([...elements(entries[i])]), links, slug);
+    assert.deepEqual(topics(page("blog/" + slug + "/index.html")), links, slug);
+  }
+  const index = directory.map(node => attr(node, "href")).filter(url => url?.startsWith("/tags/") && url !== "/tags/");
+  assert.deepEqual(new Set(index), original);
+  assert.deepEqual(readdirSync(join(dist, "tags")).sort(), ["index.html", ...[...original].map(url => url.split("/")[2])].sort());
+});
+
+test("articles link to their original thread without an eager iframe", async () => {
   const issues = manifest.export_version === 1
     ? JSON.parse(readFileSync("data/issue-comments/index.json", "utf8")).issues : {};
   for (const { issue_number: issue, discussion_number: number, discussion_url: url, slug } of manifest.blog) {
@@ -354,6 +410,8 @@ test("About has no comments and articles link to their original thread without a
     const descendants = [...elements(section)];
     if (manifest.export_version === 2) {
       const host = descendants.find((node) => attr(node, "class") === "giscus");
+      assert.equal(attr(host, "data-lang"), "zh-CN");
+      assert.equal(attr(host, "data-category"), "Blog");
       assert.equal(attr(host, "data-mapping"), "number");
       assert.equal(attr(host, "data-term"), String(number));
       assert.equal(attr(descendants.find((node) => attr(node, "class") === "comments-action"), "href"), url);

@@ -12,7 +12,7 @@ for (const path of ["node_modules", "assets"]) symlinkSync(resolve(path), join(c
 
 const config = parse(readFileSync("config.yaml", "utf8"));
 config.github = { repo: "example/posts", source: "discussions", categories: ["Blog", "Pages"] };
-config.comments = { enabled: true, repo_id: "R_fixture", category_id: "DIC_fixture" };
+config.comments = { enabled: true, repo_id: "R_fixture", category_id: "DIC_fixture", pages_category_id: "DIC_pages" };
 config.about = { discussion_number: 8 };
 config.projects = [];
 config.redirects = {};

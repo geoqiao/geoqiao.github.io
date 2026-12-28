@@ -26,7 +26,7 @@ site:
         url: /blog/
       - name: Projects
         url: /projects/
-      - name: Tags
+      - name: Categories
         url: /tags/
       - name: About
         url: /about/
@@ -73,13 +73,14 @@ seo:
 
 # ============================================
 # 评论配置
-# 博客按讨论编号加载 Giscus。
+# 博客与 About 分别按讨论编号加载 Giscus。
 # ============================================
 comments:
   enabled: true
   repo_id: R_kgDOLxLKAA
   category: Blog
   category_id: DIC_kwDOLxLKAM4DOelY
+  pages_category_id: DIC_kwDOLxLKAM4DOelZ
 
 # ============================================
 # 旧地址：2026-08 改过 slug 的文章，旧地址跳到新地址

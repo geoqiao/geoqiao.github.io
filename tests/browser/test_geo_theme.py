@@ -224,6 +224,30 @@ class GeoThemeBrowserTests(unittest.TestCase):
             page.get_by_role("button", name="Menu", exact=True).click()
             expect(page.locator("#site-navigation")).to_be_visible()
 
+    def test_single_row_blog_categories_and_tag_navigation(self):
+        with self.page(reduced_motion="reduce") as page:
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.goto(self.origin + "/blog/")
+            row = page.locator(".category-bar")
+            expect(row.locator("button")).to_have_count(5)
+            entries = page.locator(".entry:visible")
+            top = entries.first.bounding_box()["y"]
+            page.locator("[data-group=ai]").click()
+            expect(page.locator("[data-group=ai]")).to_have_attribute("aria-pressed", "true")
+            self.assertEqual(entries.first.bounding_box()["y"], top)
+            self.assertEqual(entries.count(), page.locator('.entry[data-category="ai"]').count())
+            page.locator(".scroll-next").click()
+            page.locator("[data-group=life]").click()
+            expect(page.locator("[data-group=life]")).to_have_attribute("aria-pressed", "true")
+            page.locator(".scroll-previous").click()
+            page.locator("[data-group=all]").click()
+            expect(entries).to_have_count(page.locator(".entry").count())
+            page.locator(".archive-title a").click()
+            page.locator('.index-tags a[href="/tags/paseo/"]').first.click()
+            expect(page).to_have_url(self.origin + "/tags/paseo/")
+            page.locator(".post-category").first.click()
+            expect(page.locator("[data-group=ai]")).to_have_attribute("aria-pressed", "true")
+
     def test_archive_summaries_work_without_scripts(self):
         with self.page(java_script_enabled=False) as page:
             page.goto(self.origin + "/blog/")

@@ -20,7 +20,7 @@ const piTools = projectEntries.find(({ slug }) => slug === "pi-tools");
 ---
 <Base title={tag.name} description={description} path={tag.path} section="/tags/" noindex={!tag.indexable}>
 <div class="page-heading">
-  <a class="breadcrumb" href="/tags/">← Tags</a>
+  <a class="breadcrumb" href="/tags/">← Categories</a>
   <h1 class="topic-heading">{tag.name}</h1>
   {tag.key === "paseo" && (
     <p>本专题汇总我使用开源 AI 编程工作台 Paseo（<code>paseo.sh</code>）的全部一手记录：第一次上手请先看 <a href="/blog/paseo-guide/">Paseo 完整安装与使用教程</a>，进阶分工、六款编排工具横评、社区插件与 Orca 对比见下方列表。</p>

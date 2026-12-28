@@ -1,7 +1,8 @@
 ---
+import Comments from "../components/Comments.astro";
 import ProjectEntry from "../components/ProjectEntry.astro";
 import Base from "../layouts/Base.astro";
-import { absolute } from "../lib/config";
+import { absolute, site } from "../lib/config";
 import { about } from "../lib/content";
 import { renderMarkdown } from "../lib/markdown";
 import { personProfile, personRef } from "../lib/person";
@@ -9,6 +10,7 @@ import { getProjects } from "../lib/projects";
 
 // config.yaml names an About page; escaping refuses to export without it.
 if (!about) throw new Error("The export has no About page.");
+const guestbook = site.comments.enabled && about.discussionNumber !== undefined;
 const body = await renderMarkdown(about.markdown);
 const projects = await getProjects();
 const jsonLd = {
@@ -28,7 +30,7 @@ const jsonLd = {
 ---
 <Base title={about.title} description={about.description} path="/about/" section="/about/" language="en" locale="en_US" jsonLd={jsonLd}>
 <article class="about-page">
-  <header class="about-header"><p class="eyebrow muted">About</p><h1>{about.title}</h1></header>
+  <header class="about-header"><div class="page-caption"><p class="eyebrow muted">About</p>{guestbook && <a href="#comments-title">Guestbook ↓</a>}</div><h1>{about.title}</h1></header>
   <div class="post-content about-story" set:html={body} />
   {projects.length > 0 && (
     <section class="about-works" aria-labelledby="projects-title">
@@ -36,6 +38,7 @@ const jsonLd = {
       <div class="about-projects">{projects.map((project) => <ProjectEntry project={project} compact />)}</div>
     </section>
   )}
+  {guestbook && <Comments post={about} />}
   <div class="article-end"><a href="/">Back to Home</a><a href="#top">Back to top ↑</a></div>
 </article>
 </Base>

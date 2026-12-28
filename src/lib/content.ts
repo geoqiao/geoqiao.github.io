@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { parse } from "yaml";
+import { categoryOf, type Category } from "./categories";
 import { site } from "./config";
 import { migrationIndex } from "./discussions";
 
@@ -33,6 +34,7 @@ export type Post = About & {
   sitemapOrder: number;
   publishedAt: string;
   updatedAt: string;
+  group?: Category;
   tags: Tag[];
   path: string;
 };
@@ -119,6 +121,10 @@ function readEntry(item: Entry, type: "blog" | "about") {
   return { data, markdown, source };
 }
 
+const categoryFile = resolve(contentDir, "categories.json");
+const labels: Record<string, string[]> = manifest.export_version === 2 && existsSync(categoryFile)
+  ? JSON.parse(readFileSync(categoryFile, "utf8")) : {};
+
 /** Blog posts, newest first in manifest order. */
 export const posts: Post[] = manifest.blog.map((item) => {
   const { data, markdown, source } = readEntry(item, "blog");
@@ -130,6 +136,7 @@ export const posts: Post[] = manifest.blog.map((item) => {
     createdDate: data.created_date,
     updateDate: data.update_date,
     ...publication(data, markdown),
+    group: source.discussionNumber ? categoryOf(source.discussionNumber, labels[source.discussionId]) : undefined,
     tags: data.tags ?? [],
     markdown,
     path: `/blog/${data.slug}/`,

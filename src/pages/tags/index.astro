@@ -1,8 +1,30 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { tags } from "../../lib/site";
+import { posts } from "../../lib/content";
+import { categoryPath } from "../../lib/categories";
+import { groups, tags } from "../../lib/site";
+import { tagLabel } from "../../lib/tags";
+
+// Keep new tags discoverable even before a new Discussion has a category.
+const other = tags.filter(tag => tag.posts.every(post => !post.group));
 ---
-<Base title="Tags" path="/tags/" section="/tags/">
-<div class="page-heading"><p class="eyebrow">{tags.length} topics</p><h1>Tags<span class="heading-dot" aria-hidden="true">.</span></h1><p>Browse the writing by topic.</p></div>
-<ul class="topic-directory">{tags.map((tag) => <li><a href={tag.path}><span class="topic-name">{tag.name}</span><span class="topic-count">{tag.posts.length}<span class="visually-hidden"> {tag.posts.length === 1 ? "article" : "articles"}</span></span></a></li>)}{tags.length === 0 && <li class="empty-state">No topics yet.</li>}</ul>
+<Base title="Categories" path="/tags/" section="/tags/" language="en" locale="en_US">
+  <div class="page-heading">
+    <p class="eyebrow">{posts.length} articles</p>
+    <h1>Categories</h1>
+    <p>Browse all articles in a category or pick a tag.</p>
+  </div>
+  {groups.map(group => (
+    <section class="category-row">
+      <h2><a href={categoryPath(group)}>{group.name} <small>{group.count} articles</small>
+        <span aria-hidden="true">›</span></a></h2>
+      <ul class="index-tags">
+        {group.tags.map(tag => <li><a href={tag.path}>{tagLabel(tag)}</a></li>)}
+      </ul>
+    </section>
+  ))}
+  {other.length > 0 && <section class="category-row">
+    <h2>Other tags</h2>
+    <ul class="index-tags">{other.map(tag => <li><a href={tag.path}>{tagLabel(tag)}</a></li>)}</ul>
+  </section>}
 </Base>

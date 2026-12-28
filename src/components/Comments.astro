@@ -1,16 +1,18 @@
 ---
 import { commentAvatar, issueComments, renderComment } from "../lib/comments";
 import { site } from "../lib/config";
-import type { Post } from "../lib/content";
+import type { About } from "../lib/content";
 
 interface Props {
-  post: Post;
+  post: About;
 }
 
 const { post } = Astro.props;
 const discussion = post.discussionNumber !== undefined ? post : null;
-if (discussion && (!site.comments.repoId || !site.comments.categoryId)) {
-  throw new Error("Set comments.repo_id and comments.category_id before enabling Giscus.");
+const guestbook = discussion?.category === "Pages";
+const categoryId = guestbook ? site.comments.pagesCategoryId : site.comments.categoryId;
+if (discussion && (!site.comments.repoId || !categoryId)) {
+  throw new Error("Set the Giscus repository and matching category IDs before enabling comments.");
 }
 const comments = post.issueNumber !== undefined ? issueComments(post.issueNumber) : undefined;
 const threadUrl = discussion?.discussionUrl ?? `https://github.com/${site.repo}/issues/${post.issueNumber}`;
@@ -25,22 +27,22 @@ const entries = await Promise.all((comments ?? []).map(async (comment) => ({
 <section class="comments-section" aria-labelledby="comments-title">
   <div class="comments-header" lang="en">
     <div class="comments-heading">
-      <h2 id="comments-title" tabindex="-1">Comments</h2>
+      <h2 id="comments-title" tabindex="-1">{guestbook ? "Guestbook" : "Comments"}</h2>
       {entries.length > 0 && <span class="comment-count">{entries.length}<span class="visually-hidden"> comments</span></span>}
     </div>
-    <a class="comments-action" href={threadUrl}>{discussion ? "View on GitHub" : "Comment on GitHub"} <span aria-hidden="true">↗</span></a>
+    <a class="comments-action" href={threadUrl}>{discussion ? "View on GitHub" : "Comment on GitHub"}{!guestbook && <span aria-hidden="true"> ↗</span>}</a>
   </div>
   {discussion ? (
     <Fragment>
       <div class="discussion" data-discussion-id={discussion.discussionId}>
         <div class="giscus" data-repo={site.repo} data-repo-id={site.comments.repoId}
-          data-category={discussion.category} data-category-id={site.comments.categoryId}
+          data-category={discussion.category} data-category-id={categoryId}
           data-mapping="number" data-term={discussion.discussionNumber}
-          data-reactions-enabled="1" data-emit-metadata="1" data-lang="zh-CN"></div>
+          data-reactions-enabled="1" data-emit-metadata="1" data-lang={guestbook ? "en" : "zh-CN"}></div>
         <div class="discussion-status" role="status"></div>
-        <button class="comments-action" type="button" hidden>重试</button>
+        <button class="comments-action" type="button" hidden>{guestbook ? "Retry" : "重试"}</button>
       </div>
-      <noscript><p class="comments-empty"><a href={threadUrl}>在 GitHub 查看和参与讨论</a></p></noscript>
+      <noscript><p class="comments-empty"><a href={threadUrl}>{guestbook ? "Join the discussion on GitHub" : "在 GitHub 查看和参与讨论"}</a></p></noscript>
       <script is:inline defer src="/assets/js/giscus.js"></script>
     </Fragment>
   ) : entries.length > 0 ? (

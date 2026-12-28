@@ -1,8 +1,15 @@
+import { categories } from "./categories";
 import { origin, projectRedirects, redirectMap, site } from "./config";
 import { posts, type Post } from "./content";
 import { buildTagPages, tagPath } from "./tags";
 
 export const tags = buildTagPages(posts);
+
+export const groups = categories.map(group => {
+  const members = posts.filter(post => post.group?.key === group.key);
+  const topics = buildTagPages(members).sort((a, b) => b.posts.length - a.posts.length);
+  return { ...group, count: members.length, tags: topics };
+});
 
 export interface Archive {
   number: number;

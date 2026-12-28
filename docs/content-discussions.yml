@@ -76,6 +76,12 @@ jobs:
       - name: Install site dependencies
         run: bun install --frozen-lockfile
 
+      - name: Read Blog category labels
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CONTENT_DIR: ${{ steps.content.outputs.output }}
+        run: bun scripts/export-categories.ts
+
       - name: Test the Markdown and static site
         env:
           CONTENT_DIR: ${{ steps.content.outputs.output }}

@@ -6,7 +6,7 @@ The site uses [Astro](https://astro.build/) and the [Geo theme](docs/geo.md). [e
 
 本站从 GitHub Discussions 导出 Blog 和 About。主站工作流完成构建和 Cloudflare 离线检查后，仅将 `content/` 的变化提交回 main。Cloudflare Workers Builds 随 main 提交发布主站。请勿手工修改导出文件。
 
-博客通过 Giscus 按讨论编号加载评论。读者评论和表情不触发构建，About 不显示评论。旧版 Issue 快照保留用于回退。迁移基线、日期保留和恢复步骤见[迁移说明](docs/discussions.md)。
+博客与 About 通过 Giscus 按讨论编号加载评论。About 的英文留言板绑定 Pages 下的 #195，博客仍使用 Blog。读者评论和表情不触发构建。旧版 Issue 快照保留用于回退。迁移基线、日期保留和恢复步骤见[迁移说明](docs/discussions.md)。
 
 主要源码：
 
@@ -31,6 +31,10 @@ The site uses [Astro](https://astro.build/) and the [Geo theme](docs/geo.md). [e
 escaping 的通用契约允许省略部分元数据，但本站博客必须显式填写 `slug`、`description`、`created_date`。
 `slug` 使用表达文章主题的英文单词，以连字符分隔，可含年份；正式地址为 `/blog/{slug}/`，不使用讨论编号或纯数字占位。`description` 是简洁的内容摘要，`created_date` 是带引号的真实原始创作日期。
 文章沿用讨论标题，类型/标签/发布状态使用 GitHub labels；讨论正文的 front matter 仅保留上述三项。
+
+Blog 大类用一个独立标签 `cat:ai`、`cat:code-data`、`cat:tools` 或 `cat:life`。保留全部 `tag:*`，它们继续生成原来的专题网址。导出器只读取小标签，Actions 随后用 `bun scripts/export-categories.ts` 只读查询 Blog 标签，将结果写入 `content/categories.json`。本地刷新需要有 Discussions 读取权限的 `GITHUB_TOKEN`。静态构建无需令牌。
+
+缺少大类时，老文章按 `src/lib/categories.ts` 中的 Discussion 编号归类。尚未分类的新文章仍出现在 All 和原标签页。多个或未知的 `cat:*` 会让检查失败，以免发布错误分类。
 
 正文标题从二级（`##`）开始。讨论标题是页面唯一的 `<h1>`。构建和静态测试会解析生成的 HTML，博客详情页缺少一级标题或出现多个一级标题都会失败。
 
