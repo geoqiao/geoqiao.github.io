@@ -24,12 +24,15 @@
   }
   document.addEventListener("geo:appearance", updateTheme);
 
+  const messages = host.dataset.lang === "en"
+    ? { loading: "Loading guestbook…", error: "Could not load the guestbook. Retry or view it on GitHub." }
+    : { loading: "正在加载评论…", error: "评论加载失败。可以重试，或在 GitHub 查看讨论。" };
+
   function setState(state) {
     clearTimeout(timeout);
     panel.dataset.state = state;
     retry.hidden = state !== "error";
-    status.textContent = state === "error" ? "评论加载失败。可以重试，或在 GitHub 查看讨论。"
-      : state === "loading" ? "正在加载评论…" : "";
+    status.textContent = messages[state] ?? "";
   }
 
   window.addEventListener("message", (event) => {

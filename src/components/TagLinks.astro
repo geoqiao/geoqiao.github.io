@@ -1,11 +1,14 @@
 ---
-import type { Tag } from "../lib/content";
-import { tagPath } from "../lib/tags";
+import type { Post } from "../lib/content";
+import { categoryPath } from "../lib/categories";
+import { tagLabel, tagPath } from "../lib/tags";
 
-interface Props {
-  tags: Tag[];
-}
-
-const { tags } = Astro.props;
+interface Props { post: Post }
+const { post: { group, tags } } = Astro.props;
 ---
-{tags.length > 0 && <ul class="tag-links" aria-label="Tags">{tags.map((tag) => <li><a href={tagPath(tag)}>{tag.name}</a></li>)}</ul>}
+{(group || tags.length > 0) && (
+  <ul class="post-topics" aria-label="Category and tags" lang="en">
+    {group && <li><a class="post-category" href={categoryPath(group)}><span>{group.name}</span></a></li>}
+    {tags.map(tag => <li><a href={tagPath(tag)}>{tagLabel(tag)}</a></li>)}
+  </ul>
+)}

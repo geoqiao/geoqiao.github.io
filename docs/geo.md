@@ -30,7 +30,7 @@ Every address the site had under escaping's own renderer is kept.
 
 The accent is pink in light mode and green in dark mode. The system palette also works without JavaScript. Print retains neutral colors.
 
-Blog articles have a keyboard-accessible Discuss anchor and a permanent GitHub link in the reading column. About omits comments. Issue exports render the static snapshot. With v2, `Comments.astro` binds the verified number and `giscus.js` loads the official client within 320px, on a direct anchor or on OAuth return. The iframe loads eagerly once mounted so WebKit can report its height. Only matching metadata clears the loading state. Errors and a 12-second timeout offer a retry. Theme changes update the existing iframe and preserve drafts.
+Blog articles have a keyboard-accessible Discuss anchor and a permanent GitHub link in the reading column. About links to the English guestbook on its own Pages discussion. Issue exports render the static snapshot. With v2, `Comments.astro` binds the verified number and `giscus.js` loads the official client within 320px, on a direct anchor or on OAuth return. The iframe loads eagerly once mounted so WebKit can report its height. Only matching metadata clears the loading state. Errors and a 12-second timeout offer a retry. Theme changes update the existing iframe and preserve drafts.
 
 The [Apple accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) informs the 44px controls and contrast checks. The two Giscus stylesheets supply the same palette as `screen.css` and `geo.css`, with shared widget rules in `giscus.css`. Keep all three available with CSS MIME type and the cross-origin header from `public/_headers`.
 

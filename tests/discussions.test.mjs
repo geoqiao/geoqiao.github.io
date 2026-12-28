@@ -5,6 +5,20 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { markdownHash, migrationIndex } from "../src/lib/discussions.ts";
+import { categories, categoryOf } from "../src/lib/categories.ts";
+
+test("each migrated Blog has one fallback and exact cat labels take priority", () => {
+  const numbers = categories.flatMap(group => group.numbers);
+  assert.equal(new Set(numbers).size, 51);
+  assert.deepEqual(categories.map(group => group.numbers.length), [19, 14, 9, 9]);
+  assert.equal(categoryOf(176, ["tag:ai-agent"]).key, "tools");
+  assert.equal(categoryOf(144).key, "ai");
+  assert.equal(categoryOf(176, ["tag:ai", "cat:code-data"]).key, "code-data");
+  assert.equal(categoryOf(999, ["CAT:life"]).key, "life");
+  assert.equal(categoryOf(999, ["tag:ai"]), undefined);
+  assert.throws(() => categoryOf(144, ["cat:ai", "cat:tools"]), /Invalid category/);
+  assert.throws(() => categoryOf(144, ["cat:ai-agent"]), /Invalid category/);
+});
 
 const old = {
   slug: "original", issue_number: 14, discussion_number: 81, discussion_id: "D_81",
@@ -55,6 +69,11 @@ test("the v2 reader rejects invalid numbers, mismatched metadata and duplicate b
       { env: { ...process.env, CONTENT_DIR: dir }, encoding: "utf8" });
   }
   assert.equal(read(article).stdout.trim(), "1");
+  writeFileSync(join(dir, "categories.json"), JSON.stringify({ D_81: ["cat:life"] }));
+  const labeled = spawnSync("bun", ["-e",
+    'import { posts } from "./src/lib/content.ts"; console.log(posts[0].group.key, posts[0].tags.length)'],
+    { env: { ...process.env, CONTENT_DIR: dir }, encoding: "utf8" });
+  assert.equal(labeled.stdout.trim(), "life 0");
   for (const result of [
     read({ ...article, discussion_number: 0, discussion_url: `https://github.com/${repository}/discussions/0` }),
     read({ ...article, discussion_url: "https://example.org/discussions/81" }),

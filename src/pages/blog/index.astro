@@ -1,5 +1,26 @@
 ---
-import BlogArchive from "../../components/BlogArchive.astro";
-import { archives } from "../../lib/site";
+import Base from "../../layouts/Base.astro";
+import EntryList from "../../components/EntryList.astro";
+import { posts } from "../../lib/content";
+import { groups } from "../../lib/site";
+const filters = [{ key: "all", name: "All", count: posts.length }, ...groups];
 ---
-<BlogArchive archive={archives[0]} />
+<Base title="Blog" path="/blog/" section="/blog/">
+  <div class="page-heading blog-heading archive-title" lang="en">
+    <p class="eyebrow">Notes in long form</p>
+    <div class="page-caption"><h1>Blog</h1><a href="/tags/">Categories <span aria-hidden="true">›</span></a></div>
+  </div>
+  <div class="filter-row" role="group" aria-label="Filter articles by category" lang="en" hidden>
+    <button type="button" class="scroll-previous" aria-label="Show previous categories" hidden></button>
+    <div class="category-bar">
+      {filters.map(({ key, name, count }) => (
+        <button type="button" data-group={key} aria-pressed={key === "all" ? "true" : "false"}>
+          {name} <span>{count}</span>
+        </button>
+      ))}
+    </div>
+    <button type="button" class="scroll-next" aria-label="Show next categories" hidden></button>
+  </div>
+  <EntryList posts={posts} descriptions />
+  <script is:inline defer src="/assets/js/categories.js"></script>
+</Base>

@@ -60,7 +60,7 @@ const jsonLd = {
     <a class="breadcrumb" href="/blog/">← Blog</a>
     <h1>{post.title}</h1>
     <div class="article-meta"><a class="article-author" href="/about/" rel="author">{site.author}</a><time datetime={post.createdDate}>{post.createdDate}</time>{site.comments.enabled && <a href="#comments-title">Discuss ↓</a>}</div>
-    <TagLinks tags={post.tags} />
+    <TagLinks post={post} />
   </header>
   <div class="reading-layout">
     <ArticleToc headings={headings} />

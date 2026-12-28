@@ -49,6 +49,9 @@ class ProductionWorkflowTests(unittest.TestCase):
                 self.assertRegex(uses, r"@[0-9a-f]{40}$")
         by_name = {step["name"]: step for step in steps}
         self.assertEqual(by_name["Install site dependencies"]["run"], "bun install --frozen-lockfile")
+        categories = by_name["Read Blog category labels"]
+        self.assertEqual(categories["env"]["GITHUB_TOKEN"], "${{ github.token }}")
+        self.assertEqual(categories["run"], "bun scripts/export-categories.ts")
         self.assertEqual(by_name["Build the site"]["run"], "bun run cloudflare:build")
         self.assertEqual(by_name["Export the content"]["env"], {"GITHUB_TOKEN": "${{ github.token }}"})
         for name in ("Build the site", "Test the Markdown and static site"):
