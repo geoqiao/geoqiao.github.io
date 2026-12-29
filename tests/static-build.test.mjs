@@ -136,7 +136,6 @@ const author = {
   "@type": "Person",
   name: "Geo Qiao",
   alternateName: "geoqiao",
-  jobTitle: "Post-loan strategy analyst",
   knowsAbout: ["AI agent workflows", "Risk analytics", "Open-source developer tools"],
   url: `${origin}/about/`,
 };
@@ -144,6 +143,12 @@ const author = {
 test("home and About share one person identity and declare their primary language", () => {
   const home = page("index.html");
   const about = page("about/index.html");
+  assert.doesNotMatch(readFileSync(join(dist, "index.html"), "utf8"), /贷后|催收|post-loan|work in finance|collections agents/i);
+  const intro = home.find((node) => attr(node, "class") === "home-intro");
+  assert.match(textOf(intro), /By day, I build LLM workflows that orchestrate voice and chat agents in production\./);
+  assert.deepEqual([...elements(intro)].filter((node) => node.tagName === "a").map((node) => attr(node, "href")), [
+    "/projects/", "/blog/", "/about/",
+  ]);
   const [person, website] = schema(home)["@graph"];
   const [profilePage, profilePerson] = schema(about)["@graph"];
   const reference = { "@id": author["@id"] };
