@@ -1360,7 +1360,7 @@
     "category": "Pages",
     "type": "about",
     "title": "Hi, I'm Geo Qiao.",
-    "description": "A post-loan strategy analyst in the financial industry building LLM collections agents (Voicebot & Chatbot orchestration), and tinkering with Python, TypeScript, and AI coding workflows.",
+    "description": "I build production LLM workflows for voice and chat agents, tinker with AI coding, and write about what I try and the trade-offs I make.",
     "path": "about.md"
   },
   "skipped_discussions": []
