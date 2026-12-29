@@ -4,6 +4,43 @@
   "repository": "geoqiao/geoqiao.github.io",
   "blog": [
     {
+      "discussion_id": "D_kwDOLxLKAM4Ast4y",
+      "discussion_number": 199,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/199",
+      "category": "Blog",
+      "type": "blog",
+      "title": "Paseo vs Orca 对比：多 Agent 工作台与手机远程 Relay 怎么选",
+      "slug": "paseo-vs-orca",
+      "description": "Paseo 和 Orca 怎么选？先说前提：单订阅用官方原生远程就够了；真正需要第三方工作台的是多订阅、多 Agent 并行。基于三个月 Paseo 与近期 Orca 实战，对比两者的账号与 Relay 中继机制、桌面交互范式、选型决策树和常见踩坑。",
+      "created_date": "2026-12-29",
+      "update_date": "2026-12-29",
+      "published_at": "2026-12-29T12:52:06Z",
+      "updated_at": "2026-12-29T12:52:06Z",
+      "tags": [
+        {
+          "name": "ai-agent",
+          "key": "ai-agent"
+        },
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "agent-orchestrator",
+          "key": "agent-orchestrator"
+        },
+        {
+          "name": "paseo",
+          "key": "paseo"
+        },
+        {
+          "name": "orca",
+          "key": "orca"
+        }
+      ],
+      "path": "blog/paseo-vs-orca.md"
+    },
+    {
       "discussion_id": "D_kwDOLxLKAM4Asm2b",
       "discussion_number": 194,
       "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/194",
