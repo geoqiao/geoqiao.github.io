@@ -16,7 +16,7 @@ site:
   title: Geo Qiao
   url: https://geoqiao.me/
   author: Geo Qiao
-  description: "金融行业的贷后策略分析师，在做大模型催收 Agent（Voicebot & Chatbot 编排），也记录 AI coding 工作流与个人项目。"
+  description: "白天在生产环境做大模型 Agent 编排（Voicebot & Chatbot）；晚上折腾 AI Coding 工作流和自己顺手的小工具。这里记录真实试错和取舍。"
   language: zh-CN
   navigation:
     items:
@@ -38,7 +38,7 @@ site:
 # 头像与站点级链接；详细 About 叙述属于 About Discussion
 # ============================================
 profile:
-  bio: Post-loan strategy analyst building LLM collections agents (Voicebot & Chatbot orchestration). Usually tinkering with Python, TypeScript, and AI coding workflows.
+  bio: I build production LLM workflows for voice and chat agents, tinker with AI coding, and write about what I try and the trade-offs I make.
   avatar: /assets/images/avatar.png
   links:
     - name: GitHub

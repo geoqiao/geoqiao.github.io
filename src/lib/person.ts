@@ -5,7 +5,6 @@ export const person = {
   "@type": "Person",
   name: site.author,
   alternateName: "geoqiao",
-  jobTitle: "Post-loan strategy analyst",
   knowsAbout: ["AI agent workflows", "Risk analytics", "Open-source developer tools"],
   url: absolute("/about/"),
 };
