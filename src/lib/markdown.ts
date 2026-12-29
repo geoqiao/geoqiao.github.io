@@ -92,7 +92,14 @@ function linksAndImages() {
         if (local.startsWith("/projects/")) {
           const path = local.split(/[?#]/, 1)[0];
           const target = projectRedirects.get(path.endsWith("/") ? path : `${path}/`);
-          if (target) node.properties.href = target + local.slice(path.length);
+          if (target) {
+            const destination = new URL(target, origin);
+            const source = new URL(local, origin);
+            destination.search = source.search;
+            // A catalog anchor takes precedence over a stale section on the old page.
+            if (!destination.hash) destination.hash = source.hash;
+            node.properties.href = destination.href;
+          }
         }
         // A bare relative link has no stable base in a static site. Keep the
         // text, but do not emit a broken link.

@@ -135,6 +135,9 @@ const author = {
   "@id": `${origin}/#person`,
   "@type": "Person",
   name: "Geo Qiao",
+  alternateName: "geoqiao",
+  jobTitle: "Post-loan strategy analyst",
+  knowsAbout: ["AI agent workflows", "Risk analytics", "Open-source developer tools"],
   url: `${origin}/about/`,
 };
 
@@ -147,7 +150,10 @@ test("home and About share one person identity and declare their primary languag
   assert.deepEqual(person, {
     ...author,
     image: `${origin}/assets/images/avatar.png`,
-    sameAs: ["https://github.com/geoqiao", "https://twitter.com/geoqiao"],
+    sameAs: [
+      "https://github.com/geoqiao", "https://x.com/geoqiao", "https://www.npmjs.com/~geoqiao",
+      "https://md2xarticle.com", "https://boji-club.geoqiao.me", "https://pixelstand.geoqiao.me",
+    ],
   });
   assert.deepEqual(profilePerson, person);
   assert.equal(website["@type"], "WebSite");
@@ -199,8 +205,10 @@ test("projects share direct links, and only the catalog remains in the site and 
   const about = page("about/index.html");
   for (const { slug, title, image, website, repository } of projects) {
     const url = website ?? `https://github.com/${repository}`;
+    const destination = website ?? `/projects/#${slug}`;
+    assert.equal(catalog.filter(node => attr(node, "id") === slug).length, 1);
     for (const path of [`/projects/${slug}`, `/projects/${slug}/`]) {
-      assert.deepEqual(rules.filter(rule => rule.startsWith(path + " ")), [`${path} ${url} 301`]);
+      assert.deepEqual(rules.filter(rule => rule.startsWith(path + " ")), [`${path} ${destination} 301`]);
     }
     assert.equal(search.items.find(item => item.type === "Project" && item.title === title)?.url, url);
     for (const nodes of [home, catalog, about]) {
@@ -217,10 +225,11 @@ test("projects share direct links, and only the catalog remains in the site and 
 });
 
 test("articles and feeds resolve legacy project links without editing the export", async () => {
-  const source = "[Pi](/projects/pi-tools?source=blog#usage) [Paseo](https://geoqiao.me/projects/paseo-stuff/) [Other](https://example.org/projects/pi-tools/)";
+  const source = "[Pi](/projects/pi-tools?source=blog#usage) [Paseo](https://geoqiao.me/projects/paseo-stuff/) [Site](/projects/pixelstand/#install) [Other](https://example.org/projects/pi-tools/)";
   for (const html of [(await renderArticle(source)).html, await renderMarkdown(source, { feed: true })]) {
-    assert.ok(html.includes('href="https://github.com/geoqiao/pi-tools?source=blog#usage"'));
-    assert.ok(html.includes('href="https://github.com/geoqiao/paseo-stuff"'));
+    assert.ok(html.includes('href="https://geoqiao.me/projects/?source=blog#pi-tools"'));
+    assert.ok(html.includes('href="https://geoqiao.me/projects/#paseo-stuff"'));
+    assert.ok(html.includes('href="https://pixelstand.geoqiao.me/#install"'));
     assert.ok(html.includes('href="https://example.org/projects/pi-tools/"'));
   }
 });
@@ -285,7 +294,9 @@ test("each published article has a readable 1200×630 PNG and matching social me
   }
   const home = meta(page("index.html"));
   assert.equal(home.get("twitter:card"), "summary");
-  assert.ok(home.get("og:image") && !home.get("og:image:width"));
+  assert.equal(home.get("og:image"), `${origin}/assets/images/og-flat.png`);
+  const cover = PNG.sync.read(readFileSync(join(dist, "assets/images/og-flat.png")));
+  assert.deepEqual([cover.width, cover.height], [1200, 630]);
   assert.match(home.get("twitter:image"), /\/assets\/images\/avatar\.png$/);
 });
 

@@ -40,7 +40,7 @@ Spectral, JetBrains Mono (5.3.0) and Noto Serif SC (5.3.1) are self-hosted from 
 
 Project content lives under `projects:` in `config.yaml`. Home and About show every project in catalog order. Optional `home_title` and `home_summary` fields supply shorter copy for both grids and default to `title` and `summary`. `image` supplies the shared Home, Projects and About logo.
 
-Home, Projects, About and search open each project’s HTTPS website in a new tab, falling back to its GitHub repository. The catalog at `/projects/` stays in the sitemap. Keep each `slug` stable so bookmarks with and without the final slash redirect to that same destination. If retiring an entry, preserve both forms by adding its slash-terminated path to `redirects`. The Markdown renderer also resolves existing project links in exported articles and Atom without modifying the export.
+Home, Projects, About and search open each project’s HTTPS website in a new tab, falling back to its GitHub repository. The catalog at `/projects/` stays in the sitemap. Keep each `slug` stable. Both forms of `/projects/<slug>` redirect to the project website when present. For repository-only projects, link to `https://geoqiao.me/projects/#<slug>` in READMEs. Old bookmarks lead to that card so visitors can read the summary before opening GitHub. If retiring an entry, preserve both forms by adding its slash-terminated path to `redirects`. The Markdown renderer also resolves existing project links in exported articles and Atom without modifying the export.
 
 ## Local preview
 

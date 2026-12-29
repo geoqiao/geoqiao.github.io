@@ -44,7 +44,7 @@ profile:
     - name: GitHub
       url: https://github.com/geoqiao
     - name: Twitter/X
-      url: https://twitter.com/geoqiao
+      url: https://x.com/geoqiao
     - name: 视频号
       url: /channels/
     - name: 抖音
@@ -68,7 +68,7 @@ paths:
 # ============================================
 seo:
   google_search_console: DRggZlykSzc8M9TyaS0BPSRE7Kvw8W9hHt5pZrIMm3Y
-  social_image: https://raw.githubusercontent.com/geoqiao/geoqiao.github.io/e4bafd4e9cd80e8a35e180cb2351a890de70789f/assets/social/og-flat.png
+  social_image: https://geoqiao.me/assets/images/og-flat.png
   social_image_alt: "Geo Qiao 的个人签名标记：玫瑰粉背景上的深紫色流线签名，末端带绿色点缀。"
 
 # ============================================
@@ -120,7 +120,7 @@ redirects:
   /projects/md2xarticle/studio/: https://md2xarticle.com/
 
 # ============================================
-# 项目直达 website 或 GitHub 仓库，slug 用于旧地址的 301 跳转。
+# 卡片直达官网或 GitHub。只有仓库的项目，其旧地址跳到目录中对应的卡片。
 # ============================================
 projects:
   - slug: escaping

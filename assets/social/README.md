@@ -1,6 +1,6 @@
 # Shared social image
 
-`og-flat.png` is the default 1200×630 Open Graph sharing image for geoqiao.me.
+`public/assets/images/og-flat.png` is the default 1200×630 Open Graph sharing image for geoqiao.me.
 It is a site-owned asset, not an escaping package resource or generated page.
 
 For pages outside the blog articles, X uses a `summary` card with the
@@ -22,10 +22,6 @@ site owner. No specific image-model version is claimed.
 
 `og.png` preserves the previous notebook/toolbox card for historical references.
 
-The Site Config references the PNG through an immutable, full-commit GitHub raw
-URL. Commit and push a replacement first, verify the URL returns the exact PNG
-bytes, then update `seo.social_image` and its alternative text in a later commit.
-Preserve the referenced commit in merged history; do not squash it away.
-
-Astro does not download the image or copy this directory into `dist/`.
+Astro copies the PNG to `dist/assets/images/og-flat.png`. Keep the absolute
+`seo.social_image` URL and alternative text in sync when replacing the file.
 Old share previews may stay cached by third-party platforms after a deployment.
