@@ -209,6 +209,7 @@
     border-radius: 24px;
   }
   .project-list .project-entry { position: relative; padding: 20px var(--inset); column-gap: var(--gap); }
+  .project-list .project-entry:target { background: var(--comment-author-tint); border-radius: inherit; }
   .project-list .project-entry:focus-visible { outline-offset: -3px; border-radius: inherit; }
   .project-list .project-entry + .project-entry::before {
     content: "";

@@ -82,9 +82,9 @@ export const projectEntries = (config.projects ?? []).map((entry) => {
   return { ...entry, url };
 });
 
-// Keep old bookmarks and links in exported Discussions aligned with the cards.
+// Repository READMEs link back here. Land on the card before offering GitHub.
 export const projectRedirects = new Map(
-  projectEntries.map(({ slug, url }) => [`/projects/${slug}/`, url]),
+  projectEntries.map(({ slug, website }) => [`/projects/${slug}/`, website ?? `/projects/#${slug}`]),
 );
 
 /** The full address of a path of this site. */

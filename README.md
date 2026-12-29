@@ -17,7 +17,7 @@ The site uses [Astro](https://astro.build/) and the [Geo theme](docs/geo.md). [e
 - `config.yaml` 的 `projects:`：首页、Projects、About 和搜索共用同一项目目录。优先跳到 `website`，否则打开 `repository` 对应的 GitHub 仓库。旧项目地址由 `slug` 自动生成 301 规则。
 - `.github/workflows/content.yml` 负责导出、检查和提交内容。主站的 Cloudflare 配置在 `cloudflare/`，`www` 跳转 Worker 的配置在 `worker/`。
 - `assets/profile/`：头像原件；Geo 使用 `public/assets/images/avatar.png` 的本地副本作为头像与 favicon
-- `assets/social/`：全站分享图；`seo.social_image` 引用固定 commit 直链，维护步骤见[图片说明](assets/social/README.md)
+- `public/assets/images/og-flat.png`：主站托管的默认分享图，维护步骤见[图片说明](assets/social/README.md)
 - `assets/issues/<issue-number>/`：文章附件原件；正文使用固定 commit 的 GitHub 直链
 - `assets/charts/`：已有 #62 图表与 CSV，保留原路径
 - `content-migrations/`：附件迁移映射与 SHA-256 校验值，以及切换时生成的讨论映射和文章日期基线
@@ -48,6 +48,20 @@ Blog 大类用一个独立标签 `cat:ai`、`cat:code-data`、`cat:tools` 或 `c
 工作流监听[讨论事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#discussion)，包括创建、编辑、标签变更、分类变更、删除和转移。每天另做一次全量核对。
 
 移除 `published` 才是常规撤稿操作，仅关闭讨论不会撤稿。撤稿、删除或转移时，一并处理 `src/site.config.ts` 的 `featuredPosts`、指向该文的正文内链和 `redirects` 里指向它的行；指向已不存在页面的站内链接会让构建失败，失效的精选文章和旧地址只给出警告并被略过。只有构建、校验和部署全部成功后，线上内容才更新；不要删除校验来绕过失败。
+
+## 手动通知 IndexNow
+
+在 Bing Webmaster Tools 从 Google Search Console 导入并验证主站，提交 `https://geoqiao.me/sitemap.xml`。确认专用的 [IndexNow 验证码](https://www.indexnow.org/documentation) 后，将它作为唯一内容写入 UTF-8 文件 `public/<key>.txt`，随获批的版本发布。文件是公开的，切勿放入账号密码或 API 令牌。
+
+从仓库根目录运行以下命令。默认只预览本次构建的 sitemap 中的页面，也可以单独列出更新过的完整网址。
+
+```sh
+bun run build
+bun scripts/submit-indexnow.ts
+bun scripts/submit-indexnow.ts https://geoqiao.me/projects/ https://geoqiao.me/about/
+```
+
+确认这些页面和验证文件都已上线后，将同一验证码设为环境变量 `INDEXNOW_KEY`。在上述预览命令中加上 `--submit` 才会联网，例如 `bun scripts/submit-indexnow.ts --submit https://geoqiao.me/about/`。脚本先核对主站根目录的验证文件，再向 IndexNow 发送请求。成功响应只表示收到通知。构建和 CI 不自动提交。
 
 ## 构建与升级
 
