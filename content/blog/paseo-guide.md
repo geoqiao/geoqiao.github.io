@@ -4,13 +4,13 @@ discussion_number: 193
 discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/193
 category: Blog
 type: blog
-title: Paseo 是什么？怎么用：AI Agent 工作台安装、手机配对与避坑教程（2026）
+title: Paseo 使用教程（2026）：安装、手机配对、Paseo Relay 与避坑指南
 slug: paseo-guide
-description: Paseo（paseo.sh，开源 AI Coding Agent 工作台）中文教程：30 秒讲清定位，覆盖桌面端/CLI/Docker 安装、Git Worktree 并行与常用命令、iOS/Android 扫码配对与 Paseo Relay 加密中继，以及 Agent Profile 分工、社区插件和 Paseo vs Orca 取舍。
+description: Paseo（paseo.sh）最新中文使用教程：覆盖桌面端/CLI/Docker 安装、Git Worktree 多 Agent 并行、iOS/Android 扫码配对与 Paseo Relay 加密中继开启/关闭及排错，附 Agent Profile 分工、社区插件和 Paseo vs Orca 选型入口。
 created_date: '2026-11-28'
 update_date: '2026-11-28'
 published_at: '2026-11-28T08:48:30Z'
-updated_at: '2026-11-28T08:48:30Z'
+updated_at: '2026-12-29T12:53:11Z'
 tags:
 - name: ai-agent
   key: ai-agent
@@ -36,7 +36,7 @@ tags:
 | **支持 Agent** | 复用本地已安装的 Claude Code、Codex、Pi、OpenCode、Copilot 等 CLI |
 | **费用与隐私** | 软件开源免费自托管，无强制登录；实际开销取决于你自己的模型订阅或 API |
 
-先交代一下本文的经验边界：我从 2026 年 8 月起试过六款桌面编排工具后把 Paseo 当主力用了大约三个月，顺手写了 [paseo-stuff](https://geoqiao.me/projects/paseo-stuff/) 和 [pi-tools](https://geoqiao.me/projects/pi-tools/) 两套小插件，11 月下旬才把多项目总管派活切到 Orca。文中的日常使用、Agent Profile 分工、手机跟进和 Paseo vs Orca 判断来自我的真实使用；Docker 容器部署和部分排错参数我本人未长期重度实测，这部分均按 2026 年 11 月 `getpaseo/paseo` 官方文档如实核对整理。
+先交代一下本文的经验边界：我从 2026 年 8 月起试过六款桌面编排工具后把 Paseo 当主力用了大约三个月，顺手写了 [paseo-stuff](https://github.com/geoqiao/paseo-stuff) 和 [pi-tools](https://github.com/geoqiao/pi-tools) 两套开源小插件，11 月下旬才把多项目总管派活切到 Orca。文中的日常使用、Agent Profile 分工、手机跟进和 Paseo vs Orca 判断来自我的真实使用；Docker 容器部署和部分排错参数我本人未长期重度实测，这部分均按 2026 年 11 月 `getpaseo/paseo` 官方文档如实核对整理。
 
 ---
 
@@ -162,7 +162,7 @@ RUN npm install -g @openai/codex @anthropic-ai/claude-code
 
 ---
 
-## 五、手机远程控制：iOS / Android 配对与 Paseo Relay
+## 五、手机远程控制：iOS / Android 安装与扫码配对
 
 手机远程接管是 Paseo 最让我省心的地方。人离开工位后，不用远程桌面硬搓小屏，直接看 Agent 进度、点权限放行、补一句修改意见，甚至语音口述需求。
 
@@ -183,18 +183,33 @@ paseo daemon pair
 
 确认提示后（加 `--relay` 可跳过交互确认），终端会直接打印二维码和 `https://app.paseo.sh/#offer=...` 配对链接，手机扫码或粘贴即可。
 
-### 3. 外网怎么连？Paseo Relay（E2EE 加密中继）与直连方案
+---
 
-外网手机连家里或公司的电脑，传统做法要自己折腾内网穿透、端口映射或 VPN。Paseo 的做法是提供一个**默认关闭、按需开启**的开源加密中继（[getpaseo/paseo-relay](https://github.com/getpaseo/paseo-relay)）：
+## 六、Paseo Relay 怎么用：原理、开启/关闭与排错
 
-- **端到端加密（E2EE）**：Daemon 首次运行时会在 `$PASEO_HOME/daemon-keypair.json` 生成 Curve25519 密钥对。配对链接里的公钥放在 URL `#` 后面的 fragment 里（浏览器不会把 fragment 发给服务器）。连接建立时，客户端与 Daemon 做 **Noise NK 握手**（`X25519` + `ChaCha20-Poly1305` + `SHA-256`），后续所有消息端到端加密。中继服务器只能看到 IP、连接时间和包大小，读不到你的代码和对话；如果设了 `PASEO_PASSWORD`，密码也是在加密信道里校验。
-- **不走公共中继的替代方案**：如果你公司网络不允许走外部中继，或者就是更放心直连，可以在 **Settings → 你的主机 → Devices** 打开 **Tailscale**，手机端用 **Add host → Direct connection** 填 Tailscale IP 和端口直连；桌面端和 CLI 还支持免配中继的 OpenSSH 隧道（`ssh://user@host`）；有运维能力也可以按 [getpaseo/paseo-relay](https://github.com/getpaseo/paseo-relay) 自己搭一个私有中继。
+外网手机连家里或公司的电脑，传统做法要自己折腾内网穿透、端口映射或 VPN。Paseo 的做法是提供一个**默认关闭、按需开启**的开源加密中继（[getpaseo/paseo-relay](https://github.com/getpaseo/paseo-relay)），无需注册账号就能在 4G/5G 外网远程连回本机 Daemon。
+
+### 1. Paseo Relay 是如何加密的？
+
+Daemon 首次运行时会在 `$PASEO_HOME/daemon-keypair.json` 生成 Curve25519 密钥对。配对链接里的公钥放在 URL `#` 后面的 fragment 里（浏览器不会把 fragment 发给服务器）。连接建立时，客户端与 Daemon 做 **Noise NK 握手**（`X25519` + `ChaCha20-Poly1305` + `SHA-256`），后续所有消息端到端加密。中继服务器只能看到 IP、连接时间和包大小，读不到你的代码和对话；如果设了 `PASEO_PASSWORD`，密码也是在加密信道里校验。
+
+### 2. 怎么开启、关闭（Disable）或绕过 Relay？
+
+- **开启 Relay**：桌面端进入 **Settings → 你的主机 → Devices → Relay** 打开 **Enable relay**；命令行跑 `paseo daemon pair`（或加 `--relay` 跳过交互确认）即可生成带中继的配对二维码。
+- **关闭 Relay（Disable Relay）**：如果不想走公共中继，直接在桌面端 **Settings → 你的主机 → Devices → Relay** 关闭 **Enable relay**；CLI 首次启动 `paseo` 询问是否启用中继时选否即可。
+- **不走公共中继的替代方案**：在 **Settings → 你的主机 → Devices** 打开 **Tailscale**，手机端用 **Add host → Direct connection** 填 Tailscale IP 和端口直连；桌面端和 CLI 还支持免配中继的 OpenSSH 隧道（`ssh://user@host`）；有运维能力也可以按 [getpaseo/paseo-relay](https://github.com/getpaseo/paseo-relay) 自建私有中继。
+
+### 3. Paseo Relay 简明 FAQ
+
+- **Q：关闭 Relay 后手机还能连吗？** 可以，但需要手机与主机在同一个局域网，或者双方接入同一个 Tailscale 网络后通过 Direct connection 填 IP 和端口直连。
+- **Q：外网明明开了 Relay 还是连不上怎么办？** 优先排查三件事：① 电脑是否合盖休眠（Relay 只做加密转发，主机断网即失联）；② 运行 `paseo daemon status` 并查看 `~/.paseo/daemon.log` 确认服务在线；③ 桌面端/Daemon 与手机 App 是否跨大版本导致握手拒绝。
+- **Q：Paseo Relay 和 Orca Relay 有什么区别？** 两家现在都有端到端加密云端中继，核心差异是 Paseo 免登录账号、中继开源可自建，而 Orca 开云端中继需要先登录账号；完整对比见 [Paseo vs Orca 对比：多 Agent 工作台与手机远程 Relay 怎么选](https://geoqiao.me/blog/paseo-vs-orca/)。
 
 我自己在 4G/5G 外网切着两台机器用了几个月，没有遇到过无故断连的情况，日常体验很接近把电脑里的工作台装进了口袋。
 
 ---
 
-## 六、Geo 的一手使用经验：多模型分工、插件与工具取舍
+## 七、Geo 的一手使用经验：多模型分工、插件与工具取舍
 
 前面是通用上手路径，下面三点是我用下来最影响实际体验的取舍。
 
@@ -213,26 +228,21 @@ paseo daemon pair
 
 - **官方编排 Skills**：Paseo 提供 `/paseo`（基础参考）、`/paseo-handoff`（带上下文移交任务）、`/paseo-advisor`（请另一个 Agent 给第二意见）和 `/paseo-committee`（双 Agent 独立分析难题）。在 **设置 → 主机 → 工具与提示词 → Paseo skills** 开启，或在终端执行 `npx skills add getpaseo/paseo` 安装。按我自己的习惯，平时更多直接靠 Profile 委派，很少手动敲这些斜杠命令。
 - **我维护的社区插件**：注意 Paseo 插件运行在 Daemon 侧且**不受沙箱限制**，安装任何社区插件前都建议先看源码。我围绕自己踩过的显示和交互痛点维护了两套开源仓库：
-  - [paseo-stuff](https://geoqiao.me/projects/paseo-stuff/)（[GitHub](https://github.com/geoqiao/paseo-stuff)）：包含把官方 DeepSeek Harness CLI 接进 Paseo 的 `DeepSeek Harness`、渲染行内与块级 LaTeX 公式的 `Math Renderer`，以及高亮折叠工具 JSON 输出的 `Readable Agent Activity`。需要时可直接通过官方注册表安装，例如 `paseo plugin add geoqiao/deepseek-harness` 或 `paseo plugin add geoqiao/math-renderer`。
-  - [pi-tools](https://geoqiao.me/projects/pi-tools/)（[GitHub](https://github.com/geoqiao/pi-tools)）：目前持续维护的核心包是 `@geoqiao/pi-ask`（`pi install npm:@geoqiao/pi-ask`），让 Pi 在 Paseo 的 RPC 模式下也能弹出结构化单选/多选提问；同仓库早期的 `paseo-btw`、`pi-usage` 等包已停止维护。
+  - [paseo-stuff](https://github.com/geoqiao/paseo-stuff)：包含把官方 DeepSeek Harness CLI 接进 Paseo 的 `DeepSeek Harness`、渲染行内与块级 LaTeX 公式的 `Math Renderer`，以及高亮折叠工具 JSON 输出的 `Readable Agent Activity`。需要时可直接通过官方注册表安装，例如 `paseo plugin add geoqiao/deepseek-harness` 或 `paseo plugin add geoqiao/math-renderer`。
+  - [pi-tools](https://github.com/geoqiao/pi-tools)：目前持续维护的核心包是 `@geoqiao/pi-ask`（`pi install npm:@geoqiao/pi-ask`），让 Pi 在 Paseo 的 RPC 模式下也能弹出结构化单选/多选提问；同仓库早期的 `paseo-btw`、`pi-usage` 等包已停止维护。
 
 ### 3. Paseo 和 Orca 怎么选？
 
-8 月横向试用 6 款桌面 Agent 编排工具时，我最终留在了 Paseo（过程见 [6 款 AI Agent Orchestrator 对比](https://geoqiao.me/blog/agent-orchestrator-desktop-selection/)）。11 月下旬我重测了 Orca，发现两者的交互哲学已经明显分化（详细记录见 [我如何使用 Orca](https://geoqiao.me/blog/how-i-use-orca/)）：
+8 月横向试用 6 款桌面 Agent 编排工具时，我最终留在了 Paseo（过程见 [6 款 AI Agent Orchestrator 对比](https://geoqiao.me/blog/agent-orchestrator-desktop-selection/)）。11 月下旬重测 Orca 后，我把两者按场景分开了：
 
-| 对比维度 | Paseo | Orca |
-| --- | --- | --- |
-| **核心交互范式** | 多 Agent 驾驶舱：自由拖动分栏，随时看终端、改文件、看 diff | 总管 Bot + 审批单（Items）：只跟一个总管对话，后台静默派 Worker |
-| **代码介入感** | 强，适合边盯代码边随时插手改几行 | 弱，偏向“说清目标 → 点 Needs you 审批 → 验收结果” |
-| **多项目与定时任务** | 多 Workspace + 多主机切换，支持内置调度 | 跨多项目收口极省心，自带 Automations 周期巡检与一次性定时唤醒 |
-| **手机远程与多机** | 原生 iOS/Android App + E2EE Relay，体验非常成熟 | 桌面端总管流程优先，跨端体验不如 Paseo 轻便 |
-| **更适合谁** | 喜欢 IDE 式自由分栏、重度依赖手机远程和 Pi 插件的人 | 同时管多个项目、不想再手动切十几个窗口当工头的人 |
+- **先看前提**：如果你只用单一官方订阅（比如只用 Claude Code 或只用 Codex），官方原生远程就够好用，没必要硬套第三方工具；多订阅、多 Agent 并行时才需要 Paseo 或 Orca。
+- **两家都有云端 Relay**：Orca 同样支持手机端云端加密中继（需登录账号），差别不在“能不能手机连”，而在交互哲学——**Paseo** 免登录直连，像轻量化多终端遥控器 + 可自由拖分栏的 IDE 驾驶舱；**Orca** 主打单总管 Bot + 右侧 Items 审批单 + 后台静默 Worker + 定时巡检，适合同时推多个项目并要留痕验收。
 
-如果你只用 Claude Code 或 Codex、最看重极简颜值而不看重 Pi 支持，也可以顺带看看 T3 Code 或 Codex Desktop。
+完整对比表、Relay 机制差异和 30 秒选型决策树我单独整理在了 [Paseo vs Orca 对比：多 Agent 工作台与手机远程 Relay 怎么选](https://geoqiao.me/blog/paseo-vs-orca/)；只想看 Orca 的日常闭环，可以直接看 [Orca 怎么用：多 Agent 工作流使用教程](https://geoqiao.me/blog/how-i-use-orca/)。
 
 ---
 
-## 七、常见问题与排错（FAQ）
+## 八、常见问题与排错（FAQ）
 
 ### Q1：Paseo 免费吗？需要额外买 API 吗？
 Paseo 本身开源免费，本地自托管不收月费。它不提供模型推理，消耗的是你本机已登录的 Claude Code、Codex、Pi 等 Agent 对应的订阅额度或 API 费用。
@@ -255,4 +265,4 @@ Paseo 本身开源免费，本地自托管不收月费。它不提供模型推�
 支持。桌面端覆盖 macOS、Windows 和 Linux，手机端有原生 iOS 和 Android 应用，全部入口在 [paseo.sh/download](https://paseo.sh/download)。Linux 用户运行 AppImage 如果遇到 `error loading libfuse.so.2` 报错，可以加参数 `./Paseo-x86_64.AppImage --appimage-extract-and-run` 启动，或改用 `.deb` / `.rpm` 包。
 
 ### Q5：新手现在该先装 Paseo，还是直接用 Orca？
-看你平时怎么和 AI 写代码：如果当前主要聚焦一两个仓库，想亲眼看着改动、随时切分栏编辑、并且经常在手机上远程跟进，先装 **Paseo**；如果手上同时挂着四五个项目，只想把派活和巡检交给一个总管 Bot、自己只负责拍板验收，直接看 [Orca 的用法](https://geoqiao.me/blog/how-i-use-orca/)。
+先确认是不是多订阅、多 Agent 并行场景（单订阅直接用官方原生远程最省事）。如果主要聚焦一两个仓库、喜欢免登录直连和自由拖分栏盯代码，先装 **Paseo**；如果同时推四五个项目、想要总管 Bot 派活和审批留痕，选 **Orca**。详细差异和决策树见 [Paseo vs Orca 对比](https://geoqiao.me/blog/paseo-vs-orca/)。

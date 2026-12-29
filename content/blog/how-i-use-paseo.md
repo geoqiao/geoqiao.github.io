@@ -10,7 +10,7 @@ description: 重度使用 Paseo 一个月后的进阶工作流：拆解多 Agent
 created_date: '2026-09-09'
 update_date: '2026-09-09'
 published_at: '2026-09-08T17:17:48Z'
-updated_at: '2026-11-28T08:58:26Z'
+updated_at: '2026-12-29T12:53:16Z'
 tags:
 - name: pi
   key: pi
@@ -88,7 +88,7 @@ cursor 和 codex 虽然也很强大，但是没有办法像 Herdr 那样自由�
 Paseo 把 worktree、Herdr/tmux、tailscale 这些技术概念隐藏幕后，同时提供了 codex-like 的友好前端，非常值得一试。
 
 
-下面是我围绕 Paseo 维护的几个开源扩展（非必须；完整项目介绍见 [pi-tools](https://geoqiao.me/projects/pi-tools/) 与社区插件页 [paseo-stuff](https://geoqiao.me/projects/paseo-stuff/)，其中 `paseo-btw` 与 `pi-usage` 后续已停止维护）：
+下面是我围绕 Paseo 维护的几个开源扩展（非必须；开源仓库见 [pi-tools](https://github.com/geoqiao/pi-tools) 与 [paseo-stuff](https://github.com/geoqiao/paseo-stuff)，其中 `paseo-btw` 与 `pi-usage` 后续已停止维护）：
 
 | 工具        | 用途                                  | 链接                                                                                                                                       |
 | --------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -100,3 +100,4 @@ Paseo 把 worktree、Herdr/tmux、tailscale 这些技术概念隐藏幕后，同
 
 - 新手 0→1 上手、安装、Relay 加密中继与排错：[Paseo 完整安装与使用教程](https://geoqiao.me/blog/paseo-guide/)
 - 后续演进（2026-11）：如果你更想把多项目收进一个总管 Bot 而不是自己盯多个窗口，可以看 [Orca 怎么用（附 Orca vs Paseo 对比）](https://geoqiao.me/blog/how-i-use-orca/)
+- 还在纠结两者怎么选：[Paseo vs Orca 对比：多 Agent 工作台与手机远程 Relay 怎么选](https://geoqiao.me/blog/paseo-vs-orca/)

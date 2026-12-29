@@ -79,13 +79,13 @@
       "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/193",
       "category": "Blog",
       "type": "blog",
-      "title": "Paseo 是什么？怎么用：AI Agent 工作台安装、手机配对与避坑教程（2026）",
+      "title": "Paseo 使用教程（2026）：安装、手机配对、Paseo Relay 与避坑指南",
       "slug": "paseo-guide",
-      "description": "Paseo（paseo.sh，开源 AI Coding Agent 工作台）中文教程：30 秒讲清定位，覆盖桌面端/CLI/Docker 安装、Git Worktree 并行与常用命令、iOS/Android 扫码配对与 Paseo Relay 加密中继，以及 Agent Profile 分工、社区插件和 Paseo vs Orca 取舍。",
+      "description": "Paseo（paseo.sh）最新中文使用教程：覆盖桌面端/CLI/Docker 安装、Git Worktree 多 Agent 并行、iOS/Android 扫码配对与 Paseo Relay 加密中继开启/关闭及排错，附 Agent Profile 分工、社区插件和 Paseo vs Orca 选型入口。",
       "created_date": "2026-11-28",
       "update_date": "2026-11-28",
       "published_at": "2026-11-28T08:48:30Z",
-      "updated_at": "2026-11-28T08:48:30Z",
+      "updated_at": "2026-12-29T12:53:11Z",
       "tags": [
         {
           "name": "ai-agent",
@@ -116,13 +116,13 @@
       "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/192",
       "category": "Blog",
       "type": "blog",
-      "title": "Orca 怎么用（附 Orca vs Paseo 对比）：总管 Bot + 静默 Worker 工作流实战",
+      "title": "Orca 怎么用：多 Agent 工作流使用教程（总管 Bot、Items 审批与静默 Worker）",
       "slug": "how-i-use-orca",
-      "description": "从自己同时盯多个 Agent 窗口，到只跟一个总管 Bot 对话：分享我使用 Orca 的极简工作台布局、右侧 Items 审批面板、后台静默 Worker 与定时 Automation 闭环，以及 Orca 与 Paseo 的实际取舍。",
+      "description": "Orca 使用教程与多 Agent 工作流实战：拆解如何用 1 个总管 Bot 统一接管多项目，配合右侧 Items 审批单、后台静默 Worker 与 Git Worktree 隔离、Automations 定时巡检及手机端 Relay 远程控制，附快速上手 FAQ 与 Paseo 对比入口。",
       "created_date": "2026-11-27",
       "update_date": "2026-11-27",
       "published_at": "2026-11-26T16:27:23Z",
-      "updated_at": "2026-11-28T08:58:30Z",
+      "updated_at": "2026-12-29T12:53:14Z",
       "tags": [
         {
           "name": "ai-agent",
@@ -510,7 +510,7 @@
       "created_date": "2026-09-09",
       "update_date": "2026-09-09",
       "published_at": "2026-09-08T17:17:48Z",
-      "updated_at": "2026-11-28T08:58:26Z",
+      "updated_at": "2026-12-29T12:53:16Z",
       "tags": [
         {
           "name": "pi",
