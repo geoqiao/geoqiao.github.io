@@ -330,8 +330,9 @@ test("each published article has a readable 1200×630 PNG and matching social me
   const cover = PNG.sync.read(readFileSync(join(dist, "assets/images/og-card.png")));
   assert.deepEqual([cover.width, cover.height], [1200, 630]);
   const coverPixel = (x, y) => [...cover.data.subarray((y * cover.width + x) * 4, (y * cover.width + x) * 4 + 4)];
-  assert.deepEqual(coverPixel(120, 315), [255, 255, 255, 255]);
-  assert.notDeepEqual(coverPixel(10, 315), [255, 255, 255, 255]);
+  assert.deepEqual(coverPixel(600, 120), [255, 255, 255, 255]);
+  assert.notDeepEqual(coverPixel(20, 120), [255, 255, 255, 255]);
+  assert.notDeepEqual(coverPixel(1180, 120), [255, 255, 255, 255]);
 });
 
 test("the generated article has both static TOCs and keyboard-focusable heading targets", () => {
