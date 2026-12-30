@@ -145,10 +145,21 @@ test("home and About share one person identity and declare their primary languag
   const about = page("about/index.html");
   assert.doesNotMatch(readFileSync(join(dist, "index.html"), "utf8"), /贷后|催收|post-loan|work in finance|collections agents/i);
   const intro = home.find((node) => attr(node, "class") === "home-intro");
+  assert.match(textOf(intro), /@geoqiao/);
   assert.match(textOf(intro), /By day, I build LLM workflows that orchestrate voice and chat agents in production\./);
   assert.deepEqual([...elements(intro)].filter((node) => node.tagName === "a").map((node) => attr(node, "href")), [
     "/projects/", "/blog/", "/about/",
   ]);
+  const homeTitle = textOf(home.find((node) => node.tagName === "title"));
+  assert.equal(homeTitle, "Geo Qiao (@geoqiao)");
+  assert.equal(meta(home).get("og:title"), "Geo Qiao (@geoqiao)");
+  assert.equal(meta(home).get("twitter:title"), "Geo Qiao (@geoqiao)");
+  assert.equal(textOf(page("blog/index.html").find((node) => node.tagName === "title")), "Blog · Geo Qiao");
+  for (const href of ["https://github.com/geoqiao", "https://x.com/geoqiao"]) {
+    const link = home.find((node) => node.tagName === "a" && attr(node, "href") === href);
+    assert.ok(link, href);
+    assert.equal(attr(link, "rel"), "me noopener noreferrer", href);
+  }
   const [person, website] = schema(home)["@graph"];
   const [profilePage, profilePerson] = schema(about)["@graph"];
   const reference = { "@id": author["@id"] };

@@ -22,9 +22,12 @@ const icons = new Map([
   {links.map(({ name, url }) => {
     const icon = icons.get(name);
     const external = url.startsWith("https://");
+    const rel = external
+      ? (name === "GitHub" || name === "Twitter/X" ? "me noopener noreferrer" : "noopener noreferrer")
+      : undefined;
     return (
       <a href={url} aria-label={name} title={name} lang={/\p{Script=Han}/u.test(name) ? "zh-CN" : undefined}
-        target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined}>
+        target={external ? "_blank" : undefined} rel={rel}>
         {icon ? (
           <svg width="20" height="20" viewBox={icon.viewBox} fill="currentColor" aria-hidden="true">
             <path d={icon.d} fill-rule="evenodd" />
