@@ -34,7 +34,7 @@ const lists: { id: string; title: string; posts: Post[]; all?: boolean }[] = [
   { id: "recent-title", title: "Recent articles", posts: posts.slice(0, 5), all: posts.length > 0 },
 ];
 ---
-<Base kind="home" path="/" jsonLd={jsonLd}>
+<Base kind="home" title={`${site.title} (@geoqiao)`} path="/" jsonLd={jsonLd}>
 <header class="home-heading">
   <div class="home-title">
     <h1>{site.title}</h1>

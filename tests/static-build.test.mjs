@@ -145,10 +145,32 @@ test("home and About share one person identity and declare their primary languag
   const about = page("about/index.html");
   assert.doesNotMatch(readFileSync(join(dist, "index.html"), "utf8"), /贷后|催收|post-loan|work in finance|collections agents/i);
   const intro = home.find((node) => attr(node, "class") === "home-intro");
+  assert.match(textOf(intro), /@geoqiao/);
   assert.match(textOf(intro), /By day, I build LLM workflows that orchestrate voice and chat agents in production\./);
   assert.deepEqual([...elements(intro)].filter((node) => node.tagName === "a").map((node) => attr(node, "href")), [
     "/projects/", "/blog/", "/about/",
   ]);
+  const homeTitle = textOf(home.find((node) => node.tagName === "title"));
+  assert.equal(homeTitle, "Geo Qiao (@geoqiao)");
+  assert.equal(meta(home).get("og:title"), "Geo Qiao (@geoqiao)");
+  assert.equal(meta(home).get("twitter:title"), "Geo Qiao (@geoqiao)");
+  assert.equal(textOf(page("blog/index.html").find((node) => node.tagName === "title")), "Blog · Geo Qiao");
+  for (const href of ["https://github.com/geoqiao", "https://x.com/geoqiao"]) {
+    const link = home.find((node) => node.tagName === "a" && attr(node, "href") === href);
+    assert.ok(link, href);
+    assert.equal(attr(link, "rel"), "me noopener noreferrer", href);
+  }
+  for (const nodes of [home, about]) {
+    const dialog = nodes.find((node) => node.tagName === "dialog" && attr(node, "id") === "site-search");
+    assert.ok(dialog);
+    assert.notEqual(attr(dialog, "data-nosnippet"), undefined);
+    const searchTitle = nodes.find((node) => attr(node, "id") === "search-title");
+    assert.equal(searchTitle?.tagName, "p");
+    const icon = nodes.find((node) => node.tagName === "link" && attr(node, "rel") === "icon");
+    const apple = nodes.find((node) => node.tagName === "link" && attr(node, "rel") === "apple-touch-icon");
+    assert.equal(attr(icon, "href"), "/assets/images/avatar.png");
+    assert.equal(attr(apple, "href"), "/assets/images/avatar.png");
+  }
   const [person, website] = schema(home)["@graph"];
   const [profilePage, profilePerson] = schema(about)["@graph"];
   const reference = { "@id": author["@id"] };
@@ -297,12 +319,20 @@ test("each published article has a readable 1200×630 PNG and matching social me
     assert.equal(titlesByImage.get(hash) ?? title, title, `Different titles share the same pixels: ${slug}`);
     titlesByImage.set(hash, title);
   }
-  const home = meta(page("index.html"));
-  assert.equal(home.get("twitter:card"), "summary");
-  assert.equal(home.get("og:image"), `${origin}/assets/images/og-flat.png`);
-  const cover = PNG.sync.read(readFileSync(join(dist, "assets/images/og-flat.png")));
+  for (const relPath of ["index.html", "about/index.html", "blog/index.html", "projects/index.html"]) {
+    const tags = meta(page(relPath));
+    assert.equal(tags.get("twitter:card"), "summary_large_image", relPath);
+    assert.equal(tags.get("og:image"), `${origin}/assets/images/og-card.png`, relPath);
+    assert.equal(tags.get("twitter:image"), tags.get("og:image"), relPath);
+    assert.equal(tags.get("og:image:width"), "1200", relPath);
+    assert.equal(tags.get("og:image:height"), "630", relPath);
+  }
+  const cover = PNG.sync.read(readFileSync(join(dist, "assets/images/og-card.png")));
   assert.deepEqual([cover.width, cover.height], [1200, 630]);
-  assert.match(home.get("twitter:image"), /\/assets\/images\/avatar\.png$/);
+  const coverPixel = (x, y) => [...cover.data.subarray((y * cover.width + x) * 4, (y * cover.width + x) * 4 + 4)];
+  assert.deepEqual(coverPixel(600, 120), [255, 255, 255, 255]);
+  assert.notDeepEqual(coverPixel(20, 120), [255, 255, 255, 255]);
+  assert.notDeepEqual(coverPixel(1180, 120), [255, 255, 255, 255]);
 });
 
 test("the generated article has both static TOCs and keyboard-focusable heading targets", () => {

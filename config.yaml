@@ -68,8 +68,8 @@ paths:
 # ============================================
 seo:
   google_search_console: DRggZlykSzc8M9TyaS0BPSRE7Kvw8W9hHt5pZrIMm3Y
-  social_image: https://geoqiao.me/assets/images/og-flat.png
-  social_image_alt: "Geo Qiao 的个人签名标记：玫瑰粉背景上的深紫色流线签名，末端带绿色点缀。"
+  social_image: https://geoqiao.me/assets/images/og-card.png
+  social_image_alt: "Geo Qiao (@geoqiao) 主页分享卡片：与主页首屏一致的粉青极光微渐变背景，居中呈现玫红签名、Geo Qiao 与 @geoqiao · geoqiao.me。"
 
 # ============================================
 # 评论配置
