@@ -5,7 +5,7 @@ import satori from "satori";
 import subsetFont from "subset-font";
 import { site } from "./config";
 import type { Post } from "./content";
-import { ogSize, squareOgSize } from "./og-card";
+import { ogSize } from "./og-card";
 
 const handle = "@geoqiao";
 const tagline = "AI workflows & small tools";
@@ -122,37 +122,5 @@ export async function renderSiteOgImage({ fonts }: OgAssets) {
   node("div", { style: { display: "flex", fontSize: 21, lineHeight: 1.3, color: subtle, marginTop: 10 } }, host),
   )));
   const svg = await satori(layout, { ...ogSize, fonts });
-  return new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng();
-}
-
-/** 800×800 1:1 white brand card for BlogPosting.image multi-aspect fallback. */
-export async function renderSquareBrandImage({ fonts }: OgAssets) {
-  const layout = node("div", {
-    style: {
-      boxSizing: "border-box", width: squareOgSize.width, height: squareOgSize.height, display: "flex", padding: 36,
-      backgroundImage: frameGradient,
-      fontFamily: "latin, latin-ext, chinese-simplified", fontWeight: 600, color: ink,
-    },
-  }, node("div", {
-    style: {
-      boxSizing: "border-box", width: squareOgSize.width - 72, height: squareOgSize.height - 72,
-      display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
-      backgroundColor: "#fff", borderRadius: 28, boxShadow: "0 10px 28px #65517122", padding: "48px 56px",
-      textAlign: "center",
-    },
-  },
-  signatureMark(216, 189),
-  node("div", { style: { display: "flex", fontSize: 78, lineHeight: 1.12, letterSpacing: "-0.02em", marginTop: 24 } }, site.author),
-  node("div", { style: { display: "flex", fontSize: 38, lineHeight: 1.2, color: accent, marginTop: 8 } }, handle),
-  node("div", {
-    style: {
-      width: 68, height: 4, borderRadius: 2, marginTop: 28, marginBottom: 26,
-      backgroundImage: "linear-gradient(90deg, #f2c6d9 0%, #a72f6a 50%, #4faf90 100%)",
-    },
-  }),
-  node("div", { style: { display: "flex", fontSize: 30, lineHeight: 1.3, color: muted } }, tagline),
-  node("div", { style: { display: "flex", fontSize: 26, lineHeight: 1.3, color: subtle, marginTop: 12 } }, host),
-  ));
-  const svg = await satori(layout, { ...squareOgSize, fonts });
   return new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng();
 }

@@ -200,13 +200,8 @@ test("all articles connect their byline, social card, canonical URL and breadcru
     const tags = meta(nodes);
     const url = `${origin}/blog/${slug}/`;
     const [article, breadcrumbs] = schema(nodes)["@graph"];
-    const body = nodes.find((node) => attr(node, "class") === "post-content");
-    const hasInlineImage = [...elements(body)].some((node) => node.tagName === "img");
-    const expectedImage = hasInlineImage
-      ? tags.get("og:image")
-      : [`${origin}/assets/images/og-square.png`, tags.get("og:image")];
     assert.equal(article["@type"], "BlogPosting", slug);
-    assert.deepEqual(article.image, expectedImage, slug);
+    assert.equal(article.image, tags.get("og:image"), slug);
     assert.deepEqual(article.author, author, slug);
     assert.equal(article.inLanguage, "zh-CN", slug);
     assert.deepEqual(article.mainEntityOfPage, { "@type": "WebPage", "@id": url }, slug);
@@ -337,12 +332,6 @@ test("each published article has a readable 1200×630 PNG and matching social me
   const coverPixel = (x, y) => [...cover.data.subarray((y * cover.width + x) * 4, (y * cover.width + x) * 4 + 4)];
   assert.deepEqual(coverPixel(120, 315), [255, 255, 255, 255]);
   assert.notDeepEqual(coverPixel(10, 315), [255, 255, 255, 255]);
-
-  const square = PNG.sync.read(readFileSync(join(dist, "assets/images/og-square.png")));
-  assert.deepEqual([square.width, square.height], [800, 800]);
-  const squarePixel = (x, y) => [...square.data.subarray((y * square.width + x) * 4, (y * square.width + x) * 4 + 4)];
-  assert.deepEqual(squarePixel(100, 400), [255, 255, 255, 255]);
-  assert.notDeepEqual(squarePixel(12, 400), [255, 255, 255, 255]);
 });
 
 test("the generated article has both static TOCs and keyboard-focusable heading targets", () => {
