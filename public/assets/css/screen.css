@@ -99,6 +99,9 @@
     .footer-signature { text-align: center; }
     .footer-identity { justify-content: center; gap: 4px 12px; }
   }
+  @media (max-width: 363px) {
+    .site-footer nav { max-inline-size: 182px; }
+  }
 
   /* Sticky navigation and page widths */
   .home, body:has(.project-list) { --page-width: 920px; }

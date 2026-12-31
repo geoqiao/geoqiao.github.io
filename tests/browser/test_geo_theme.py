@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -385,28 +386,78 @@ class GeoThemeBrowserTests(unittest.TestCase):
             link = page.get_by_role("dialog").locator('a[href="https://md2xarticle.com/"]')
             self.assert_external_navigation(page, link, link.click)
 
+    def test_links_navigation_and_external_destinations(self):
+        with self.page(has_touch=True) as page:
+            home_navigation = page.get_by_role("navigation", name="Main navigation")
+            home_navigation.get_by_role("link", name="Links", exact=True).click()
+            expect(page).to_have_url(self.origin + "/links/")
+            navigation = page.locator("#site-navigation")
+            current = navigation.get_by_role("link", name="Links", exact=True)
+            expect(current).to_have_attribute("aria-current", "page")
+            expect(current).to_be_visible()
+
+            page.set_viewport_size({"width": 390, "height": 844})
+            page.goto(self.origin + "/about/")
+            menu = page.get_by_role("button", name="Menu", exact=True)
+            expect(navigation).not_to_be_visible()
+            menu.tap()
+            navigation.get_by_role("link", name="Links", exact=True).tap()
+            expect(page).to_have_url(self.origin + "/links/")
+            menu.tap()
+            expect(current).to_have_attribute("aria-current", "page")
+            expect(current).to_be_visible()
+            menu.tap()
+
+            links = page.get_by_role("main").get_by_role("link")
+            expect(links).to_have_count(2)
+            for link, href in zip(links.all(), (
+                "https://blog.yihong0618.me/", "https://www.travellings.cn/go.html",
+            )):
+                expect(link).to_have_attribute("href", href)
+                expect(link).to_have_attribute("target", "_blank")
+                expect(link).to_have_attribute("rel", "noopener")
+            self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
+
+    def test_footer_year_updates_at_local_midnight(self):
+        with self.page(java_script_enabled=False) as page:
+            year = page.locator("[data-current-year]")
+            expect(year).to_have_text(re.compile(r"^\d{4}$"))
+        with self.page(timezone_id="Asia/Shanghai") as page:
+            page.clock.install(time=datetime(2026, 12, 31, 15, 59, 50, tzinfo=timezone.utc))
+            page.reload()
+            year = page.locator("[data-current-year]")
+            expect(year).to_have_text("2026")
+            page.clock.fast_forward(10_000)
+            expect(year).to_have_text("2027")
+
     def test_footer_icons_and_keyboard_focus(self):
         for scheme in ("light", "dark"):
             with self.subTest(scheme=scheme), self.page(color_scheme=scheme) as page:
                 footer = page.get_by_role("navigation", name="Footer links")
                 links = footer.get_by_role("link")
-                names = ["GitHub", "Twitter/X", "视频号", "抖音", "RSS", "escaping"]
+                names = ["GitHub", "Twitter/X", "视频号", "抖音", "RSS", "Travelling", "escaping"]
                 expect(links).to_have_count(len(names))
                 for i, name in enumerate(names):
                     link = links.nth(i)
                     expect(link).to_have_accessible_name(name)
-                    expect(link).to_have_attribute("title", name)
+                    expect(link).to_have_attribute("title", "开往-友链接力" if name == "Travelling" else name)
                     expect(link.locator('svg[aria-hidden="true"][fill="currentColor"] path')).to_have_count(1)
                 expect(links.nth(2)).to_have_attribute("href", "/channels/")
                 expect(links.nth(4)).to_have_attribute("href", "/atom.xml")
                 expect(links.last).to_have_attribute("href", "https://github.com/geoqiao/escaping")
+                travelling = footer.get_by_role("link", name="Travelling", exact=True)
+                expect(travelling).to_have_attribute("href", "https://www.travellings.cn/go.html")
+                expect(travelling).to_have_attribute("target", "_blank")
+                expect(travelling).to_have_attribute("rel", "noopener")
                 for width in (1440, 390, 320):
                     page.set_viewport_size({"width": width, "height": 844})
+                    expect(travelling).to_be_visible()
                     boxes = [link.bounding_box() for link in links.all()]
                     for box in boxes:
                         self.assertGreaterEqual(min(box["width"], box["height"]), 44)
                         self.assertTrue(0 <= box["x"] <= width - box["width"])
-                        self.assertAlmostEqual(box["y"], boxes[0]["y"], delta=1)
+                        if width >= 390:
+                            self.assertAlmostEqual(box["y"], boxes[0]["y"], delta=1)
                 links.first.focus()
                 tab = "Alt+Tab" if sys.platform == "darwin" and os.getenv("GEO_BROWSER") == "webkit" else "Tab"
                 page.keyboard.press(tab)
@@ -594,6 +645,9 @@ class GeoThemeBrowserTests(unittest.TestCase):
         with self.page() as page:
             page.goto(self.origin + "/blog/paseo-guide/")
             nav = page.locator(".reading-margin")
+            all_links = nav.get_by_role("navigation").locator("a").count()
+            top_level_links = nav.locator(".toc-row a").count()
+            self.assertGreater(all_links, top_level_links)
             toggle = nav.locator(".toc-toggle").first
             expect(toggle).to_have_attribute("aria-expanded", "false")
             toggle.press("Enter")
@@ -602,12 +656,12 @@ class GeoThemeBrowserTests(unittest.TestCase):
             expect(nav.locator(".toc-row a").nth(4)).to_have_attribute("aria-current", "location")
             expect(toggle).to_have_attribute("aria-expanded", "true")
             nav.locator(".toc-all").click()
-            expect(nav.locator("a:visible")).to_have_count(23)
+            expect(nav.locator("a:visible")).to_have_count(all_links)
             nav.locator(".toc-all").click()
-            expect(nav.locator("a:visible")).to_have_count(7)
+            expect(nav.locator("a:visible")).to_have_count(top_level_links)
             page.set_viewport_size({"width": 1440, "height": 1800})
             expect(toggle).not_to_be_visible()
-            expect(nav.locator("a:visible")).to_have_count(23)
+            expect(nav.locator("a:visible")).to_have_count(all_links)
 
     def test_static_article_contents_navigate_with_scripts_disabled(self):
         path = "/blog/how-gemini-4-neon-uses-gpt/"
