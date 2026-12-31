@@ -137,7 +137,10 @@ const webMcpOriginTrial = import.meta.env.WEBMCP_ORIGIN_TRIAL_TOKEN?.trim();
   <div class="site-surface">
     <main id="main-content" tabindex="-1"><slot /></main>
     <footer class="site-footer" lang="en">
-      <div><strong>{site.author}</strong><span>Thanks for reading.</span></div>
+      <div class="footer-signature">
+        <div class="footer-identity"><strong>{site.author}</strong><span>Thanks for reading.</span></div>
+        <p class="footer-credit">Built with <a href="https://astro.build/">Astro</a></p>
+      </div>
       <FooterLinks />
     </footer>
   </div>

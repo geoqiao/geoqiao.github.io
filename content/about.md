@@ -14,4 +14,8 @@ After hours, I tinker with AI coding workflows and build small tools for my own 
 
 I write mostly in Chinese about what I try, what I keep, and the trade-offs along the way. I also share small moments from everyday life.
 
+I started this blog at [geoqiao.github.io](https://geoqiao.github.io/) in May 2024 and moved it to [geoqiao.me](https://geoqiao.me/) in August 2026, keeping a permanent redirect (301) from the old address.
+
+The site is built with [Astro](https://astro.build/) ([MIT license](https://github.com/withastro/astro/blob/main/LICENSE)) and uses Geo, a theme I designed for the blog. [escaping](https://github.com/geoqiao/escaping) exports the posts from GitHub Discussions.
+
 [GitHub ↗](https://github.com/geoqiao) · [X ↗](https://x.com/geoqiao) · [RSS ↗](https://geoqiao.me/atom.xml)
