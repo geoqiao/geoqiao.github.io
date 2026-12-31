@@ -386,37 +386,25 @@ class GeoThemeBrowserTests(unittest.TestCase):
             link = page.get_by_role("dialog").locator('a[href="https://md2xarticle.com/"]')
             self.assert_external_navigation(page, link, link.click)
 
-    def test_links_navigation_and_external_destinations(self):
+    def test_primary_navigation_has_no_links_page(self):
         with self.page(has_touch=True) as page:
-            home_navigation = page.get_by_role("navigation", name="Main navigation")
-            home_navigation.get_by_role("link", name="Links", exact=True).click()
-            expect(page).to_have_url(self.origin + "/links/")
-            navigation = page.locator("#site-navigation")
-            current = navigation.get_by_role("link", name="Links", exact=True)
-            expect(current).to_have_attribute("aria-current", "page")
-            expect(current).to_be_visible()
+            navigation = page.get_by_role("navigation", name="Main navigation")
+            for width in (1440, 390):
+                with self.subTest(width=width):
+                    page.set_viewport_size({"width": width, "height": 844})
+                    page.goto(self.origin)
+                    expect(navigation.get_by_role("link", name="About", exact=True)).to_be_visible()
+                    expect(navigation.get_by_role("link", name="Links", exact=True)).to_have_count(0)
+                    expect(navigation.locator('a[href="/links/"], a[href="/links"]')).to_have_count(0)
 
-            page.set_viewport_size({"width": 390, "height": 844})
             page.goto(self.origin + "/about/")
-            menu = page.get_by_role("button", name="Menu", exact=True)
             expect(navigation).not_to_be_visible()
-            menu.tap()
-            navigation.get_by_role("link", name="Links", exact=True).tap()
-            expect(page).to_have_url(self.origin + "/links/")
-            menu.tap()
-            expect(current).to_have_attribute("aria-current", "page")
-            expect(current).to_be_visible()
-            menu.tap()
-
-            links = page.get_by_role("main").get_by_role("link")
-            expect(links).to_have_count(2)
-            for link, href in zip(links.all(), (
-                "https://blog.yihong0618.me/", "https://www.travellings.cn/go.html",
-            )):
-                expect(link).to_have_attribute("href", href)
-                expect(link).to_have_attribute("target", "_blank")
-                expect(link).to_have_attribute("rel", "noopener")
-            self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
+            page.get_by_role("button", name="Menu", exact=True).tap()
+            expect(navigation.get_by_role("link", name="About", exact=True)).to_have_attribute("aria-current", "page")
+            expect(navigation.get_by_role("link", name="Links", exact=True)).to_have_count(0)
+            expect(navigation.locator('a[href="/links/"], a[href="/links"]')).to_have_count(0)
+            response = page.goto(self.origin + "/links/")
+            self.assertEqual(response.status, 404)
 
     def test_footer_year_updates_at_local_midnight(self):
         with self.page(java_script_enabled=False) as page:

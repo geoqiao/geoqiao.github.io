@@ -39,7 +39,7 @@ export const archives: Archive[] = (() => {
 
 /** Every page of the site, in sitemap order. */
 export function pagePaths(): string[] {
-  const paths = ["/", "/blog/", "/about/", "/projects/", "/tags/", "/links/"];
+  const paths = ["/", "/blog/", "/about/", "/projects/", "/tags/"];
   const seen = new Set<string>();
   // Append new posts after the frozen sequence, with each tag before its first post.
   const ordered = [...posts].sort((a, b) => a.sitemapOrder - b.sitemapOrder

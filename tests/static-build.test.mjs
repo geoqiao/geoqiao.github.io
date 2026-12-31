@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -276,6 +276,8 @@ test("one deterministic tag survives duplicate multi-article sets, while singlet
 
 test("sitemap uses editorial article dates and matches each tag page's robots directive", () => {
   const xml = readFileSync(join(dist, "sitemap.xml"), "utf8");
+  assert.equal(existsSync(join(dist, "links", "index.html")), false);
+  assert.ok(!xml.includes(`<loc>${origin}/links/</loc>`));
   const entries = [...xml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?<\/url>/g)];
   const urls = new Map(entries.map(([, url, date]) => [decodeURI(url), date]));
   assert.equal(urls.size, entries.length);
