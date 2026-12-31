@@ -30,8 +30,6 @@ site:
         url: /tags/
       - name: About
         url: /about/
-      - name: Links
-        url: /links/
       - name: RSS
         url: /atom.xml
 
