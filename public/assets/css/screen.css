@@ -27,7 +27,7 @@
   .header-controls :is(.search-toggle, .theme-toggle) {
     flex: 0 0 44px; min-width: 44px; height: 44px; color: var(--ink);
   }
-  :is(.site-footer, .section-heading, .page-caption, .article-meta, .about-page .article-end) a,
+  :is(.site-footer nav, .section-heading, .page-caption, .article-meta, .about-page .article-end) a,
   .entry h2 a, .comment-date, .breadcrumb, .diagram-source summary {
     display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; gap: 4px;
   }
@@ -70,8 +70,8 @@
   .entry-list .entry h2 { font-size: 1.125rem; font-weight: 600; }
   .project-summary { margin-top: 4px; }
   .site-footer nav { gap: 2px; }
-  .site-footer a { justify-content: center; border-radius: 50%; }
-  .site-footer a:is(:hover, :focus-visible) { color: var(--ink); background: var(--paper); }
+  .site-footer nav a { justify-content: center; border-radius: 50%; }
+  .site-footer nav a:is(:hover, :focus-visible) { color: var(--ink); background: var(--paper); }
   .site-footer { gap: 8px 24px; font-size: .8125rem; }
   .intro-link { color: var(--accent); font-weight: 500; }
   .home-intro p { text-wrap: balance; }
@@ -96,7 +96,8 @@
     .home-writing time { padding: 0; }
     .site-footer { margin-top: 40px; padding-block: 16px; justify-content: center; }
     .site-footer nav { justify-content: center; }
-    .site-footer > div { justify-content: center; gap: 4px 12px; }
+    .footer-signature { text-align: center; }
+    .footer-identity { justify-content: center; gap: 4px 12px; }
   }
 
   /* Sticky navigation and page widths */

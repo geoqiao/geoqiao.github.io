@@ -286,10 +286,12 @@ main { min-height: calc(100svh - 220px); }
   .comment-body { grid-column: 1 / -1; }
 }
 .site-footer { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 24px; border-top: 1px solid var(--line); margin-top: 56px; padding: 28px 0 36px; font-size: .75rem; }
-.site-footer > div { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer-identity { display: flex; gap: 16px; flex-wrap: wrap; }
+.footer-credit { margin: 4px 0 0; color: var(--muted); font-size: .75rem; line-height: 1.5; }
 .site-footer span { color: var(--muted); }
 .site-footer nav { display: flex; flex-wrap: wrap; }
 .site-footer a { text-decoration: none; color: var(--muted); }
+.footer-credit a { color: var(--ink); text-decoration: underline; text-underline-offset: .15em; }
 /* The article contents list moves above the text on narrower screens. */
 @media (max-width: 1160px) {
   .site-surface { padding-top: 24px; }
