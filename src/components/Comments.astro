@@ -36,9 +36,7 @@ const threadUrl = discussion?.discussionUrl ?? `https://github.com/${site.repo}/
           <button type="button" aria-pressed="false" data-sort="newest">{guestbook ? "Newest" : "最新"}</button>
         </div>
       )}
-      <a class="comments-action" href={threadUrl} aria-label={discussion ? (guestbook ? "View on GitHub" : "在 GitHub 查看讨论") : "Comment on GitHub"}>
-        GitHub<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M1 10 10.25.75M2 .75h8.25V9"/></svg>
-      </a>
+      <a class="comments-action" href={threadUrl} aria-label={discussion ? (guestbook ? "View on GitHub" : "在 GitHub 查看讨论") : "Comment on GitHub"}>GitHub</a>
     </div>
   </div>
   <span class="visually-hidden" role="status"></span>

@@ -249,7 +249,7 @@ main { min-height: calc(100svh - 220px); }
 }
 .comments-section :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .comments-section button { min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; }
-.comments-header, .comments-heading, .comment-controls, .comments-action, .comment-meta, .comment-actions {
+.comments-header, .comments-heading, .comment-controls, .comment-meta, .comment-actions {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
 }
 .comments-header { padding-bottom: 14px; border-bottom: 1px solid var(--hairline); }
@@ -258,10 +258,11 @@ main { min-height: calc(100svh - 220px); }
 .comment-count, .comment-date time { color: var(--muted); font: 400 .8125rem/1.5 var(--sans); font-variant-numeric: tabular-nums; }
 .comment-controls { margin-inline-start: auto; gap: 14px; justify-content: end; }
 .comments-action {
-  position: relative; gap: 4px; min-height: 44px; min-width: 44px; flex-wrap: nowrap;
+  position: relative; display: flex; align-items: center; justify-content: flex-end;
+  min-height: 44px; min-width: 44px;
   color: var(--muted); font-size: .8125rem; font-weight: 500;
 }
-/* Keep the arrow flush with the rule. Only the transparent hit area extends out. */
+/* Keep the text flush with the rule. Only the transparent hit area extends out. */
 .comments-action::after { content: ""; position: absolute; inset: 0 -6px; }
 .comment-sort { display: grid; grid-template-columns: repeat(2, 1fr); padding-inline: 3px; }
 .comment-sort, .comment-sort button, .comment-actions button { position: relative; isolation: isolate; }

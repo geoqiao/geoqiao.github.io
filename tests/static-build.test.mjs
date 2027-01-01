@@ -387,6 +387,13 @@ function textOf(node) {
   return node.nodeName === "#text" ? node.value : (node.childNodes ?? []).map(textOf).join("");
 }
 
+function assertThreadLink(nodes, url) {
+  const link = nodes.find(node => attr(node, "class") === "comments-action");
+  assert.equal(attr(link, "href"), url);
+  assert.equal(textOf(link).trim(), "GitHub");
+  assert.ok(link.childNodes.every(child => child.nodeName === "#text"));
+}
+
 test("About links to the English Pages guestbook only for verified Discussion exports", () => {
   const nodes = page("about/index.html");
   const hosts = nodes.filter(node => attr(node, "class") === "giscus");
@@ -394,7 +401,7 @@ test("About links to the English Pages guestbook only for verified Discussion ex
   const config = parseYaml(readFileSync("config.yaml", "utf8"));
   assert.equal(hosts.length, 1);
   assert.ok(nodes.some(node => attr(node, "href") === "#comments-title" && textOf(node).includes("Guestbook")));
-  assert.ok(nodes.some(node => attr(node, "href") === manifest.about.discussion_url));
+  assertThreadLink(nodes, manifest.about.discussion_url);
   assert.ok(nodes.some(node => attr(node, "data-discussion-id") === manifest.about.discussion_id));
   assert.ok(nodes.some(node => attr(node, "src") === "/assets/js/giscus.js"));
   assert.equal(attr(hosts[0], "data-term"), String(config.about.discussion_number));
@@ -475,13 +482,13 @@ test("articles link to their original thread without an eager iframe", async () 
       assert.equal(attr(host, "data-category"), "Blog");
       assert.equal(attr(host, "data-mapping"), "number");
       assert.equal(attr(host, "data-term"), String(number));
-      assert.equal(attr(descendants.find((node) => attr(node, "class") === "comments-action"), "href"), url);
+      assertThreadLink(descendants, url);
       assert.match(html, /<noscript>[\s\S]*?<a href="https:\/\/github.com\/[^"]+\/discussions\/\d+"/);
       assert.ok(!descendants.some(({ tagName }) => tagName === "iframe"));
       continue;
     }
     const issueUrl = `https://github.com/${manifest.repository}/issues/${issue}`;
-    assert.equal(attr(descendants.find((node) => attr(node, "class") === "comments-action"), "href"), issueUrl);
+    assertThreadLink(descendants, issueUrl);
     assert.ok(!descendants.some(({ tagName }) => ["iframe", "img", "script"].includes(tagName)), slug);
     const bodies = descendants.filter((node) => attr(node, "class") === "comment-body");
     const expected = issues[issue];
