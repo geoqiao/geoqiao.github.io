@@ -602,8 +602,16 @@ class GeoThemeBrowserTests(unittest.TestCase):
                 oldest.click()
                 expect(rows.first).to_have_id("discussioncomment-1")
                 expect(page.locator("iframe")).to_have_count(0)
-                right = page.locator(".comments-header,.comments-action,.comments-action svg,.composer-pill").evaluate_all(
+                link = page.locator(".comments-action")
+                expect(link).to_have_text("GitHub")
+                expect(link.locator("svg")).to_have_count(0)
+                right = page.locator(".comments-header,.comments-action,.composer-pill").evaluate_all(
                     "els => els.map(el => el.getBoundingClientRect().right)")
+                right.append(link.evaluate("""el => {
+                    const range = document.createRange();
+                    range.selectNodeContents(el);
+                    return range.getBoundingClientRect().right;
+                }"""))
                 self.assertEqual(len(right), 4)
                 self.assertEqual(len(set(right)), 1)
                 self.assertTrue(page.locator(".comments-section :is(button,a):visible").evaluate_all(
