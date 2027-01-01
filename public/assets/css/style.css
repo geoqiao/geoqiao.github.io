@@ -303,7 +303,10 @@ main { min-height: calc(100svh - 220px); }
 .comment-replies .comment-body { font-size: .9375rem; line-height: 1.68; }
 .comment-body > * { margin: 0; }
 .comment-body > * + * { margin-top: .65em; }
-.comment-body a { color: var(--accent); text-decoration: underline; text-underline-offset: .15em; }
+.comment-body a[href] {
+  display: inline-block; min-width: 44px; max-width: 100%; min-height: 44px; padding-block: 9px;
+  color: var(--accent); text-decoration: underline; text-underline-offset: .15em;
+}
 .comment-body blockquote { margin-inline: 0; padding: .25em .8em; border-inline-start: 2px solid var(--line); color: var(--muted); }
 .comment-body :is(ol, ul) { padding-inline-start: 1.5em; }
 .comment-body code { font: .85em var(--mono); background: var(--code-bg); padding: .125em .25em; border-radius: 3px; }

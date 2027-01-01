@@ -450,8 +450,13 @@ main :where(a, code) {
 }
 
 #__next main .markdown a {
+  display: inline-block;
+  min-width: 44px;
+  max-width: 100%;
+  min-height: 44px;
+  padding-block: 9px;
   color: var(--accent-text);
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 #__next main .markdown a:hover {
