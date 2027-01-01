@@ -312,19 +312,35 @@ main { min-height: calc(100svh - 220px); }
 .comment-body code { font: .85em var(--mono); background: var(--code-bg); padding: .125em .25em; border-radius: 3px; }
 .comment-body pre { overflow-x: auto; padding: 10px 12px; border: 1px solid var(--code-border); border-radius: 6px; background: var(--code-bg); font: .85rem/1.6 var(--mono); }
 .comment-body pre code { padding: 0; background: none; font: inherit; }
-.comments-section .composer-pill {
-  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 52px; margin-top: 24px;
-  padding: 4px 6px 4px 18px; border: 1px solid var(--hairline); background: light-dark(#f5f5f7,#161618);
-  font-size: .90625rem; text-align: start; color: var(--muted);
+.comment-composer {
+  display: grid; grid-template-rows: 44px 1fr auto; align-items: center; width: 100%; min-height: 189px;
+  margin-top: 26px; padding: 8px 14px; border: 1px solid var(--hairline); border-radius: 18px;
+  background: light-dark(#f5f5f7, #161618); font: 400 .9375rem/1.65 var(--sans); color: var(--muted);
 }
-.composer-pill span { margin-inline-start: auto; border-radius: 999px; padding-inline: 16px; background: #0071e3; color: white; font: 550 .8125rem/36px var(--sans); }
-.comments-section .composer-pill:hover { border-color: var(--outline); }
+.comment-composer:hover { border-color: var(--outline); text-decoration: none; }
+.composer-tabs {
+  display: grid; grid-template-columns: repeat(2, minmax(48px, 1fr)); justify-self: start;
+  text-align: center; padding: 2px; border: 1px solid var(--hairline); border-radius: 999px;
+  background: var(--track); font: 500 .8125rem/22px var(--sans);
+}
+.composer-tabs span { padding-inline: 10px; border: 1px solid transparent; }
+.composer-tabs span:first-child {
+  background: var(--thumb); border-color: var(--outline); border-radius: 999px;
+  box-shadow: 0 1px 3px #0002; color: var(--ink); font-weight: 600;
+}
+.composer-prompt { align-self: start; padding: 6px 4px; }
+.composer-footer { display: flex; justify-content: end; padding: 11px 0 5px; border-top: 1px solid var(--hairline); }
+.composer-footer span { padding-inline: 18px; border-radius: 999px; background: #0071e3; color: white; font: 550 .84375rem/34px var(--sans); }
 .discussion .giscus-frame { display: block; width: 100%; border: 0; }
-.discussion:not([data-state="ready"]) .giscus { visibility: hidden; height: 0; overflow: hidden; }
-.discussion[data-state] { margin-top: 16px; }
+/* Offscreen cross-origin frames can defer ResizeObserver until scrolled into view.
+   Measure at the column width while inert, without reserving a second list. */
+.discussion:not([data-state="ready"]) .giscus {
+  position: fixed; top: 0; left: 0; width: 100cqi; opacity: 0; pointer-events: none;
+}
+.discussion:is([data-state="ready"], [data-state="error"]) { margin-top: 16px; }
 .discussion-status, .comments-empty { color: var(--muted); font-size: .9375rem; }
 .comments-empty { margin-top: 18px; }
-.comments-empty a, .discussion button { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+.comments-empty a, .discussion button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) {
   .discussion[data-state="ready"] .giscus { animation: reveal-comments .2s ease-out; }
   @keyframes reveal-comments { from { opacity: 0; transform: translateY(5px); } }
@@ -336,12 +352,13 @@ main { min-height: calc(100svh - 220px); }
   .comment-count { font-size: .75rem; }
   .comment-count span { display: none; }
   .comment-controls { gap: 10px; }
+  .comment-composer { margin-top: 20px; padding-inline: 12px; border-radius: 16px; }
   .comment-sort button { padding-inline: 6px; font-size: .75rem; }
   .comment-body, .comment-actions, .comment-replies :is(.comment-body, .comment-actions) { margin-inline-start: 0; }
   .comment-replies { margin-inline-start: 10px; padding-inline-start: 14px; }
 }
 @media (forced-colors: active) {
-  .comment-sort button[aria-pressed=true]::before, .comments-section .composer-pill { border: 2px solid Highlight; }
+  .comment-sort button[aria-pressed=true]::before, .comment-composer { border: 2px solid Highlight; }
 }
 .site-footer { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 24px; border-top: 1px solid var(--line); margin-top: 56px; padding: 28px 0 36px; font-size: .75rem; }
 .footer-identity { display: flex; gap: 16px; flex-wrap: wrap; }

@@ -532,7 +532,8 @@ class GeoThemeBrowserTests(unittest.TestCase):
         page.route("https://giscus.app/widget", lambda route: route.fulfill(content_type="text/html", body="""
             <textarea></textarea><script>
             addEventListener("message", e => document.body.dataset.theme = e.data.giscus.setConfig.theme);
-            parent.postMessage({giscus: {resizeHeight: 500}}, "*");
+            // An offscreen cross-origin iframe may not run ResizeObserver until it is visible.
+            new ResizeObserver(() => parent.postMessage({giscus: {resizeHeight: 500}}, "*")).observe(document.body);
             </script>
         """))
         page.goto(article + suffix)
@@ -546,6 +547,7 @@ class GeoThemeBrowserTests(unittest.TestCase):
             page.get_by_role("link", name="Discuss").press("Enter")
             expect(page.locator("#comments-title")).to_be_in_viewport()
             expect(page.locator(".comments-header a")).to_have_attribute("href", "https://github.com/example/posts/discussions/7")
+            expect(page.locator(".comment-composer")).to_have_attribute("href", "https://github.com/example/posts/discussions/7")
             expect(page.locator("noscript a")).to_have_attribute("href", "https://github.com/example/posts/discussions/7")
             expect(page.locator("iframe")).to_have_count(0)
             self.assertEqual(external, [])
@@ -557,10 +559,13 @@ class GeoThemeBrowserTests(unittest.TestCase):
             panel = self.discussion(page)
             self.assertEqual(requests, [])
             expect(page.locator("iframe")).to_have_count(0)
-            page.evaluate("scrollBy(0, document.querySelector('.comments-section').getBoundingClientRect().top - innerHeight - 200)")
-            page.locator(".composer-pill").scroll_into_view_if_needed()
-            self.assertEqual(requests, [])
-            page.locator(".composer-pill").click()
+            page.evaluate("""() => {
+              document.querySelector('.article-meta a').focus({preventScroll: true});
+              const top = document.querySelector('.comments-section').getBoundingClientRect().top;
+              scrollBy({top: top - innerHeight - 1700, behavior: 'instant'});
+            }""")
+            before = page.evaluate("scrollY")
+            expect(page.locator(".comments-section")).not_to_be_in_viewport()
             widget = page.frame_locator(".giscus-frame")
             expect(widget.locator("textarea")).to_be_attached()
             client = page.locator('script[src="https://giscus.app/client.js"]')
@@ -575,9 +580,12 @@ class GeoThemeBrowserTests(unittest.TestCase):
               dispatchEvent(new MessageEvent("message", {origin: "https://example.org", source, data}));
             }""")
             expect(panel).to_have_attribute("data-state", "loading")
+            expect(panel.locator(".giscus")).to_have_attribute("inert", "")
             widget.locator("body").evaluate('() => parent.postMessage({giscus:{discussion:{id:"D_fixture_7"}}}, "*")')
             expect(panel).to_have_attribute("data-state", "ready")
             expect(page.locator(".comment-static")).to_be_hidden()
+            expect(page.locator(".article-meta a").first).to_be_focused()
+            self.assertEqual(page.evaluate("scrollY"), before)
             widget.locator("textarea").fill("draft")
             page.locator(".theme-toggle").click()
             expect(widget.locator("body")).to_have_attribute("data-theme", "https://geoqiao.me/assets/css/giscus-apple-dark.css")
@@ -601,31 +609,71 @@ class GeoThemeBrowserTests(unittest.TestCase):
                 expect(rows.last.locator(".comment-replies li")).to_have_id("discussioncomment-2")
                 oldest.click()
                 expect(rows.first).to_have_id("discussioncomment-1")
-                expect(page.locator("iframe")).to_have_count(0)
+                expect(page.locator("iframe")).to_have_count(1)
                 link = page.locator(".comments-action")
                 expect(link).to_have_text("GitHub")
                 expect(link.locator("svg")).to_have_count(0)
-                right = page.locator(".comments-header,.comments-action,.composer-pill").evaluate_all(
+                right = page.locator(".comments-header,.comments-action,.comment-composer").evaluate_all(
                     "els => els.map(el => el.getBoundingClientRect().right)")
                 right.append(link.evaluate("""el => {
                     const range = document.createRange();
                     range.selectNodeContents(el);
                     return range.getBoundingClientRect().right;
                 }"""))
+                card = page.locator(".comment-composer")
+                self.assertTrue(176 <= card.bounding_box()["height"] <= 190)
+                self.assertEqual(card.locator(".composer-tabs").bounding_box()["height"], 30)
                 self.assertEqual(len(right), 4)
                 self.assertEqual(len(set(right)), 1)
                 self.assertTrue(page.locator(".comments-section :is(button,a):visible").evaluate_all(
                     "els => els.every(el => el.offsetWidth >= 44 && el.offsetHeight >= 44)"))
 
+    def test_giscus_without_intersection_observer(self):
+        with self.page(reduced_motion="reduce") as page:
+            page.add_init_script("window.IntersectionObserver = undefined")
+            panel = self.discussion(page)
+            widget = page.frame_locator("iframe")
+            expect(widget.locator("textarea")).to_be_attached()
+            widget.locator("body").evaluate('() => parent.postMessage({giscus:{discussion:{id:"D_fixture_7"}}}, "*")')
+            expect(panel).to_have_attribute("data-state", "ready")
+            self.assertEqual(page.evaluate("scrollY"), 0)
+            expect(page.locator("iframe")).not_to_be_focused()
+
+    def test_giscus_intent_during_preload(self):
+        for action in (".comment-composer", ".comment-reply"):
+            with self.subTest(action=action), self.page(reduced_motion="reduce") as page:
+                panel = self.discussion(page, "#comments-title")
+                expect(panel).to_have_attribute("data-state", "loading")
+                page.locator(action).first.click()
+                expect(page.locator(".composer-prompt")).to_have_text("正在加载评论…")
+                expect(panel.locator("iframe")).to_have_count(1)
+                widget = page.frame_locator("iframe")
+                widget.locator("body").evaluate('() => parent.postMessage({giscus:{discussion:{id:"D_fixture_7"}}}, "*")')
+                expect(panel).to_have_attribute("data-state", "ready")
+                expect(page.locator("iframe")).to_be_focused()
+
+    def test_giscus_hash_change_and_cancelled_focus(self):
+        with self.page(reduced_motion="reduce") as page:
+            panel = self.discussion(page)
+            page.evaluate("location.hash = 'comments-deep-link'")
+            expect(panel).to_have_attribute("data-state", "loading")
+            page.locator(".comment-composer").press("Enter")
+            page.locator(".comments-action").focus()
+            widget = page.frame_locator("iframe")
+            widget.locator("body").evaluate('() => parent.postMessage({giscus:{discussion:{id:"D_fixture_7"}}}, "*")')
+            expect(panel).to_have_attribute("data-state", "ready")
+            expect(page.locator(".comments-action")).to_be_focused()
+
     def test_giscus_anchor_timeout_and_retry(self):
         with self.page(reduced_motion="reduce") as page:
             panel = self.discussion(page, "#comments-title")
-            expect(page.locator("iframe")).to_have_count(0)
+            expect(page.locator("iframe")).to_have_count(1)
             page.locator(".comment-reply").first.click()
             expect(panel).to_have_attribute("data-state", "loading")
             expect(page.locator(".comment-list")).to_be_visible()
             expect(panel.locator("button")).to_be_visible(timeout=15000)
             expect(page.locator(".comments-header a")).to_be_visible()
+            expect(page.locator(".composer-prompt")).to_have_text("写评论")
             with page.expect_request("https://giscus.app/widget"):
                 panel.locator("button").click()
             expect(panel.locator("iframe")).to_have_count(1)

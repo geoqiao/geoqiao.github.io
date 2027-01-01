@@ -6,7 +6,7 @@ The site uses [Astro](https://astro.build/) and the [Geo theme](docs/geo.md). [e
 
 本站从 GitHub Discussions 导出 Blog 和 About。主站工作流完成构建和 Cloudflare 离线检查后，仅将 `content/` 的变化提交回 main。Cloudflare Workers Builds 随 main 提交发布主站。请勿手工修改导出文件。
 
-博客与 About 在 HTML 中直接显示公开评论和回复。点击写评论、回复、赞同或表情，或从 GitHub 登录返回时，才加载按编号绑定的 Giscus。About 的英文留言板绑定 Pages 下的 #195，博客仍使用 Blog。旧版 Issue 快照保留用于回退。迁移基线、日期保留和恢复步骤见[迁移说明](docs/discussions.md)。
+博客与 About 在 HTML 中直接显示公开评论和回复。评论区默认显示展开的输入卡。距视口 1800px 时后台加载按编号绑定的 Giscus，评论锚点和登录回跳立即加载。只有主动点击输入卡或回复才会在就绪时聚焦。About 的英文留言板绑定 Pages 下的 #195，博客仍使用 Blog。旧版 Issue 快照保留用于回退。迁移基线、日期保留和恢复步骤见[迁移说明](docs/discussions.md)。
 
 主要源码：
 

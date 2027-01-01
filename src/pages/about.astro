@@ -28,7 +28,7 @@ const jsonLd = {
   ],
 };
 ---
-<Base title={about.title} description={about.description} path="/about/" section="/about/" language="en" locale="en_US" jsonLd={jsonLd}>
+<Base preconnectGiscus={guestbook} title={about.title} description={about.description} path="/about/" section="/about/" language="en" locale="en_US" jsonLd={jsonLd}>
 <article class="about-page">
   <header class="about-header"><div class="page-caption"><p class="eyebrow muted">About</p>{guestbook && <a href="#comments-title">Guestbook ↓</a>}</div><h1>{about.title}</h1></header>
   <div class="post-content about-story" set:html={body} />
