@@ -394,6 +394,22 @@ function assertThreadLink(nodes, url) {
   assert.ok(link.childNodes.every(child => child.nodeName === "#text"));
 }
 
+function assertComposer(nodes, label) {
+  const hints = nodes.filter(node => attr(node, "rel") === "preconnect" && attr(node, "href") === "https://giscus.app");
+  assert.equal(hints.length, 1);
+  assert.equal(attr(hints[0], "crossorigin"), "anonymous");
+  const card = nodes.find(node => attr(node, "class") === "comment-composer");
+  assert.equal(attr(card, "aria-label"), label);
+  assert.equal(attr(card, "hidden"), undefined);
+  assert.equal(attr(card, "href"), attr(nodes.find(node => attr(node, "class") === "comments-action"), "href"));
+}
+
+test("Pages without discussions do not preconnect to Giscus", () => {
+  for (const path of ["index.html", "blog/index.html"]) {
+    assert.ok(!page(path).some(node => attr(node, "href") === "https://giscus.app"));
+  }
+});
+
 test("About links to the English Pages guestbook only for verified Discussion exports", () => {
   const nodes = page("about/index.html");
   const hosts = nodes.filter(node => attr(node, "class") === "giscus");
@@ -402,6 +418,7 @@ test("About links to the English Pages guestbook only for verified Discussion ex
   assert.equal(hosts.length, 1);
   assert.ok(nodes.some(node => attr(node, "href") === "#comments-title" && textOf(node).includes("Guestbook")));
   assertThreadLink(nodes, manifest.about.discussion_url);
+  assertComposer(nodes, "Write a comment");
   assert.ok(nodes.some(node => attr(node, "data-discussion-id") === manifest.about.discussion_id));
   assert.ok(nodes.some(node => attr(node, "src") === "/assets/js/giscus.js"));
   assert.equal(attr(hosts[0], "data-term"), String(config.about.discussion_number));
@@ -483,6 +500,7 @@ test("articles link to their original thread without an eager iframe", async () 
       assert.equal(attr(host, "data-mapping"), "number");
       assert.equal(attr(host, "data-term"), String(number));
       assertThreadLink(descendants, url);
+      assertComposer(nodes, "写评论");
       assert.match(html, /<noscript>[\s\S]*?<a href="https:\/\/github.com\/[^"]+\/discussions\/\d+"/);
       assert.ok(!descendants.some(({ tagName }) => tagName === "iframe"));
       continue;

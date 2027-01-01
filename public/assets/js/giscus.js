@@ -50,9 +50,13 @@
   const count = section.querySelector(".comment-count");
   const link = section.querySelector(".comments-action");
   const thread = link.href;
+  const prompt = preview.querySelector(".composer-prompt");
+  const placeholder = prompt.textContent;
+  let observer;
   let trigger;
+  let matched;
+  let sized;
   let initialTheme;
-  let reveal;
 
   function updateTheme() {
     const target = frame()?.contentWindow;
@@ -66,22 +70,27 @@
 
   function setState(state) {
     clearTimeout(timeout);
-    clearTimeout(reveal);
     const ready = state === "ready";
+    // Hiding the snapshot blurs its controls. Capture explicit intent before that happens.
+    const focus = ready && trigger && document.activeElement === trigger;
+    host.inert = !ready;
     preview.hidden = ready;
     if (sort) sort.hidden = ready;
     if (count) count.hidden = ready;
     panel.dataset.state = state;
-    if (ready && (!trigger || document.activeElement === trigger || document.activeElement === retry ||
-        document.activeElement === document.body)) {
-      // Allow the client to apply the first cross-origin resize before scrolling.
-      reveal = setTimeout(() => {
-        frame().focus({ preventScroll: true });
-        panel.scrollIntoView({ block: trigger?.classList.contains("composer-pill") ? "end" : "start" });
-      }, 250);
-    }
     retry.hidden = state !== "error";
-    status.textContent = messages[state] ?? "";
+    status.textContent = state === "error" ? messages.error : "";
+    if (state !== "loading") {
+      prompt.textContent = placeholder;
+      if (focus) {
+        frame().focus({ preventScroll: true });
+        panel.scrollIntoView({
+          block: trigger.matches(".comment-composer") ? "end" : "start",
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+        });
+      }
+      trigger = null;
+    }
   }
 
   window.addEventListener("message", (event) => {
@@ -90,14 +99,27 @@
     const data = event.data?.giscus;
     if (typeof data?.error === "string") {
       setState("error");
-    } else if (data?.discussion?.id === panel.dataset.discussionId && panel.dataset.state !== "ready") {
-      setState("ready");
-      if (initialTheme !== theme()) updateTheme();
+      return;
+    }
+    if (panel.dataset.state !== "loading") return;
+    // Metadata can arrive before the client has sized the iframe, or vice versa.
+    if (data?.discussion?.id === panel.dataset.discussionId) matched = true;
+    // Ignore the initial spinner, which is shorter than the composer alone.
+    if (data?.resizeHeight >= 180) sized = true;
+    if (matched && sized) {
+      // Let the client's message handler apply its height before swapping the list.
+      requestAnimationFrame(() => {
+        if (panel.dataset.state !== "loading") return;
+        setState("ready");
+        if (initialTheme !== theme()) updateTheme();
+      });
     }
   });
 
   function load() {
-    if (panel.dataset.state === "loading") return;
+    if (panel.dataset.state === "loading" || panel.dataset.state === "ready") return;
+    observer?.disconnect();
+    matched = sized = false;
     setState("loading");
     timeout = setTimeout(() => setState("error"), 12000);
     const iframe = frame();
@@ -126,16 +148,30 @@
   }
   retry.addEventListener("click", load);
 
-  for (const control of preview.querySelectorAll(".comment-actions, .composer-pill")) control.hidden = false;
+  for (const control of preview.querySelectorAll(".comment-actions")) control.hidden = false;
   preview.addEventListener("click", event => {
-    const button = event.target.closest("button");
-    if (!button) return;
-    if (panel.dataset.state === "loading") return;
-    trigger = button;
+    const button = event.target.closest("button, .comment-composer");
+    if (!button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (button.matches(".comment-composer, .comment-reply")) {
+      trigger = button;
+      trigger.focus({ preventScroll: true });
+      prompt.textContent = messages.loading;
+    }
     // The cross-origin widget owns reply selection. Keep a precise GitHub permalink too.
     const entry = button.closest(".comment-entry");
     link.href = entry ? thread + "#" + entry.id : thread;
     load();
   });
-  if (new URLSearchParams(location.search).has("giscus")) load();
+
+  const atComments = () => location.hash.startsWith("#comments");
+  window.addEventListener("hashchange", () => { if (atComments()) load(); });
+  if (atComments() || new URLSearchParams(location.search).has("giscus") || !window.IntersectionObserver) {
+    load();
+  } else {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) load();
+    }, { rootMargin: "1800px 0px" });
+    observer.observe(section);
+  }
 })();

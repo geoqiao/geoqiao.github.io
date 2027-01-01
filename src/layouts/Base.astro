@@ -21,6 +21,7 @@ interface Props {
   section?: string;
   jsonLd?: unknown;
   /** An article's subset of Noto Serif SC (see lib/title-font.ts), as its name under /assets/fonts/title/. */
+  preconnectGiscus?: boolean;
   titleFont?: string;
   shareCard?: { path: string; width: number; height: number; alt: string };
 }
@@ -47,6 +48,7 @@ const currentYear = new Date().getFullYear();
   {webMcpOriginTrial && <meta http-equiv="origin-trial" content={webMcpOriginTrial}>}
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  {Astro.props.preconnectGiscus && <link rel="preconnect" href="https://giscus.app" crossorigin="anonymous">}
   <script is:inline set:html={appearanceScript}></script>
   <!-- Chrome can check the destination's opt-in before external CSS arrives. -->
   <style is:inline>

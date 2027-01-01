@@ -47,11 +47,13 @@ const threadUrl = discussion?.discussionUrl ?? `https://github.com/${site.repo}/
       </ol>
     ) : !discussion && <p class="comments-empty" lang="en">{comments ? "No comments yet." : "See the discussion on GitHub."}</p>}
     {discussion && (
-      <button type="button" class="composer-pill" hidden>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="m1 15 1-4 9.5-9.5q1-1 2 0l1 1q1 1 0 2L5 14zM10 3l3 3"/></svg>
-        {guestbook ? "Leave a message…" : "写下你的想法…"}
-        <span>{guestbook ? "Write" : "写评论"}</span>
-      </button>
+      <a class="comment-composer" href={threadUrl} aria-label={guestbook ? "Write a comment" : "写评论"}>
+        <span class="composer-tabs" aria-hidden="true">
+          <span>{guestbook ? "Write" : "输入"}</span><span>{guestbook ? "Preview" : "预览"}</span>
+        </span>
+        <span class="composer-prompt">{guestbook ? "Write a comment" : "写评论"}</span>
+        <span class="composer-footer" aria-hidden="true"><span>{guestbook ? "Comment" : "评论"}</span></span>
+      </a>
     )}
   </div>
   {discussion && (

@@ -763,6 +763,9 @@ main :where(a, code) {
    ========================================================================== */
 
 #__next main .gsc-comment-box {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: 0;
   margin-top: 26px;
   padding: 8px 14px 8px;
   border: 1px solid var(--hairline);
@@ -782,7 +785,7 @@ main :where(a, code) {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 0 0 4px;
+  padding: 0;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -850,7 +853,7 @@ main :where(a, code) {
   display: block;
   width: 100%;
   min-height: 76px;
-  padding: 6px 4px 2px;
+  padding: 6px 48px 2px 4px;
   border: 0;
   border-bottom: 0;
   border-radius: 0;
@@ -884,13 +887,15 @@ main :where(a, code) {
   align-items: center;
   justify-content: flex-end;
   padding: 0;
-  margin-top: -12px;
+  margin-top: -26px;
+  pointer-events: none;
   border: 0;
   border-radius: 0;
   background: transparent;
 }
 
 #__next main .gsc-comment-box-markdown-hint {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
