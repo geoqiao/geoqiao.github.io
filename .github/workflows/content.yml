@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   discussion:
     types: [created, edited, labeled, unlabeled, category_changed, deleted, transferred]
+  discussion_comment:
+    types: [created, edited, deleted]
   schedule:
     - cron: "24 3 * * *"
   push:
@@ -34,6 +36,8 @@ concurrency:
 
 jobs:
   build:
+    # Comment events run trusted default-branch code for all readers.
+    # The association check only gates changes to the article itself.
     if: github.event_name != 'discussion' || !github.event.discussion.author_association || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.discussion.author_association)
     runs-on: ubuntu-latest
     permissions:
@@ -81,6 +85,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           CONTENT_DIR: ${{ steps.content.outputs.output }}
         run: bun scripts/export-categories.ts
+
+      - name: Export public comments and replies
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CONTENT_DIR: ${{ steps.content.outputs.output }}
+        run: bun scripts/export-comments.ts
 
       - name: Test the Markdown and static site
         env:

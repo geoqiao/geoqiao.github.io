@@ -445,19 +445,32 @@ test("one category row filters the full archive and every original tag has a dir
 });
 
 test("articles link to their original thread without an eager iframe", async () => {
+  const discussions = manifest.export_version === 2
+    ? JSON.parse(readFileSync(join(process.env.CONTENT_DIR ?? "content", "comments.json"), "utf8")).discussions : {};
   const issues = manifest.export_version === 1
     ? JSON.parse(readFileSync("data/issue-comments/index.json", "utf8")).issues : {};
   for (const { issue_number: issue, discussion_number: number, discussion_url: url, slug } of manifest.blog) {
     const file = `blog/${slug}/index.html`;
     const html = readFileSync(join(dist, file), "utf8");
-    assert.doesNotMatch(html, /utteranc\.es|comments\.js/i, slug);
     const nodes = page(file);
+    for (const node of nodes.filter(node => node.tagName === "script")) {
+      assert.doesNotMatch(attr(node, "src") ?? "", /utteranc\.es|comments\.js/i, slug);
+    }
     const section = nodes.find((node) => attr(node, "class") === "comments-section");
     assert.ok(section, slug);
     assert.ok(nodes.some((node) => attr(node, "href") === "#comments-title"), slug);
     const descendants = [...elements(section)];
     if (manifest.export_version === 2) {
       const host = descendants.find((node) => attr(node, "class") === "giscus");
+      const rows = discussions[attr(descendants.find(node => attr(node, "class") === "discussion"), "data-discussion-id")];
+      assert.ok(Array.isArray(rows), slug);
+      const messages = rows.flatMap(row => [row, ...row.replies]);
+      const bodies = descendants.filter(node => attr(node, "class") === "comment-body");
+      assert.equal(bodies.length, messages.length, slug);
+      for (const [index, message] of messages.entries()) {
+        assert.equal(textOf(bodies[index]), textOf(parse(await renderComment(message.body))), slug);
+        assert.ok(descendants.some(node => attr(node, "href") === url + "#discussioncomment-" + message.id));
+      }
       assert.equal(attr(host, "data-lang"), "zh-CN");
       assert.equal(attr(host, "data-category"), "Blog");
       assert.equal(attr(host, "data-mapping"), "number");

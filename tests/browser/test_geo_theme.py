@@ -558,11 +558,14 @@ class GeoThemeBrowserTests(unittest.TestCase):
             self.assertEqual(requests, [])
             expect(page.locator("iframe")).to_have_count(0)
             page.evaluate("scrollBy(0, document.querySelector('.comments-section').getBoundingClientRect().top - innerHeight - 200)")
+            page.locator(".composer-pill").scroll_into_view_if_needed()
+            self.assertEqual(requests, [])
+            page.locator(".composer-pill").click()
             widget = page.frame_locator(".giscus-frame")
             expect(widget.locator("textarea")).to_be_attached()
             client = page.locator('script[src="https://giscus.app/client.js"]')
             for key, value in {"mapping": "number", "term": "7", "reactions-enabled": "1", "emit-metadata": "1",
-                               "lang": "zh-CN", "theme": "https://geoqiao.me/assets/css/giscus-light.css"}.items():
+                               "lang": "zh-CN", "theme": "https://geoqiao.me/assets/css/giscus-apple-light.css"}.items():
                 expect(client).to_have_attribute("data-" + key, value)
             self.assertIsNone(page.locator("iframe").get_attribute("loading"))
             page.evaluate("""() => {
@@ -574,19 +577,45 @@ class GeoThemeBrowserTests(unittest.TestCase):
             expect(panel).to_have_attribute("data-state", "loading")
             widget.locator("body").evaluate('() => parent.postMessage({giscus:{discussion:{id:"D_fixture_7"}}}, "*")')
             expect(panel).to_have_attribute("data-state", "ready")
+            expect(page.locator(".comment-static")).to_be_hidden()
             widget.locator("textarea").fill("draft")
             page.locator(".theme-toggle").click()
-            expect(widget.locator("body")).to_have_attribute("data-theme", "https://geoqiao.me/assets/css/giscus-dark.css")
+            expect(widget.locator("body")).to_have_attribute("data-theme", "https://geoqiao.me/assets/css/giscus-apple-dark.css")
             expect(widget.locator("textarea")).to_have_value("draft")
             self.assertEqual(requests.count("https://giscus.app/client.js"), 1)
             widget.locator("body").evaluate('() => parent.postMessage({giscus:{error:"unavailable"}}, "*")')
             expect(panel.locator("button")).to_be_visible()
+            expect(page.locator(".comment-static")).to_be_visible()
+
+    def test_native_sort_and_alignment(self):
+        for width, height in ((390, 844), (1440, 900)):
+            with self.subTest(width=width), self.page() as page:
+                page.set_viewport_size({"width": width, "height": height})
+                self.discussion(page)
+                oldest, newest = page.locator(".comment-sort button").all()
+                oldest.press("ArrowRight")
+                expect(newest).to_be_focused()
+                expect(newest).to_have_attribute("aria-pressed", "true")
+                rows = page.locator(".comment-list > li")
+                expect(rows.first).to_have_id("discussioncomment-3")
+                expect(rows.last.locator(".comment-replies li")).to_have_id("discussioncomment-2")
+                oldest.click()
+                expect(rows.first).to_have_id("discussioncomment-1")
+                expect(page.locator("iframe")).to_have_count(0)
+                right = page.locator(".comments-header,.comments-action,.comments-action svg,.composer-pill").evaluate_all(
+                    "els => els.map(el => el.getBoundingClientRect().right)")
+                self.assertEqual(len(right), 4)
+                self.assertEqual(len(set(right)), 1)
+                self.assertTrue(page.locator(".comments-section :is(button,a):visible").evaluate_all(
+                    "els => els.every(el => el.offsetWidth >= 44 && el.offsetHeight >= 44)"))
 
     def test_giscus_anchor_timeout_and_retry(self):
         with self.page(reduced_motion="reduce") as page:
             panel = self.discussion(page, "#comments-title")
+            expect(page.locator("iframe")).to_have_count(0)
+            page.locator(".comment-reply").first.click()
             expect(panel).to_have_attribute("data-state", "loading")
-            self.assertGreaterEqual(panel.bounding_box()["height"], 260)
+            expect(page.locator(".comment-list")).to_be_visible()
             expect(panel.locator("button")).to_be_visible(timeout=15000)
             expect(page.locator(".comments-header a")).to_be_visible()
             with page.expect_request("https://giscus.app/widget"):

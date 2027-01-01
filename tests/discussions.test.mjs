@@ -92,11 +92,12 @@ test("Giscus foregrounds meet AA on both Geo surfaces", () => {
     return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
   }
   for (const theme of ["light", "dark"]) {
-    const css = readFileSync(`public/assets/css/giscus-${theme}.css`, "utf8");
+    const css = readFileSync(`public/assets/css/giscus-apple-${theme}.css`, "utf8");
+    assert.doesNotMatch(css, /@import/);
     const colors = Object.fromEntries([...css.matchAll(/--([a-z-]+): #([a-f0-9]{6});/g)]
       .map(([, key, hex]) => [key, luminance(hex)]));
-    for (const background of ["canvas", "paper", "accent"]) {
-      for (const foreground of background === "accent" ? ["on-accent"] : ["ink", "muted", "accent", "danger"]) {
+    for (const background of ["canvas", "surface", "accent"]) {
+      for (const foreground of background === "accent" ? ["color-btn-primary-text"] : ["ink", "body-ink", "muted", "accent-text", "danger"]) {
         const [low, high] = [colors[background], colors[foreground]].sort((a, b) => a - b);
         assert.ok((high + 0.05) / (low + 0.05) >= 4.5, `${theme} ${foreground} on ${background}`);
       }

@@ -6,7 +6,7 @@ The site uses [Astro](https://astro.build/) and the [Geo theme](docs/geo.md). [e
 
 本站从 GitHub Discussions 导出 Blog 和 About。主站工作流完成构建和 Cloudflare 离线检查后，仅将 `content/` 的变化提交回 main。Cloudflare Workers Builds 随 main 提交发布主站。请勿手工修改导出文件。
 
-博客与 About 通过 Giscus 按讨论编号加载评论。About 的英文留言板绑定 Pages 下的 #195，博客仍使用 Blog。读者评论和表情不触发构建。旧版 Issue 快照保留用于回退。迁移基线、日期保留和恢复步骤见[迁移说明](docs/discussions.md)。
+博客与 About 在 HTML 中直接显示公开评论和回复。点击写评论、回复、赞同或表情，或从 GitHub 登录返回时，才加载按编号绑定的 Giscus。About 的英文留言板绑定 Pages 下的 #195，博客仍使用 Blog。旧版 Issue 快照保留用于回退。迁移基线、日期保留和恢复步骤见[迁移说明](docs/discussions.md)。
 
 主要源码：
 
@@ -45,7 +45,9 @@ Blog 大类用一个独立标签 `cat:ai`、`cat:code-data`、`cat:tools` 或 `c
 
 ## 内容变更与撤稿
 
-工作流监听[讨论事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#discussion)，包括创建、编辑、标签变更、分类变更、删除和转移。每天另做一次全量核对。
+工作流监听[讨论事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#discussion)，包括创建、编辑、标签变更、分类变更、删除和转移。同仓[评论事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#discussion_comment)覆盖所有访客的新增、编辑和删除。每天另做一次全量核对，表情和投票数随下次导出刷新。
+
+`bun scripts/export-comments.ts` 使用 Actions 内置的 `GITHUB_TOKEN` 按已发布清单分页读取评论和回复，忽略已折叠内容，保存到 `content/comments.json`。头像只从 GitHub 读取，评论 Markdown 构建时按白名单清洗。工作流仅在 main 校验通过后写回。新评论在 Giscus 中即时可见，静态页面等 Cloudflare 发布成功后更新。编辑和删除会更新当前快照，Git 历史里的旧版本仍会保留。
 
 移除 `published` 才是常规撤稿操作，仅关闭讨论不会撤稿。撤稿、删除或转移时，一并处理 `src/site.config.ts` 的 `featuredPosts`、指向该文的正文内链和 `redirects` 里指向它的行；指向已不存在页面的站内链接会让构建失败，失效的精选文章和旧地址只给出警告并被略过。只有构建、校验和部署全部成功后，线上内容才更新；不要删除校验来绕过失败。
 

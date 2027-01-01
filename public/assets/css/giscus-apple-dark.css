@@ -1,0 +1,1044 @@
+:root {
+  color-scheme: dark;
+  --canvas: #09090b;
+  --surface: #161618;
+  --surface-elevated: #242428;
+  --ink: #f5f5f7;
+  --body-ink: #e5e5ea;
+  --muted: #98989f;
+  --hairline: rgba(245, 245, 247, 0.10);
+  --thread-line: rgba(245, 245, 247, 0.16);
+  --accent: #0071e3;
+  --accent-hover: #1482f0;
+  --accent-text: #5cb0ff;
+  --accent-soft: rgba(41, 151, 255, 0.16);
+  --focus-ring: #5cb0ff;
+  --focus-halo: rgba(41, 151, 255, 0.24);
+  --seg-track: #1c1c1f;
+  --seg-hairline: rgba(245, 245, 247, 0.12);
+  --seg-selected: #303036;
+  --seg-outline: #8e8e93;
+  --seg-shadow: 0 1px 3px rgba(0, 0, 0, 0.40);
+  --pill-bg: rgba(245, 245, 247, 0.07);
+  --pill-hover: rgba(245, 245, 247, 0.13);
+  --pill-border: rgba(245, 245, 247, 0.20);
+  --danger: #ff7b86;
+}
+
+/* ==========================================================================
+   geoqiao.me · Apple theme for giscus (Base)
+   Zero-box editorial stream · Unified composer card · 44x44px hit targets
+   ========================================================================== */
+
+main {
+  /* Map Primer / giscus tokens cleanly to Apple HIG neutral palette */
+  --color-fg-default: var(--ink);
+  --color-fg-muted: var(--muted);
+  --color-fg-subtle: var(--muted);
+  --color-canvas-default: var(--canvas);
+  --color-canvas-overlay: var(--surface-elevated);
+  --color-canvas-inset: transparent;
+  --color-canvas-subtle: var(--surface);
+  --color-border-default: var(--hairline);
+  --color-border-muted: var(--hairline);
+  --color-neutral-muted: var(--surface);
+  --color-accent-fg: var(--accent-text);
+  --color-accent-emphasis: var(--accent);
+  --color-accent-muted: var(--accent);
+  --color-accent-subtle: var(--accent-soft);
+
+  --color-btn-text: var(--ink);
+  --color-btn-bg: var(--surface);
+  --color-btn-border: var(--hairline);
+  --color-btn-hover-bg: var(--pill-hover);
+  --color-btn-hover-border: var(--seg-outline);
+  --color-btn-active-bg: var(--surface);
+  --color-btn-active-border: var(--accent);
+  --color-btn-selected-bg: var(--surface);
+
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: var(--accent);
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-bg: var(--accent-hover);
+  --color-btn-primary-hover-border: transparent;
+  --color-btn-primary-selected-bg: var(--accent);
+  --color-btn-primary-disabled-text: var(--muted);
+  --color-btn-primary-disabled-bg: var(--surface);
+  --color-btn-primary-disabled-border: var(--hairline);
+
+  --color-action-list-item-default-hover-bg: var(--pill-hover);
+  --color-segmented-control-bg: var(--seg-track);
+  --color-segmented-control-button-bg: var(--seg-selected);
+  --color-segmented-control-button-selected-border: var(--seg-outline);
+  --color-social-reaction-bg-hover: var(--pill-hover);
+  --color-social-reaction-bg-reacted-hover: var(--accent-soft);
+
+  --color-success-fg: var(--accent-text);
+  --color-attention-fg: var(--ink);
+  --color-attention-muted: var(--hairline);
+  --color-attention-subtle: var(--surface);
+  --color-danger-fg: var(--danger);
+  --color-danger-muted: var(--hairline);
+  --color-danger-subtle: var(--surface);
+
+  --color-prettylights-syntax-comment: var(--muted);
+  --color-prettylights-syntax-constant: var(--accent-text);
+  --color-prettylights-syntax-keyword: var(--accent-text);
+  --color-prettylights-syntax-string: var(--ink);
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+
+main :where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+/* Base layout rhythm: calm, generous breathing room without double gaps */
+#__next main .gsc-main {
+  gap: 0;
+}
+
+#__next main .gsc-comments {
+  gap: 0;
+}
+
+/* Accessible focus ring (WCAG 2.4.7 / 1.4.11) */
+#__next main :focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   1. Top Reactions Strip (Quiet, compact, non-competing)
+   ========================================================================== */
+
+#__next main .gsc-reactions {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 0 0 2px;
+}
+
+#__next main .gsc-reactions > div {
+  flex: none;
+  margin-top: 0;
+  gap: 4px;
+}
+
+#__next main .gsc-reactions-count {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 450;
+  color: var(--muted);
+  text-align: start;
+}
+
+#__next main .gsc-reactions-count a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+#__next main .gsc-reactions-count a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ==========================================================================
+   2. Discussion Header (Meta de-noising + Apple Segmented Control)
+   ========================================================================== */
+
+#__next main .gsc-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+#__next main .gsc-left-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 0;
+  margin: 0;
+  min-inline-size: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+  white-space: normal;
+}
+
+#__next main .gsc-left-header .gsc-comments-count,
+#__next main .gsc-left-header .gsc-comments-count-separator,
+#__next main .gsc-left-header .gsc-replies-count {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+#__next main .gsc-left-header .gsc-comments-count a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#__next main .gsc-left-header .gsc-comments-count a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+#__next main .gsc-left-header .gsc-comments-count-separator,
+#__next main .gsc-left-header .gsc-replies-count {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+#__next main .gsc-left-header em {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.75rem;
+  font-style: normal;
+  color: var(--muted);
+}
+
+#__next main .gsc-left-header em a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: 2px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+#__next main .gsc-left-header em a:hover {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+#__next main .gsc-header > .gsc-right-header {
+  align-self: center;
+  justify-self: end;
+}
+
+/* ==========================================================================
+   3. Apple HIG Segmented Controls (Sort + Write/Preview)
+   Visual 30px capsule track + 24px thumb; real hit box >= 44x44px everywhere
+   ========================================================================== */
+
+#__next main .gsc-right-header.BtnGroup,
+#__next main .gsc-comment-box-tabs > div:first-child {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(48px, 1fr));
+  gap: 0;
+  min-block-size: 44px;
+  inline-size: max-content;
+  margin: 0;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  list-style: none;
+  box-shadow: none;
+}
+
+#__next main .gsc-right-header.BtnGroup::before,
+#__next main .gsc-comment-box-tabs > div:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-start: calc(50% - 15px);
+  block-size: 30px;
+  box-sizing: border-box;
+  border: 1px solid var(--seg-hairline);
+  border-radius: 999px;
+  background: var(--seg-track);
+  pointer-events: none;
+}
+
+#__next main .gsc-right-header.BtnGroup > .BtnGroup-item {
+  display: block;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#__next main .gsc-right-header.BtnGroup > .BtnGroup-item > .btn,
+#__next main .gsc-comment-box-tabs > div:first-child > button {
+  appearance: none;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  min-inline-size: 48px;
+  min-block-size: 44px;
+  margin: 0;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+#__next main .gsc-right-header.BtnGroup > .BtnGroup-item > .btn:hover,
+#__next main .gsc-comment-box-tabs > div:first-child > button:hover {
+  color: var(--ink);
+}
+
+#__next main .gsc-right-header.BtnGroup > .BtnGroup-item[aria-current="true"] > .btn,
+#__next main .gsc-comment-box-tabs > div:first-child > .color-bg-canvas {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+#__next main .gsc-right-header.BtnGroup > .BtnGroup-item[aria-current="true"] > .btn::before,
+#__next main .gsc-comment-box-tabs > div:first-child > .color-bg-canvas::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-start: calc(50% - 12px);
+  block-size: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--seg-outline);
+  border-radius: 999px;
+  background: var(--seg-selected);
+  box-shadow: var(--seg-shadow);
+  pointer-events: none;
+}
+
+#__next main .gsc-right-header.BtnGroup > .BtnGroup-item > .btn:focus-visible,
+#__next main .gsc-comment-box-tabs > div:first-child > button:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -4px;
+}
+
+/* ==========================================================================
+   4. Comment Stream — Complete De-boxing (Pure Apple Editorial Flow)
+   ========================================================================== */
+
+#__next main .gsc-timeline {
+  gap: 0;
+  margin-top: 22px;
+}
+
+#__next main .gsc-comment {
+  border-radius: 0;
+  background: transparent;
+}
+
+#__next main .gsc-comment + .gsc-comment {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Strip outer GitHub Discussions box completely */
+#__next main .gsc-comment > div {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#__next main .gsc-comment-header {
+  padding: 0;
+  margin-bottom: 2px;
+  min-height: 36px;
+}
+
+#__next main .gsc-comment-author {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#__next main .gsc-comment-author-avatar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+#__next main .gsc-comment-author-avatar img {
+  width: 32px;
+  height: 32px;
+  margin-inline-end: 10px;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+#__next main .gsc-comment-author-avatar .link-primary {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+#__next main .gsc-comment-author > a.link-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+#__next main .gsc-comment-author > a.link-secondary:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Body text aligned cleanly to the author text column on desktop */
+#__next main .gsc-comment-content {
+  padding: 0 0 0 42px;
+  border-radius: 0;
+  font-size: 0.9375rem;
+  line-height: 1.72;
+  color: var(--body-ink);
+}
+
+#__next main .markdown p {
+  margin-top: 0;
+  text-wrap: pretty;
+}
+
+#__next main .markdown p:last-child {
+  margin-bottom: 0;
+}
+
+#__next main .markdown a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+#__next main .markdown a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+#__next main .markdown blockquote {
+  margin: 10px 0;
+  padding: 2px 0 2px 14px;
+  border-inline-start: 2px solid var(--thread-line);
+  color: var(--muted);
+}
+
+/* Comment Footer & Micro-Interaction Pills (44x44px hit box, 28px visual capsule) */
+#__next main .gsc-comment-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 0;
+  padding: 0 0 0 42px;
+}
+
+#__next main .gsc-comment-reactions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+}
+
+#__next main .gsc-upvote-button,
+#__next main .gsc-direct-reaction-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+#__next main .gsc-upvote-button::before,
+#__next main .gsc-direct-reaction-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-start: calc(50% - 14px);
+  block-size: 28px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--pill-bg);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+#__next main .gsc-upvote-button:enabled:hover::before,
+#__next main .gsc-direct-reaction-button:enabled:hover::before {
+  background: var(--pill-hover);
+  border-color: var(--pill-border);
+}
+
+#__next main .gsc-social-reaction-summary-item.has-reacted::before {
+  background: var(--accent-soft);
+  border-color: var(--accent-text);
+}
+
+#__next main .gsc-social-reaction-summary-item.has-reacted {
+  color: var(--accent-text);
+}
+
+#__next main .gsc-reactions-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#__next main .gsc-reactions-button::before {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: calc(50% - 14px);
+  inset-block-start: calc(50% - 14px);
+  inline-size: 28px;
+  block-size: 28px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--pill-bg);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+#__next main .gsc-reactions-button:hover {
+  color: var(--ink);
+}
+
+#__next main .gsc-reactions-button:hover::before {
+  background: var(--pill-hover);
+  border-color: var(--pill-border);
+}
+
+#__next main .gsc-reactions-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+#__next main .gsc-comment-replies-count {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reaction popover: Apple floating sheet */
+#__next main .gsc-reactions-popover {
+  width: min(216px, 82vw);
+  border-radius: 14px;
+  border: 1px solid var(--hairline);
+  background: var(--surface-elevated);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14);
+}
+
+#__next main .gsc-reactions-popover a,
+#__next main .gsc-reactions-popover button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#__next main .gsc-reactions-popover > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* ==========================================================================
+   5. Nested Replies — Soft Rounded Thread Guide, Zero Hard Box Cuts
+   ========================================================================== */
+
+#__next main .gsc-replies {
+  margin: 6px 0 0 42px;
+  padding: 2px 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#__next main .gsc-reply {
+  position: relative;
+  padding: 6px 0 2px 18px;
+}
+
+#__next main .gsc-reply > .gsc-tl-line,
+#__next main .gsc-reply:first-child > .gsc-tl-line {
+  inset-inline-start: 0;
+  top: 8px;
+  bottom: 8px;
+  height: auto;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--thread-line);
+}
+
+#__next main .gsc-reply-author-avatar {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  padding-top: 2px;
+}
+
+#__next main .gsc-reply-author-avatar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#__next main .gsc-reply-author-avatar img {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+
+#__next main .gsc-reply-header {
+  margin: 0 0 2px;
+  padding: 0;
+  min-height: 44px;
+  min-width: 44px;
+  align-items: center;
+}
+
+#__next main .gsc-reply-author {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#__next main .gsc-reply-author > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+#__next main .gsc-reply-author > a.link-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 0.78125rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+#__next main .gsc-reply-author > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Keep refined Owner capsule visible on both desktop and mobile */
+#__next main .gsc-reply-author > div:has(.color-box-border-info) {
+  display: inline-flex;
+  align-items: center;
+}
+
+#__next main .color-box-border-info {
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  padding: 2px 8px;
+  letter-spacing: 0.01em;
+}
+
+#__next main .gsc-reply-content {
+  padding: 4px 0 0;
+  font-size: 0.90625rem;
+  line-height: 1.68;
+  color: var(--body-ink);
+}
+
+#__next main .gsc-reply-footer {
+  margin: -4px 0 0;
+}
+
+#__next main .gsc-reply-reactions {
+  margin: 0 0 0 -8px;
+  gap: 2px;
+}
+
+/* Slim, light reply trigger when signed in */
+#__next main .gsc-reply-box {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 0 2px 18px;
+}
+
+#__next main .gsc-reply-box button,
+#__next main .gsc-reply-box .form-control {
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 0 16px;
+  font-size: 0.84375rem;
+}
+
+/* ==========================================================================
+   6. Bottom Composer — Unified Apple Notes / iMessage Card (Zero Inner Boxes)
+   ========================================================================== */
+
+#__next main .gsc-comment-box {
+  margin-top: 26px;
+  padding: 8px 14px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 18px;
+  background: var(--surface);
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+#__next main .gsc-comment-box:focus-within {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3.5px var(--focus-halo);
+}
+
+#__next main .gsc-comment-box-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#__next main .gsc-comment-box-md-toolbar {
+  margin: 0;
+}
+
+#__next main .gsc-toolbar-item {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+#__next main .gsc-toolbar-item::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-start: calc(50% - 15px);
+  inset-block-start: calc(50% - 15px);
+  inline-size: 30px;
+  block-size: 30px;
+  border-radius: 999px;
+  background: transparent;
+  transition: background-color 140ms ease;
+}
+
+#__next main .gsc-toolbar-item:hover {
+  color: var(--ink);
+}
+
+#__next main .gsc-toolbar-item:hover::before {
+  background: var(--pill-hover);
+}
+
+#__next main .gsc-comment-box-main {
+  margin: 0;
+}
+
+#__next main .gsc-comment-box-write {
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+}
+
+#__next main .gsc-comment-box-write:focus-within {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Eliminate dashed divider and double borders inside textarea */
+#__next main .gsc-comment-box-textarea {
+  display: block;
+  width: 100%;
+  min-height: 76px;
+  padding: 6px 4px 2px;
+  border: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  resize: vertical;
+}
+
+#__next main .gsc-comment-box-textarea:disabled {
+  min-height: 54px;
+  resize: none;
+}
+
+#__next main .gsc-comment-box-textarea:focus {
+  outline: none;
+  border: 0;
+  box-shadow: none;
+}
+
+#__next main .gsc-comment-box-textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+#__next main .gsc-comment-box-textarea-extras {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  margin-top: -12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+#__next main .gsc-comment-box-markdown-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+#__next main .gsc-comment-box-markdown-hint:hover {
+  color: var(--ink);
+}
+
+#__next main .gsc-comment-box-preview {
+  min-height: 76px;
+  padding: 8px 4px 12px;
+  border-bottom: 0;
+  color: var(--body-ink);
+}
+
+#__next main .gsc-comment-box-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 6px 0 0;
+  border-top: 1px solid var(--hairline);
+}
+
+#__next main .gsc-comment-box-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+/* Apple System Blue capsule CTA with 44px touch target & 34px visual pill */
+#__next main .gsc-comment-box-buttons .btn-primary {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.84375rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#__next main .gsc-comment-box-buttons .btn-primary::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-start: calc(50% - 17px);
+  block-size: 34px;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: background-color 140ms ease;
+}
+
+#__next main .gsc-comment-box-buttons .btn-primary:hover::before {
+  background: var(--accent-hover);
+}
+
+#__next main .gsc-comment-box-buttons .btn-primary svg {
+  margin: 0;
+  width: 15px;
+  height: 15px;
+}
+
+/* ==========================================================================
+   7. Responsive Mobile Polish (390px and below · 0 horizontal overflow)
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  #__next main .gsc-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    padding-bottom: 10px;
+  }
+
+  #__next main .gsc-header > .gsc-right-header {
+    align-self: start;
+  }
+
+  #__next main .gsc-left-header em {
+    margin-top: -6px;
+  }
+
+  #__next main .gsc-comment-content,
+  #__next main .gsc-comment-footer {
+    padding-inline-start: 0;
+  }
+
+  #__next main .gsc-comment-content {
+    padding-top: 2px;
+  }
+
+  #__next main .gsc-replies {
+    margin-inline-start: 10px;
+  }
+
+  #__next main .gsc-reply {
+    padding-inline-start: 14px;
+  }
+
+  #__next main .gsc-comment-box {
+    margin-top: 20px;
+    padding: 8px 12px;
+    border-radius: 16px;
+  }
+}
+
+/* ==========================================================================
+   8. Forced Colors & Reduced Motion Accessibility
+   ========================================================================== */
+
+@media (forced-colors: active) {
+  #__next main .gsc-right-header.BtnGroup::before,
+  #__next main .gsc-comment-box-tabs > div:first-child::before,
+  #__next main .gsc-comment-box,
+  #__next main .gsc-upvote-button::before,
+  #__next main .gsc-reactions-button::before,
+  #__next main .gsc-comment-box-buttons .btn-primary::before {
+    border: 1px solid ButtonText;
+  }
+
+  #__next main .gsc-right-header.BtnGroup > .BtnGroup-item[aria-current="true"] > .btn::before,
+  #__next main .gsc-comment-box-tabs > div:first-child > .color-bg-canvas::before {
+    border: 2px solid Highlight;
+  }
+
+  #__next main :focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #__next main *,
+  #__next main *::before,
+  #__next main *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

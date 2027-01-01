@@ -1,0 +1,48 @@
+---
+import { commentAvatar, renderComment, type Comment } from "../lib/comments";
+import { site } from "../lib/config";
+
+interface Props {
+  entry: Comment;
+  threadUrl: string;
+  interactive: boolean;
+  guestbook: boolean;
+}
+
+const { entry, threadUrl, interactive, guestbook } = Astro.props;
+const isAuthor = entry.author.toLowerCase() === site.repo.split("/")[0].toLowerCase() || entry.authorAssociation === "OWNER";
+const avatar = commentAvatar(entry.avatarUrl, interactive);
+const anchor = (interactive ? "discussioncomment-" : "issuecomment-") + entry.id;
+const html = await renderComment(entry.body);
+---
+<li class="comment-entry" id={anchor}>
+  <div class="comment-meta">
+    <span class="comment-avatar" aria-hidden="true">
+      {entry.author.slice(0, 1).toUpperCase()}
+      {avatar && <span class="comment-avatar-image" style={`background-image: url("${avatar}")`}></span>}
+    </span>
+    <b dir="auto">{entry.author}</b>
+    {isAuthor && <span class="comment-author-label">{guestbook ? "Author" : "作者"}</span>}
+    <a class="comment-date" href={`${threadUrl}#${anchor}`}><time datetime={entry.createdAt}>{entry.createdAt.slice(0, 10)}</time></a>
+  </div>
+  <div class="comment-body" dir="auto" set:html={html} />
+  {interactive && (
+    <div class="comment-actions" hidden>
+      {entry.upvotes !== undefined && (
+        <button type="button" class="comment-votes" aria-label={guestbook ? `Upvote (${entry.upvotes})` : `赞同（${entry.upvotes}）`}>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14V2m-5 5 5-5 5 5"/></svg>
+          {entry.upvotes}
+        </button>
+      )}
+      <button type="button" aria-label={guestbook ? "React" : "添加回应"}>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 9.5q3 4 6 0M5.5 6h.2m4.6 0h.2"/></svg>
+      </button>
+      <button type="button" class="comment-reply" aria-label={guestbook ? `Reply to ${entry.author}` : `回复 ${entry.author}`}>{guestbook ? "Reply" : "回复"}</button>
+    </div>
+  )}
+  {!!entry.replies?.length && (
+    <ol class="comment-replies" role="list">
+      {entry.replies.map(reply => <Astro.self entry={reply} {threadUrl} {interactive} {guestbook} />)}
+    </ol>
+  )}
+</li>

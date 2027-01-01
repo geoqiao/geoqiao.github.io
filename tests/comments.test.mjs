@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { discussionAvatar, exportComments } from "../scripts/export-comments.ts";
 import { renderComment } from "../src/lib/comments.ts";
 import { syncIssueComments } from "../scripts/sync-issue-comments.mjs";
 
@@ -153,4 +154,60 @@ test("avatar fetches omit credentials and upstream failure preserves the last su
   const { issues, avatars } = JSON.parse(await f.read());
   assert.equal(issues[18][0].id, 2);
   assert.deepEqual(avatars, {});
+});
+
+test("avatars are restricted to GitHub user images over HTTPS", () => {
+  const image = "https://avatars.githubusercontent.com/u/456?v=4";
+  assert.equal(discussionAvatar(image), image);
+  for (const bad of [null, "javascript:alert(1)", "data:image/svg+xml,evil", "http://avatars.githubusercontent.com/u/1",
+    "https://avatars.githubusercontent.com.example.org/u/1", "https://foo@avatars.githubusercontent.com/u/1",
+    "https://avatars.githubusercontent.com/evil"]) assert.equal(discussionAvatar(bad), null);
+});
+
+test("published threads and replies paginate independently and replace stale content only on success", async t => {
+  const dir = await mkdtemp(join(tmpdir(), "geo-discussions-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const entry = { discussion_id: "D_1", discussion_number: 1, category: "Blog" };
+  const about = { discussion_id: "D_2", discussion_number: 2, category: "Pages" };
+  await writeFile(join(dir, "manifest.json"), JSON.stringify({ repository: repo, blog: [entry], about }));
+  const file = join(dir, "comments.json");
+  const page = (nodes, endCursor = null) => ({ nodes, pageInfo: { endCursor, hasNextPage: !!endCursor } });
+  const message = databaseId => ({
+    id: "C_" + databaseId, databaseId, body: "public", isMinimized: false, author: null,
+    createdAt: "2026-01-01T00:00:00Z", replies: page([]), upvoteCount: 0,
+  });
+  const node = { id: "D_1", number: 1, repository: { nameWithOwner: repo, isPrivate: false }, category: { name: "Blog" },
+    comments: page([{ ...message(3), replies: page([message(4)], "replies") }], "top") };
+  const guest = { ...node, id: "D_2", number: 2, category: { name: "Pages" }, comments: page([]) };
+  const query = async (_, vars) => {
+    if (vars.ids) {
+      assert.deepEqual(vars.ids, ["D_1", "D_2"]);
+      return { nodes: [node, guest] };
+    }
+    if (vars.id === "D_1") {
+      assert.equal(vars.after, "top");
+      return { node: { comments: page([message(1), { ...message(2), isMinimized: true }]) } };
+    }
+    assert.deepEqual(vars, { id: "C_3", after: "replies" });
+    return { node: { replies: page([message(5), { ...message(6), isMinimized: true }]) } };
+  };
+  await exportComments(dir, query);
+  const before = await readFile(file, "utf8");
+  const { D_1: rows, D_2: book } = JSON.parse(before).discussions;
+  assert.deepEqual(book, []);
+  assert.deepEqual(rows.map(r => r.id), [1, 3]);
+  assert.equal(rows[0].author, "ghost");
+  assert.deepEqual(rows[1].replies.map(r => r.id), [4, 5]);
+  await assert.rejects(exportComments(dir, (q, vars) => {
+    if (vars.after === "replies") throw new Error("network");
+    return query(q, vars);
+  }), /network/);
+  guest.number = 22;
+  await assert.rejects(exportComments(dir, query), /Mismatched/);
+  assert.equal(await readFile(file, "utf8"), before);
+  guest.number = 2;
+  node.comments = page([{ ...message(1), body: "edited" }]);
+  await exportComments(dir, query);
+  const refreshed = JSON.parse(await readFile(file, "utf8"));
+  assert.deepEqual(refreshed.discussions.D_1.map(r => r.body), ["edited"]);
 });

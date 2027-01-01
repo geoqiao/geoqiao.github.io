@@ -1,5 +1,6 @@
 ---
-import { commentAvatar, issueComments, renderComment } from "../lib/comments";
+import Comment from "./Comment.astro";
+import { discussionComments, issueComments } from "../lib/comments";
 import { site } from "../lib/config";
 import type { About } from "../lib/content";
 
@@ -14,59 +15,59 @@ const categoryId = guestbook ? site.comments.pagesCategoryId : site.comments.cat
 if (discussion && (!site.comments.repoId || !categoryId)) {
   throw new Error("Set the Giscus repository and matching category IDs before enabling comments.");
 }
-const comments = post.issueNumber !== undefined ? issueComments(post.issueNumber) : undefined;
+const comments = post.issueNumber !== undefined ? issueComments(post.issueNumber) : discussionComments(post.discussionId);
+const entries = comments ?? [];
+const replies = entries.reduce((sum, entry) => sum + (entry.replies?.length ?? 0), 0);
 const threadUrl = discussion?.discussionUrl ?? `https://github.com/${site.repo}/issues/${post.issueNumber}`;
-const owner = site.repo.split("/")[0].toLowerCase();
-const entries = await Promise.all((comments ?? []).map(async (comment) => ({
-  ...comment,
-  html: await renderComment(comment.body),
-  avatar: commentAvatar(comment.avatarUrl),
-  isAuthor: comment.author.toLowerCase() === owner || comment.authorAssociation === "OWNER",
-})));
 ---
-<section class="comments-section" aria-labelledby="comments-title">
-  <div class="comments-header" lang="en">
+<section class="comments-section" aria-labelledby="comments-title" lang={guestbook ? "en" : "zh-CN"}>
+  <div class="comments-header">
     <div class="comments-heading">
-      <h2 id="comments-title" tabindex="-1">{guestbook ? "Guestbook" : "Comments"}</h2>
-      {entries.length > 0 && <span class="comment-count">{entries.length}<span class="visually-hidden"> comments</span></span>}
+      <h2 id="comments-title" lang="en" tabindex="-1">{guestbook ? "Guestbook" : "Comments"}</h2>
+      {entries.length > 0 && <span class="comment-count">
+        {guestbook ? `${entries.length} ${entries.length === 1 ? "comment" : "comments"} · ${replies} ${replies === 1 ? "reply" : "replies"}` :
+          <Fragment>{entries.length}<span> 条</span>评论 · {replies}<span> 条</span>回复</Fragment>}
+      </span>}
     </div>
-    <a class="comments-action" href={threadUrl}>{discussion ? "View on GitHub" : "Comment on GitHub"}{!guestbook && <span aria-hidden="true"> ↗</span>}</a>
+    <div class="comment-controls">
+      {entries.length > 0 && (
+        <div class="comment-sort" role="group" aria-label={guestbook ? "Sort comments" : "评论排序"} hidden>
+          <button type="button" aria-pressed="true" data-sort="oldest">{guestbook ? "Oldest" : "最早"}</button>
+          <button type="button" aria-pressed="false" data-sort="newest">{guestbook ? "Newest" : "最新"}</button>
+        </div>
+      )}
+      <a class="comments-action" href={threadUrl} aria-label={discussion ? (guestbook ? "View on GitHub" : "在 GitHub 查看讨论") : "Comment on GitHub"}>
+        GitHub<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M1 10 10.25.75M2 .75h8.25V9"/></svg>
+      </a>
+    </div>
   </div>
-  {discussion ? (
+  <span class="visually-hidden" role="status"></span>
+  <div class="comment-static">
+    {entries.length > 0 ? (
+      <ol class="comment-list" role="list">
+        {entries.map(entry => <Comment {entry} {threadUrl} interactive={!!discussion} {guestbook} />)}
+      </ol>
+    ) : !discussion && <p class="comments-empty" lang="en">{comments ? "No comments yet." : "See the discussion on GitHub."}</p>}
+    {discussion && (
+      <button type="button" class="composer-pill" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="m1 15 1-4 9.5-9.5q1-1 2 0l1 1q1 1 0 2L5 14zM10 3l3 3"/></svg>
+        {guestbook ? "Leave a message…" : "写下你的想法…"}
+        <span>{guestbook ? "Write" : "写评论"}</span>
+      </button>
+    )}
+  </div>
+  {discussion && (
     <Fragment>
       <div class="discussion" data-discussion-id={discussion.discussionId}>
+        <div class="discussion-status" role="status"></div>
+        <button type="button" hidden>{guestbook ? "Retry" : "重试"}</button>
         <div class="giscus" data-repo={site.repo} data-repo-id={site.comments.repoId}
           data-category={discussion.category} data-category-id={categoryId}
           data-mapping="number" data-term={discussion.discussionNumber}
           data-reactions-enabled="1" data-emit-metadata="1" data-lang={guestbook ? "en" : "zh-CN"}></div>
-        <div class="discussion-status" role="status"></div>
-        <button class="comments-action" type="button" hidden>{guestbook ? "Retry" : "重试"}</button>
       </div>
       <noscript><p class="comments-empty"><a href={threadUrl}>{guestbook ? "Join the discussion on GitHub" : "在 GitHub 查看和参与讨论"}</a></p></noscript>
-      <script is:inline defer src="/assets/js/giscus.js"></script>
     </Fragment>
-  ) : entries.length > 0 ? (
-    <ol class="comment-list" role="list">
-      {entries.map((entry) => (
-        <li class="comment-entry">
-          <span class="comment-avatar" aria-hidden="true">
-            {entry.author.slice(0, 1).toUpperCase()}
-            {entry.avatar && <span class="comment-avatar-image" style={`background-image: url("${entry.avatar}")`}></span>}
-          </span>
-          <div class="comment-content">
-            <div class="comment-meta">
-              <span class="comment-author">
-                <b>{entry.author}</b>
-                {entry.isAuthor && <span class="comment-author-label" lang="en">Author</span>}
-              </span>
-              <a class="comment-date" href={`${threadUrl}#issuecomment-${entry.id}`}><time datetime={entry.createdAt}>{entry.createdAt.slice(0, 10)}</time></a>
-            </div>
-            <div class="comment-body" set:html={entry.html} />
-          </div>
-        </li>
-      ))}
-    </ol>
-  ) : (
-    <p class="comments-empty" lang="en">{comments ? "No comments yet." : "See the discussion on GitHub."}</p>
   )}
 </section>
+<script is:inline defer src="/assets/js/giscus.js"></script>

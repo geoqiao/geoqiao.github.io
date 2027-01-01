@@ -46,7 +46,7 @@ function githubClient(fetcher, token) {
 
 // Inline a small GitHub-hosted avatar so rendering requires no third-party request.
 // The map deduplicates downloads and the resulting data across all comments.
-async function avatarData(url, fetcher) {
+export async function avatarData(url, fetcher) {
   if (!url) return null;
   const avatar = new URL(url);
   avatar.searchParams.set("s", "64");
