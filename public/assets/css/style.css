@@ -258,8 +258,7 @@ main { min-height: calc(100svh - 220px); }
 .comment-count, .comment-date time { color: var(--muted); font: 400 .8125rem/1.5 var(--sans); font-variant-numeric: tabular-nums; }
 .comment-controls { margin-inline-start: auto; gap: 14px; justify-content: end; }
 .comments-action {
-  position: relative; display: flex; align-items: center; justify-content: flex-end;
-  min-height: 44px; min-width: 44px;
+  position: relative; min-width: 44px; line-height: max(44px, 1.5em); text-align: right;
   color: var(--muted); font-size: .8125rem; font-weight: 500;
 }
 /* Keep the text flush with the rule. Only the transparent hit area extends out. */
