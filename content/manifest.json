@@ -4,6 +4,47 @@
   "repository": "geoqiao/geoqiao.github.io",
   "blog": [
     {
+      "discussion_id": "D_kwDOLxLKAM4As2UO",
+      "discussion_number": 207,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/207",
+      "category": "Blog",
+      "type": "blog",
+      "title": "多智能体别全员顶配：Orchestrator、Worker、Reviewer 的三权选模指南",
+      "slug": "multi-agent-model-routing-overview",
+      "description": "多智能体别全员无脑堆顶配。按「Orchestrator（主控）/ Worker（执行力工）/ Reviewer（审校者）」三权分工选模：用 Gemini 4 Neon 省人精力并避开 4.1 倍主控周账，用 GPT-6.2 Sol 与 6.3 Astra 打赢「一次完成率 × 单价」，再用不到 6% 预算的异构顶配盲审揪错打回，整周直省 60.5% 算力。",
+      "created_date": "2027-01-01",
+      "update_date": "2027-01-01",
+      "published_at": "2027-01-01T15:55:06Z",
+      "updated_at": "2027-01-01T16:29:08Z",
+      "tags": [
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "multi-agent",
+          "key": "multi-agent"
+        },
+        {
+          "name": "gemini",
+          "key": "gemini"
+        },
+        {
+          "name": "gpt",
+          "key": "gpt"
+        },
+        {
+          "name": "ai-model",
+          "key": "ai-model"
+        },
+        {
+          "name": "token-efficiency",
+          "key": "token-efficiency"
+        }
+      ],
+      "path": "blog/multi-agent-model-routing-overview.md"
+    },
+    {
       "discussion_id": "D_kwDOLxLKAM4Ast4y",
       "discussion_number": 199,
       "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/199",
