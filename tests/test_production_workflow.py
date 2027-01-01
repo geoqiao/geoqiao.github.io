@@ -15,10 +15,11 @@ class ProductionWorkflowTests(unittest.TestCase):
     def test_discussion_cutover(self):
         staged = yaml.safe_load((ROOT / "docs/content-discussions.yml").read_text())
         events = staged[True]
-        self.assertEqual(set(events), {"discussion", "workflow_dispatch", "schedule", "push"})
+        self.assertEqual(set(events), {"discussion", "discussion_comment", "workflow_dispatch", "schedule", "push"})
         self.assertEqual(set(events["discussion"]["types"]), {
             "created", "edited", "labeled", "unlabeled", "category_changed", "deleted", "transferred",
         })
+        self.assertEqual(set(events["discussion_comment"]["types"]), {"created", "edited", "deleted"})
         self.assertIn("giscus.json", events["push"]["paths"])
         self.assertEqual(staged["permissions"], {})
         self.assertEqual(staged["concurrency"], self.workflow["concurrency"])
@@ -27,7 +28,12 @@ class ProductionWorkflowTests(unittest.TestCase):
         self.assertIn("github.event.discussion.author_association", job["if"])
         steps = {step["name"]: step for step in job["steps"]}
         self.assertFalse(steps["Checkout site repository"]["with"]["persist-credentials"])
-        self.assertNotIn("Refresh the comment snapshot", steps)
+        self.assertTrue(job["if"].startswith("github.event_name != 'discussion' ||"))
+        self.assertNotIn("github.actor", job["if"])
+        self.assertNotIn("github.event.comment", str(steps))
+        comments = steps["Export public comments and replies"]
+        self.assertEqual(comments["run"], "bun scripts/export-comments.ts")
+        self.assertEqual(comments["env"], steps["Read Blog category labels"]["env"])
         self.assertRegex(steps["Export the content"]["run"],
                          r"^test -s content-migrations/discussions\.json\nuvx --python 3\.14 escaping-site@\d+\.\d+\.\d+ export --config config.yaml --output content$")
         self.assertEqual(list(steps)[-5:], ["Test the Markdown and static site", "Check site and Worker types",

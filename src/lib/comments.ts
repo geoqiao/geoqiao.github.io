@@ -1,3 +1,4 @@
+import { join } from "node:path";
 import { readFileSync } from "node:fs";
 import type { Element, Root } from "hast";
 import rehypeSanitize, { type Options as Schema } from "rehype-sanitize";
@@ -8,10 +9,12 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { visit } from "unist-util-visit";
 
-interface Comment {
+export interface Comment {
   id: number;
   author: string;
-  authorAssociation: string;
+  authorAssociation?: string;
+  replies?: Comment[];
+  upvotes?: number;
   avatarUrl: string | null;
   createdAt: string;
   body: string;
@@ -22,23 +25,30 @@ interface Snapshot {
   avatars: Record<string, string>;
 }
 
-function readSnapshot(): Snapshot | undefined {
+function readSnapshot<T>(file: string): T | undefined {
   try {
-    return JSON.parse(readFileSync("data/issue-comments/index.json", "utf8")) as Snapshot;
+    return JSON.parse(readFileSync(file, "utf8")) as T;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
     throw error;
   }
 }
 
-const snapshot = readSnapshot();
+const snapshot = readSnapshot<Snapshot>("data/issue-comments/index.json");
+const current = readSnapshot<{ discussions: Record<string, Comment[]>; avatars: Record<string, string> }>(
+  join(process.env.CONTENT_DIR ?? "content", "comments.json"),
+);
+
+export function discussionComments(id: string) {
+  return current?.discussions[id] ?? [];
+}
 
 export function issueComments(number: number) {
   return snapshot?.issues[number];
 }
 
-export function commentAvatar(url: string | null) {
-  const data = url && snapshot?.avatars[url];
+export function commentAvatar(url: string | null, discussion = false) {
+  const data = url && (discussion ? current : snapshot)?.avatars[url];
   if (data && /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/.test(data)) return data;
 }
 

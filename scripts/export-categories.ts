@@ -3,9 +3,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { categoryOf } from "../src/lib/categories.ts";
+import { githubQuery } from "./github-query.ts";
 
-const token = process.env.GITHUB_TOKEN;
-if (!token) throw new Error("Expected GITHUB_TOKEN with discussions:read");
 const dir = process.env.CONTENT_DIR || "content";
 const { blog, repository } = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
 const labels: Record<string, string[]> = {};
@@ -20,15 +19,7 @@ const query = `query ($ids: [ID!]!) {
 for (let i = 0; i < blog.length; i += 50) {
   const batch = blog.slice(i, i + 50);
   const ids = batch.map((post: { discussion_id: string }) => post.discussion_id);
-  const response = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    signal: AbortSignal.timeout(30000),
-    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-    body: JSON.stringify({ query, variables: { ids } }),
-  });
-  if (!response.ok) throw new Error("Discussion lookup failed: " + response.status);
-  const { data, errors } = await response.json();
-  if (errors) throw new Error(JSON.stringify(errors));
+  const data = await githubQuery(query, { ids });
   for (const [index, post] of batch.entries()) {
     const node = data.nodes[index];
     if (!node || node.id !== post.discussion_id || node.number !== post.discussion_number ||

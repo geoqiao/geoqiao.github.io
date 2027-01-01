@@ -12,6 +12,8 @@ function htmlFiles(dir) {
 }
 
 function references(node, found = []) {
+  // Readers can paste stale site URLs. Only validate links maintained by the site.
+  if (node.attrs?.some(attr => attr.name === "class" && attr.value === "comment-body")) return found;
   for (const attr of node.attrs ?? []) {
     if (["href", "src", "poster"].includes(attr.name)) found.push(attr.value);
   }

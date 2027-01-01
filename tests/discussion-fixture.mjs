@@ -38,6 +38,17 @@ writeFileSync(join(content, "manifest.json"), JSON.stringify({
   export_version: 2, source: "discussions", repository: config.github.repo,
   blog: [blog], ideas: [], about, skipped_discussions: [],
 }));
+const entryComment = { author: "reader", createdAt: "2026-01-01T00:00:00Z", avatarUrl: null };
+writeFileSync(join(content, "comments.json"), JSON.stringify({
+  avatars: {},
+  discussions: {
+    D_fixture_7: [
+      { ...entryComment, id: 1, body: "First", replies: [{ ...entryComment, id: 2, body: "Nested" }] },
+      { ...entryComment, id: 3, body: "Second [stale link](https://geoqiao.me/missing/)", replies: [] },
+    ],
+    D_fixture_8: [],
+  },
+}));
 execFileSync("bun", ["run", "build"], {
   cwd, env: { ...process.env, CONTENT_DIR: content, PROJECT_METADATA: "offline", ASTRO_TELEMETRY_DISABLED: "1" },
 });

@@ -232,7 +232,7 @@
   .page-heading { margin: 0 0 32px; }
   .heading-dot { display: none; }
   .page-heading .eyebrow { color: var(--accent); }
-  .comments-action, .entry-summary summary {
+  .entry-summary summary {
     padding: 0 16px; background: var(--paper); color: var(--accent); border: 0; border-radius: 24px; font-weight: 600;
   }
   .entry-copy { position: relative; }
@@ -313,7 +313,6 @@
   .filter-row button:focus-visible { outline-offset: -3px; }
   .post-topics li, .index-tags li { min-width: 0; }
   .about-page .comments-section { margin-top: 44px; }
-  .about-page .discussion[data-state=loading] { min-height: 405px; }
   .entry-summary summary { padding-inline: 11px; }
   @media (min-width: 761px) { .entry h2 a { text-wrap: balance; } }
   @media (max-width: 760px) {
@@ -332,7 +331,6 @@
     .category-row h2 a { font-size: 1.1875rem; }
     .index-tags { column-gap: 15px; }
     .index-tags a { font-size: .875rem; }
-    .about-page .comments-action { padding-inline: 12px; font-size: .75rem; white-space: nowrap; }
   }
   @media (max-width: 383px) {
     .category-bar { gap: 8px; }
