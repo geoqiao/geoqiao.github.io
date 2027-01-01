@@ -19,6 +19,8 @@ Every address the site had under escaping's own renderer is kept.
 
 ## Design and source
 
+Follow the [site interaction contract](../AGENTS.md#interaction-contract) for links, comments, navigation, wide tables and the table of contents.
+
 - `src/layouts/Base.astro` loads the appearance preference before the stylesheets. The centered sticky navigation keeps search and appearance together with 44px targets. At 1080px and below, `NavigationScript.astro` enables the Menu disclosure on inner pages. Without scripts the links stay in the document flow.
 - `src/pages/index.astro` renders the introduction, decorative `HomeArt.astro` SVG, project grid, featured writing (`featuredPosts` in `src/site.config.ts`), and five newest posts. Project images come from the same configuration as Projects and About.
 - `public/assets/css/geo.css` supplies site fonts, navigation behavior and project structure. `home.css` supplies homepage structure. `screen.css` loads last and sets the screen palette, glass navigation, responsive grid and reading layout. Articles have a 640px reading column and, on wide screens, a 64px gap before the contents.
