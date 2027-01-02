@@ -24,6 +24,13 @@
             "avatarUrl": "https://avatars.githubusercontent.com/u/261845336?s=64&u=55fdebc825ddd4f385a5f3a4e7db0eca87908963&v=4",
             "createdAt": "2027-01-02T02:21:35Z",
             "body": "比如 Agent 跑到一半要控制别的 App 或读某个文件夹，macOS 会在 Mac 屏幕上弹出授权框等人点。这个框不属于 Agent 的对话，手机上的聊天界面里只看到任务停住了、没有新消息，得看到 Mac 的屏幕才知道卡在哪。"
+          },
+          {
+            "id": 21005881,
+            "author": "geoqiao",
+            "avatarUrl": "https://avatars.githubusercontent.com/u/105639506?s=64&u=b3bc3d77a2f845e78d887ebc7527bdb8fe6d79f4&v=4",
+            "createdAt": "2027-01-02T05:02:53Z",
+            "body": "明白了，感谢推荐；不过目前碰到这种情况比较少，有机会会使用大佬的产品"
           }
         ]
       }
