@@ -4,6 +4,47 @@
   "repository": "geoqiao/geoqiao.github.io",
   "blog": [
     {
+      "discussion_id": "D_kwDOLxLKAM4As2eG",
+      "discussion_number": 210,
+      "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/210",
+      "category": "Blog",
+      "type": "blog",
+      "title": "多智能体 Orchestrator（主控）怎么选：把一句许愿变成一次交卷的实战指南",
+      "slug": "multi-agent-orchestrator-model-guide",
+      "description": "多智能体 Orchestrator（主控）实战选模指南：先讲清为什么别让人直连执行模型纠偏，再算清上下文腐烂与 5 分钟缓存断崖下 Neon 比顶配省出 4.1 倍的周账，最后给出主控日常防翻车的 3 条护栏铁律。",
+      "created_date": "2027-01-01",
+      "update_date": "2027-01-01",
+      "published_at": "2027-01-01T16:59:30Z",
+      "updated_at": "2027-01-01T16:59:30Z",
+      "tags": [
+        {
+          "name": "ai-workflow",
+          "key": "ai-workflow"
+        },
+        {
+          "name": "multi-agent",
+          "key": "multi-agent"
+        },
+        {
+          "name": "gemini",
+          "key": "gemini"
+        },
+        {
+          "name": "ai-model",
+          "key": "ai-model"
+        },
+        {
+          "name": "token-efficiency",
+          "key": "token-efficiency"
+        },
+        {
+          "name": "orchestrator",
+          "key": "orchestrator"
+        }
+      ],
+      "path": "blog/multi-agent-orchestrator-model-guide.md"
+    },
+    {
       "discussion_id": "D_kwDOLxLKAM4As2UO",
       "discussion_number": 207,
       "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/207",
