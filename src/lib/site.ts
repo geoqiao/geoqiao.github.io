@@ -37,9 +37,9 @@ export const archives: Archive[] = (() => {
   }));
 })();
 
-/** Every page of the site, in sitemap order. */
+/** Sitemap candidates, in sitemap order. */
 export function pagePaths(): string[] {
-  const paths = ["/", "/blog/", "/about/", "/projects/", "/tags/"];
+  const paths = ["/", "/blog/", "/about/", "/projects/", "/tags/", "/channels/"];
   const seen = new Set<string>();
   // Append new posts after the frozen sequence, with each tag before its first post.
   const ordered = [...posts].sort((a, b) => a.sitemapOrder - b.sitemapOrder
@@ -53,7 +53,6 @@ export function pagePaths(): string[] {
     }
     paths.push(post.path);
   }
-  for (const archive of archives.slice(1)) paths.push(archive.path);
   return paths;
 }
 
@@ -80,7 +79,7 @@ function shadowsPage(from: string, pageRoutes: Set<string>): boolean {
  * redirect, and a redirect whose page is gone is left out: both depend on published posts.
  */
 export function redirects(): Redirect[] {
-  const pages = new Set(pagePaths());
+  const pages = new Set([...pagePaths(), ...archives.map((archive) => archive.path)]);
   const pageRoutes = new Set([...pages].flatMap((page) => page === "/" ? [page] : [page, page.slice(0, -1)]));
   const result: Redirect[] = Array.from(projectRedirects, ([from, to]) => ({ from, to }));
   for (const [from, configured] of Object.entries(redirectMap)) {
