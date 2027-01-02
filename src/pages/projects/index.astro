@@ -5,7 +5,7 @@ import { getProjects } from "../../lib/projects";
 
 const projects = await getProjects();
 ---
-<Base title="Projects" path="/projects/" section="/projects/">
+<Base title="Projects" description="浏览 Geo Qiao 的公开项目，包括 Markdown 发布工具、Codex 像素桌宠，以及用于写作、开发和 AI 工作流的应用。" path="/projects/" section="/projects/">
 <div class="page-heading"><p class="eyebrow">{projects.length} public projects</p><h1>Projects<span class="heading-dot" aria-hidden="true">.</span></h1><p>Tools for writing, building, and working with AI.</p></div>
 <div class="project-list">{projects.map((project) => <ProjectEntry project={project} />)}{projects.length === 0 && <p class="empty-state">No public projects yet.</p>}</div>
 </Base>

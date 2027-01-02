@@ -11,13 +11,29 @@ import { person } from "../../lib/person";
 import { titleFont } from "../../lib/title-font";
 
 export function getStaticPaths() {
-  return posts.map((post, index) => ({
-    params: { slug: post.slug },
-    props: { post, newer: posts[index - 1], older: posts[index + 1] },
-  }));
+  return posts.map((post, index) => {
+    const tags = new Set(post.tags.map((tag) => tag.key));
+    const related = posts
+      .filter((candidate) => candidate.slug !== post.slug)
+      .map((candidate) => ({
+        candidate,
+        sharedTags: candidate.tags.filter((tag) => tags.has(tag.key)).length,
+        sameGroup: post.group !== undefined && post.group.key === candidate.group?.key,
+      }))
+      .filter(({ sharedTags, sameGroup }) => sharedTags > 0 || sameGroup)
+      .sort((a, b) => b.sharedTags - a.sharedTags
+        || b.candidate.publishedAt.localeCompare(a.candidate.publishedAt)
+        || a.candidate.slug.localeCompare(b.candidate.slug))
+      .slice(0, 3)
+      .map(({ candidate }) => candidate);
+    return {
+      params: { slug: post.slug },
+      props: { post, newer: posts[index - 1], older: posts[index + 1], related },
+    };
+  });
 }
 
-const { post, newer, older } = Astro.props;
+const { post, newer, older, related } = Astro.props;
 const { html: body, headings } = await renderArticle(post.markdown);
 const font = await titleFont(post);
 if (/<h1[\s>]/.test(body)) {
@@ -67,6 +83,14 @@ const jsonLd = {
     <div class="reading-main">
       <div class="post-content" set:html={body} />
       <p class="visually-hidden" role="status" data-heading-status></p>
+      {related.length > 0 && (
+        <nav class="article-related" aria-labelledby="article-related-title">
+          <h2 id="article-related-title">延伸阅读</h2>
+          <ul>
+            {related.map((article) => <li><a href={article.path}>{article.title}</a></li>)}
+          </ul>
+        </nav>
+      )}
       {(newer || older) && (
         <nav class="article-end" aria-label="Article navigation">
           {newer && <a class="article-step" rel="prev" href={newer.path}><span class="article-step-label"><span aria-hidden="true">← </span>Previous</span><span class="article-step-title">{newer.title}</span><time datetime={newer.createdDate}>{newer.createdDate}</time></a>}

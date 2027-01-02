@@ -226,6 +226,12 @@ main { min-height: calc(100svh - 220px); }
 .diagram-source summary { display: inline-block; min-height: 24px; }
 .diagram-source[open] summary { margin-bottom: .75rem; }
 .post-content input[type="checkbox"] { width: 1em; height: 1em; }
+.article-related { margin-block-start: 48px; padding-block-start: 20px; border-block-start: 1px solid var(--line); }
+.article-related h2 { margin: 0 0 8px; font: 600 1.125rem/1.4 var(--sans); }
+.article-related ul { margin: 0; padding: 0; list-style: none; }
+.article-related a { display: flex; align-items: center; min-block-size: 44px; padding-block: 8px; color: var(--ink); overflow-wrap: anywhere; }
+.article-related a:is(:hover, :focus-visible) { color: var(--accent); }
+.article-related + .article-end { margin-block-start: 32px; }
 .article-end { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 56px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
 .article-step { display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 18px 0; color: var(--ink); text-decoration: none; }
 .article-step[rel="next"] { grid-column: 2; text-align: right; }
