@@ -35,16 +35,20 @@ concurrency:
   queue: max
 
 jobs:
-  build:
+  export-and-validate:
     # Comment events run trusted default-branch code for all readers.
     # The association check only gates changes to the article itself.
     if: github.event_name != 'discussion' || !github.event.discussion.author_association || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.discussion.author_association)
     runs-on: ubuntu-latest
     permissions:
-      contents: write # The build commits the exported content on main.
+      contents: read
       discussions: read
+    outputs:
+      base: ${{ steps.checkout.outputs.commit }}
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - name: Checkout site repository
+        id: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref == 'refs/heads/main' && github.ref || github.sha }}
@@ -115,21 +119,57 @@ jobs:
 
       # Cloudflare builds and publishes the site from the repository on every push,
       # so the content is committed only after it has built here.
-      - name: Commit the content
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Prepare validated content changes
+        id: changes
+        if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
-          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
-            echo "Not main; the content is not committed."
-            exit 0
-          fi
-          git add --all content
-          if git diff --cached --quiet; then
+          git add --all -- content/
+          if git diff --cached --quiet -- content/; then
             echo "The content has not changed."
             exit 0
+          fi
+          git diff --cached --binary --full-index --no-renames -- content/ > "$RUNNER_TEMP/content.patch"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload validated content changes
+        id: upload
+        if: steps.changes.outputs.changed == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: validated-content-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/content.patch
+          if-no-files-found: error
+
+  commit-content:
+    needs: export-and-validate
+    if: github.ref == 'refs/heads/main' && needs.export-and-validate.outputs.artifact-id != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the validated base
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.export-and-validate.outputs.base }}
+          persist-credentials: true # Checkout removes the runner-local credential at job end.
+
+      - name: Download validated content changes
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          artifact-ids: ${{ needs.export-and-validate.outputs.artifact-id }}
+          path: ${{ runner.temp }}/validated-content
+
+      - name: Commit the content
+        run: |
+          set -euo pipefail
+          git apply --index --whitespace=nowarn --include='content/**' "$RUNNER_TEMP/validated-content/content.patch"
+          git diff --cached --quiet -- . ':(exclude)content/**'
+          if git diff --cached --quiet -- content/; then
+            echo "::error::The validated patch did not stage a content change."
+            exit 1
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit --quiet --message "content: update from Discussions"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          git push origin HEAD:refs/heads/main
