@@ -6,11 +6,11 @@ category: Blog
 type: blog
 title: Python环境安装-Anaconda为例
 slug: install-python-with-anaconda
-description: 学习 Python 第一步就是需要安装一个 Python 环境，这可劝退了大部分人。
+description: Python 新手环境安装建议：结合误敲终端命令重装系统的踩坑教训，说明零基础为何先用图形化的 Anaconda（自带 pandas、numpy），并对比 Jupyter Notebook 与 VSCode。
 created_date: '2023-07-30'
 update_date: '2023-07-30'
 published_at: '2023-07-30T11:09:46Z'
-updated_at: '2026-10-12T15:25:52Z'
+updated_at: '2027-01-02T06:54:05Z'
 tags:
 - name: python
   key: python

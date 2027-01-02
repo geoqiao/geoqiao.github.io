@@ -6,11 +6,11 @@ category: Blog
 type: blog
 title: Python 连续型数据怎么分箱：用 optbinning 做最优分箱
 slug: optimal-binning-for-continuous-data-in-python
-description: 在做数据分析时，经常要对连续型数据进行分箱。面临的主要问题是：怎么分箱才是最优的？
+description: Python 连续型数据最优分箱教程：对比等距与等频分箱的局限，介绍 optbinning 的 CART 与 MDLP 方法，用 sklearn 癌症数据集演示三行核心代码完成分箱，解释 Bin、WoE、IV 等列含义。
 created_date: '2024-10-26'
 update_date: '2024-10-26'
 published_at: '2024-10-26T09:03:51Z'
-updated_at: '2026-10-12T15:26:16Z'
+updated_at: '2027-01-02T06:54:03Z'
 tags:
 - name: data-analysis
   key: data-analysis

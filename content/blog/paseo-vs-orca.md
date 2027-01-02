@@ -10,7 +10,7 @@ description: Paseo 和 Orca 怎么选？先说前提：单订阅用官方原生�
 created_date: '2026-12-29'
 update_date: '2026-12-29'
 published_at: '2026-12-29T12:52:06Z'
-updated_at: '2026-12-29T12:52:06Z'
+updated_at: '2027-01-02T06:53:55Z'
 tags:
 - name: ai-agent
   key: ai-agent
@@ -91,7 +91,7 @@ Paseo 的交互很像“Codex + Herdr + VSCode”：你可以自由拖放多个 
 
 当你手上同时挂着四五个项目，Paseo 那种自由分栏反而会变成负担——半小时后你得花力气回忆“刚才那个分支开在哪个标签页里”。Orca 的做法是把整个界面收拢成**一个总管 Bot 对话口 + 右侧 Items 面板**。
 
-我在主对话里说清目标，总管拆成 Item 派给后台静默 Worker，改代码时自动拉隔离 Git worktree，不往侧边栏塞一堆终端标签；平时只有卡在决策、审稿或授权推送的节点，才会弹进 `Needs you` 变成几个快捷按钮。再加上 **Automations** 接管上游依赖巡检和一次性定时唤醒，人从“盯窗口的工头”退回了“看证据拍板的验收人”。完整实操见 [Orca 怎么用：多 Agent 工作流实战](https://geoqiao.me/blog/how-i-use-orca/)，关于怎么控制 Bot 数量和并行上限写在 [别把 AI 养成奏折制造机](https://geoqiao.me/blog/ai-agent-orchestration-and-division-of-labor/)。
+我在主对话里说清目标，总管拆成 Item 派给后台静默 Worker，改代码时自动拉隔离 Git worktree，不往侧边栏塞一堆终端标签；平时只有卡在决策、审稿或授权推送的节点，才会弹进 `Needs you` 变成几个快捷按钮。再加上 **Automations** 接管上游依赖巡检和一次性定时唤醒，人从“盯窗口的工头”退回了“看证据拍板的验收人”。完整实操见 [Orca 使用教程（2027）：快速上手、总管 Bot、Items 审批与多 Agent 工作流](https://geoqiao.me/blog/how-i-use-orca/)，关于怎么控制 Bot 数量和并行上限写在 [别把 AI 养成奏折制造机](https://geoqiao.me/blog/ai-agent-orchestration-and-division-of-labor/)。
 
 ## 五、30 秒选型决策树
 
@@ -119,6 +119,6 @@ flowchart TD
 
 - [Paseo 是什么？怎么用：安装、手机配对与避坑教程](https://geoqiao.me/blog/paseo-guide/)
 - [Paseo 进阶实战：多 Agent 分工、Profile 配置与手机远程验收](https://geoqiao.me/blog/how-i-use-paseo/)
-- [Orca 怎么用：总管 Bot + 静默 Worker 工作流实战](https://geoqiao.me/blog/how-i-use-orca/)
+- [Orca 使用教程（2027）：快速上手、总管 Bot、Items 审批与多 Agent 工作流](https://geoqiao.me/blog/how-i-use-orca/)
 - [别把 AI 养成奏折制造机：我是怎么给 Bot、Worker 和 Skill 分工的](https://geoqiao.me/blog/ai-agent-orchestration-and-division-of-labor/)
-- [我试了 6 款 Agent Orchestrator，这是我的最终选择](https://geoqiao.me/blog/agent-orchestrator-desktop-selection/)（2026 年 8 月早期横评）
+- [6 款 AI Agent Orchestrator 对比：Paseo、Orca、Codex Desktop、T3 Code 怎么选](https://geoqiao.me/blog/agent-orchestrator-desktop-selection/)（2026 年 8 月早期横评）

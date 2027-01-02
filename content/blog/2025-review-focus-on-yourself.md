@@ -6,11 +6,11 @@ category: Blog
 type: blog
 title: 2025年终总结：关注自己
 slug: 2025-review-focus-on-yourself
-description: 是时候回顾一下了。26年已经到来，祝有缘读到这篇的朋友新年快乐！
+description: 30 岁节点的 2025 年终回顾：盘点新加坡独行、带妈妈出游与工作升职等年度待办，记录姥爷去世带来的触动，以及健身、骑行、初试理财、阅读和反思完美主义的个人变化，并列出 2026 年计划。
 created_date: '2026-02-21'
 update_date: '2026-02-21'
 published_at: '2026-02-21T14:35:26Z'
-updated_at: '2026-08-03T09:44:14Z'
+updated_at: '2027-01-02T06:54:02Z'
 tags:
 - name: summary
   key: summary

@@ -4,13 +4,13 @@ discussion_number: 192
 discussion_url: https://github.com/geoqiao/geoqiao.github.io/discussions/192
 category: Blog
 type: blog
-title: Orca 怎么用：多 Agent 工作流使用教程（总管 Bot、Items 审批与静默 Worker）
+title: Orca 使用教程（2027）：快速上手、总管 Bot、Items 审批与多 Agent 工作流
 slug: how-i-use-orca
-description: Orca 使用教程与多 Agent 工作流实战：拆解如何用 1 个总管 Bot 统一接管多项目，配合右侧 Items 审批单、后台静默 Worker 与 Git Worktree 隔离、Automations 定时巡检及手机端 Relay 远程控制，附快速上手 FAQ 与 Paseo 对比入口。
+description: Orca（orca.dev）中文使用教程：涵盖下载入口、适用场景与 3 步快速上手，拆解如何用 1 个总管 Bot 搭配 Items 审批单、后台静默 Worker、Automations 巡检和手机 Relay 远程管理多项目，附 FAQ 与 Paseo 对比。
 created_date: '2026-11-27'
 update_date: '2026-11-27'
 published_at: '2026-11-26T16:27:23Z'
-updated_at: '2026-12-29T12:53:14Z'
+updated_at: '2027-01-02T06:53:54Z'
 tags:
 - name: ai-agent
   key: ai-agent
@@ -31,6 +31,12 @@ tags:
 切到 Orca 试跑了 10 天（11 月 17 日至 26 日），我把手头 7 个项目收进同一个入口，陆续结单了 89 条任务。如果说以前用 [Paseo 多 Agent 工作台](https://geoqiao.me/blog/how-i-use-paseo/)（0→1 上手见 [Paseo 完整安装与使用教程](https://geoqiao.me/blog/paseo-guide/)）是把多 Agent 窗口摆成顺手的驾驶舱，那用 Orca 最大的变化，是**我不再自己当工头盯着好几个窗口来回切，而是只跟一个总管 Bot 聊天**。
 
 > Orca = 一个跨项目总管 Bot + 右侧审批单（Items）+ 后台隐身施工队（Workers）+ 定时闹钟（Automations）
+
+## 快速上手：适用场景与下载入口
+
+- **下载与文档**：桌面端（macOS / Windows / Linux）与手机端（iOS / Android）统一在官网 [orca.dev/download](https://orca.dev/download) 获取，文档见 [orca.dev/docs](https://orca.dev/docs)，源码仓库在 [stablyai/orca](https://github.com/stablyai/orca)。
+- **先看适不适合你**：Orca 复用本机已登录的底层 CLI Agent（如 Codex、Claude Code、Gemini 等），本身不卖模型额度。只用单一一家官方订阅时，用官方原生工具通常更省事；**同时用多家订阅、并行推进多个项目**，才最能体会它的价值（犹豫选 Orca 还是 Paseo，可直接看 [Paseo vs Orca 对比：多 Agent 工作台与手机远程 Relay 怎么选](https://geoqiao.me/blog/paseo-vs-orca/)）。
+- **三步跑通**：装好桌面端后，先把本地项目目录加进工作区；接着直接在主对话里给总管 Bot 说清目标和验收标准，剩下的建 Item、拉隔离 Git worktree、派后台静默 Worker 都不用手动配；需要手机远程审批的话，按文末 FAQ Q3 跑配对命令即可。
 
 ## Orca 怎么帮我干活
 

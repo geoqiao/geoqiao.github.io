@@ -97,7 +97,7 @@
       "created_date": "2026-12-29",
       "update_date": "2026-12-29",
       "published_at": "2026-12-29T12:52:06Z",
-      "updated_at": "2026-12-29T12:52:06Z",
+      "updated_at": "2027-01-02T06:53:55Z",
       "tags": [
         {
           "name": "ai-agent",
@@ -198,13 +198,13 @@
       "discussion_url": "https://github.com/geoqiao/geoqiao.github.io/discussions/192",
       "category": "Blog",
       "type": "blog",
-      "title": "Orca 怎么用：多 Agent 工作流使用教程（总管 Bot、Items 审批与静默 Worker）",
+      "title": "Orca 使用教程（2027）：快速上手、总管 Bot、Items 审批与多 Agent 工作流",
       "slug": "how-i-use-orca",
-      "description": "Orca 使用教程与多 Agent 工作流实战：拆解如何用 1 个总管 Bot 统一接管多项目，配合右侧 Items 审批单、后台静默 Worker 与 Git Worktree 隔离、Automations 定时巡检及手机端 Relay 远程控制，附快速上手 FAQ 与 Paseo 对比入口。",
+      "description": "Orca（orca.dev）中文使用教程：涵盖下载入口、适用场景与 3 步快速上手，拆解如何用 1 个总管 Bot 搭配 Items 审批单、后台静默 Worker、Automations 巡检和手机 Relay 远程管理多项目，附 FAQ 与 Paseo 对比。",
       "created_date": "2026-11-27",
       "update_date": "2026-11-27",
       "published_at": "2026-11-26T16:27:23Z",
-      "updated_at": "2026-12-29T12:53:14Z",
+      "updated_at": "2027-01-02T06:53:54Z",
       "tags": [
         {
           "name": "ai-agent",
@@ -646,7 +646,7 @@
       "created_date": "2026-08-09",
       "update_date": "2026-08-09",
       "published_at": "2026-08-08T19:20:33Z",
-      "updated_at": "2026-11-28T08:58:28Z",
+      "updated_at": "2027-01-02T06:53:56Z",
       "tags": [
         {
           "name": "pi",
@@ -828,11 +828,11 @@
       "type": "blog",
       "title": "2025年终总结：关注自己",
       "slug": "2025-review-focus-on-yourself",
-      "description": "是时候回顾一下了。26年已经到来，祝有缘读到这篇的朋友新年快乐！",
+      "description": "30 岁节点的 2025 年终回顾：盘点新加坡独行、带妈妈出游与工作升职等年度待办，记录姥爷去世带来的触动，以及健身、骑行、初试理财、阅读和反思完美主义的个人变化，并列出 2026 年计划。",
       "created_date": "2026-02-21",
       "update_date": "2026-02-21",
       "published_at": "2026-02-21T14:35:26Z",
-      "updated_at": "2026-08-03T09:44:14Z",
+      "updated_at": "2027-01-02T06:54:02Z",
       "tags": [
         {
           "name": "summary",
@@ -941,11 +941,11 @@
       "type": "blog",
       "title": "Python 连续型数据怎么分箱：用 optbinning 做最优分箱",
       "slug": "optimal-binning-for-continuous-data-in-python",
-      "description": "在做数据分析时，经常要对连续型数据进行分箱。面临的主要问题是：怎么分箱才是最优的？",
+      "description": "Python 连续型数据最优分箱教程：对比等距与等频分箱的局限，介绍 optbinning 的 CART 与 MDLP 方法，用 sklearn 癌症数据集演示三行核心代码完成分箱，解释 Bin、WoE、IV 等列含义。",
       "created_date": "2024-10-26",
       "update_date": "2024-10-26",
       "published_at": "2024-10-26T09:03:51Z",
-      "updated_at": "2026-10-12T15:26:16Z",
+      "updated_at": "2027-01-02T06:54:03Z",
       "tags": [
         {
           "name": "data-analysis",
@@ -1251,11 +1251,11 @@
       "type": "blog",
       "title": "Python环境安装-Anaconda为例",
       "slug": "install-python-with-anaconda",
-      "description": "学习 Python 第一步就是需要安装一个 Python 环境，这可劝退了大部分人。",
+      "description": "Python 新手环境安装建议：结合误敲终端命令重装系统的踩坑教训，说明零基础为何先用图形化的 Anaconda（自带 pandas、numpy），并对比 Jupyter Notebook 与 VSCode。",
       "created_date": "2023-07-30",
       "update_date": "2023-07-30",
       "published_at": "2023-07-30T11:09:46Z",
-      "updated_at": "2026-10-12T15:25:52Z",
+      "updated_at": "2027-01-02T06:54:05Z",
       "tags": [
         {
           "name": "python",
@@ -1335,11 +1335,11 @@
       "type": "blog",
       "title": "总得活着吧？",
       "slug": "why-we-still-choose-to-live",
-      "description": "世俗价值都是禁不起推敲的，推敲下去觉得活着没意义。",
+      "description": "一篇关于活着与意义的随笔：从世俗价值禁不起推敲写起，顺着加缪的「荒谬」聊了哲学自杀与肉体自杀，再谈萨特强调的自我定义意义与承担行动责任，最后回到「明知人终有一死，但现在我选择活」。",
       "created_date": "2023-07-15",
       "update_date": "2023-07-15",
       "published_at": "2023-07-15T14:40:01Z",
-      "updated_at": "2026-08-03T09:45:47Z",
+      "updated_at": "2027-01-02T06:53:59Z",
       "tags": [],
       "path": "blog/why-we-still-choose-to-live.md"
     },
@@ -1351,11 +1351,11 @@
       "type": "blog",
       "title": "Out of the depth of misfortune comes bliss",
       "slug": "out-of-the-depth-of-misfortune-comes-bliss",
-      "description": "大方无隅",
+      "description": "一篇简短的古语摘录与低谷自勉：从「大方无隅」「大器晚成」「大巧若拙」「大智若愚」等反话正说的老话，写到「物极必反」「苦尽甘来」，最后连写三遍「否极泰来」提醒自己走出低谷。",
       "created_date": "2023-07-15",
       "update_date": "2023-07-15",
       "published_at": "2023-07-15T03:34:29Z",
-      "updated_at": "2026-08-02T10:03:02Z",
+      "updated_at": "2027-01-02T06:53:58Z",
       "tags": [],
       "path": "blog/out-of-the-depth-of-misfortune-comes-bliss.md"
     },
@@ -1383,11 +1383,11 @@
       "type": "blog",
       "title": "关于历史",
       "slug": "history-as-a-rolling-wheel",
-      "description": "吃饭的时候突然想到，把历史比喻成一个车轮真的是生动形象且具体。",
+      "description": "一段关于历史的短随想：把历史比作不断滚动的车轮——从一面看始终在往前走，从另一面看又在反复循环，变的是车轮的材质与速度，由此引出「一些东西一直在变，一些东西一直没变」的感触。",
       "created_date": "2023-07-15",
       "update_date": "2023-07-15",
       "published_at": "2023-07-15T03:17:05Z",
-      "updated_at": "2026-08-03T09:45:43Z",
+      "updated_at": "2027-01-02T06:54:01Z",
       "tags": [],
       "path": "blog/history-as-a-rolling-wheel.md"
     },

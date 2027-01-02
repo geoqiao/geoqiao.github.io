@@ -6,11 +6,11 @@ category: Blog
 type: blog
 title: 总得活着吧？
 slug: why-we-still-choose-to-live
-description: 世俗价值都是禁不起推敲的，推敲下去觉得活着没意义。
+description: 一篇关于活着与意义的随笔：从世俗价值禁不起推敲写起，顺着加缪的「荒谬」聊了哲学自杀与肉体自杀，再谈萨特强调的自我定义意义与承担行动责任，最后回到「明知人终有一死，但现在我选择活」。
 created_date: '2023-07-15'
 update_date: '2023-07-15'
 published_at: '2023-07-15T14:40:01Z'
-updated_at: '2026-08-03T09:45:47Z'
+updated_at: '2027-01-02T06:53:59Z'
 tags: []
 ---
 
